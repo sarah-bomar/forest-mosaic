@@ -1,0 +1,374 @@
+---
+title: "Chapter 1: Restoring the Pyrophytic Understory - Preliminary Results"
+author: "Sarah Bomar"
+date: "`r Sys.Date()`"
+format: 
+  html:
+    toc: true
+    theme: cosmo
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+## 1. Introduction & Setup
+
+This analysis provides preliminary data exploration to evaluate the biological efficacy of prescribed burning in restoring pyrophytic herbaceous guilds. Following the proposed methodology, we assess the modification of abiotic filters and shifts in community composition between burned and unburned (control) treatments.
+
+```{r setup}
+# Load necessary libraries
+library(tidyverse)
+library(lme4)        # For linear mixed-effects models
+library(lmerTest)    # For p-values in lme4
+library(ggplot2)
+library(fs)          # For batch file processing
+library(pwr)
+library(tidyr)
+library(corrplot)
+library(vegan)
+library(indicspecies)
+```
+
+## 2. Loading in Master Field Datasheet which has all of the data that isnt derived from photos
+
+This step loads and cleans the master field data sheet. Then, it computes the tons per acre and duff coverage using Brown's 1974 planar intersect equations. 
+```{r load-master}
+# Load the master field data
+field_data <- read_csv("02_Data/ch1-field/FIELD_COLLECTED_ONLY.csv")
+
+# ---------------------------------------------------------
+# Brown's Planar Intersect Method Variables
+# ---------------------------------------------------------
+L_1hr_m    <- 3   # 1-hour fuels measured over 2 meters
+L_10hr_m   <- 3   # 10-hour fuels measured over 2 meters
+L_100hr_m  <- 3   # 100-hour fuels measured over 3 meters
+L_1000hr_m <- 10  # 1000-hour fuels measured over 10 meters
+
+# Conversion factors
+m_to_ft <- 3.28084
+cm_to_in <- 1 / 2.54
+tons_acre_to_mg_ha <- 2.2417
+
+field_data <- field_data %>%
+  # 1. Clean and format variables
+  mutate(
+    Site     = toupper(Site),
+    Subsite  = as.character(Subsite),
+    Transect = as.numeric(Transect),
+    Quadrat  = as.numeric(Quadrat)
+  ) %>%
+  
+  # 2. Replace NAs with 0s in fuel columns so math functions correctly
+  mutate(across(
+    c(count_1hr, count_10hr, count_100hr, 
+      sound1, sound2, sound3, rotten1, rotten2, rotten3), 
+    ~replace_na(., 0)
+  )) %>%
+  
+  # 3. Calculate Derived Metrics (Original columns remain intact)
+  mutate(
+    # Average Duff/Soil Depth (kept in cm)
+    avg_duff_depth_cm = (duff1 + duff2) / 2,
+
+    # Convert metric transect lengths to feet for the USFS equations
+    L_1hr_ft    = L_1hr_m * m_to_ft,
+    L_10hr_ft   = L_10hr_m * m_to_ft,
+    L_100hr_ft  = L_100hr_m * m_to_ft,
+    L_1000hr_ft = L_1000hr_m * m_to_ft,
+    
+    # Fine Woody Debris (FWD) Tons/Acre using composite constants
+    load_1hr_tons   = (0.0953 * count_1hr) / L_1hr_ft,
+    load_10hr_tons  = (1.824 * count_10hr) / L_10hr_ft,
+    load_100hr_tons = (14.51 * count_100hr) / L_100hr_ft,
+    
+    # Coarse Woody Debris (CWD) Tons/Acre (1000-hr fuels)
+    sum_d2_sound_in  = ((sound1 * cm_to_in)^2 + (sound2 * cm_to_in)^2 + (sound3 * cm_to_in)^2),
+    sum_d2_rotten_in = ((rotten1 * cm_to_in)^2 + (rotten2 * cm_to_in)^2 + (rotten3 * cm_to_in)^2),
+    
+    load_1000hr_sound_tons  = (4.656 * sum_d2_sound_in) / L_1000hr_ft,
+    load_1000hr_rotten_tons = (3.492 * sum_d2_rotten_in) / L_1000hr_ft,
+    
+    # Total Overall Fuel Load
+    total_fuel_load_tons_acre = load_1hr_tons + load_10hr_tons + load_100hr_tons + 
+                                load_1000hr_sound_tons + load_1000hr_rotten_tons,
+                                
+    # Convert Final Total to Metric (Mg/ha)
+    total_fuel_load_mg_ha = total_fuel_load_tons_acre * tons_acre_to_mg_ha
+  ) %>%
+  
+  # Remove only the temporary USFS math conversion columns; ALL raw data remains
+  select(-L_1hr_ft, -L_10hr_ft, -L_100hr_ft, -L_1000hr_ft, -sum_d2_sound_in, -sum_d2_rotten_in)
+
+# Display full structure to verify all 39 original columns + new metrics are present
+glimpse(field_data)
+
+```
+
+## 3. Ground Cover Photo Data
+
+This step lists all ground cover identification csv files, parses the file naming conventions to preserve the Photo ID, maps the site names to match the master sheet.
+```{r ground-photos}
+# 1. Locate the newly cleaned files
+ground_csv_files <- list.files(
+  path = "01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/quadrat_data", 
+  pattern = "_warped_data\\.csv$", 
+  full.names = TRUE
+)
+
+# 2. Process and extract metadata
+process_ground_csv <- function(filepath) {
+  df_photo <- read_csv(filepath, show_col_types = FALSE)
+  fname <- basename(filepath)
+  
+  # Clean Regex targeting: SeasonYear_Site_PlotID_warped_data.csv
+  match_data <- str_match(fname, "^([A-Za-z0-9]+)_([A-Za-z]+)_([A-Za-z0-9-]+)_warped_data\\.csv$")
+  
+  if (!is.na(match_data[1])) {
+    site_raw <- match_data[3] # e.g., SidelingHill
+    plot_id  <- match_data[4] # e.g., U1-2-5 or B10
+    
+    site_clean <- recode(site_raw, !!!site_lookup, .default = toupper(site_raw))
+    
+    # Conditional splitting based on site format
+    if (str_detect(plot_id, "-")) {
+      # Finzel & Sideling Hill format (Subsite-Transect-Quadrat)
+      parts <- str_split(plot_id, "-")[[1]]
+      subsite  <- toupper(parts[1])
+      transect <- as.numeric(parts[2])
+      quadrat  <- as.numeric(parts[3])
+    } else {
+      # Warrior MTN format (e.g., B10 -> Quadrat 10, NA for Subsite/Transect)
+      subsite  <- NA_character_
+      transect <- NA_real_
+      # Extract just the numeric digits from the Plot ID
+      quadrat  <- as.numeric(str_extract(plot_id, "\\d+"))
+    }
+    
+    df_photo <- df_photo %>%
+      mutate(
+        file_name = fname,
+        Site      = site_clean,
+        Subsite   = subsite,
+        Transect  = transect,
+        Quadrat   = quadrat
+      )
+  } else {
+    warning(paste("Could not extract metadata from:", fname))
+  }
+  
+  return(df_photo)
+}
+
+# Apply function to all files
+combined_ground_cover <- map_dfr(ground_csv_files, process_ground_csv) %>%
+  distinct(file_name, Site, Subsite, Transect, Quadrat, classification, .keep_all = TRUE)
+
+# 4. Summarize and Pivot into 'prop_' columns
+photo_cover_summary <- combined_ground_cover %>%
+  drop_na(Site, Quadrat) %>%
+  group_by(Site, Subsite, Transect, Quadrat, classification) %>%
+  summarize(point_count = n(), .groups = "drop") %>%
+  group_by(Site, Subsite, Transect, Quadrat) %>%
+  mutate(proportion = point_count / sum(point_count)) %>%
+  ungroup() %>%
+  # Pivot wider so each classification becomes its own column (e.g., prop_Bare Soil)
+  pivot_wider(
+    names_from = classification, 
+    values_from = proportion,
+    names_prefix = "prop_",
+    values_fill = 0, # Fills missing classifications with 0% cover instead of NA
+    values_fn = mean
+  )
+
+# 5. Final Merge into Master Dataset
+# Start from the freshly loaded master field data, not a pre-existing df in the workspace.
+df <- field_data %>%
+  # Remove the old, broken prop_ columns to prevent duplicates like 'prop_Invasive.x'
+  select(-starts_with("prop_")) %>% 
+  { 
+    if (anyDuplicated(photo_cover_summary |> select(Site, Subsite, Transect, Quadrat))) {
+      stop("photo_cover_summary is not unique on Site/Subsite/Transect/Quadrat")
+    }
+    left_join(., photo_cover_summary, by = c("Site", "Subsite", "Transect", "Quadrat"))
+  }
+
+write.csv(df, "01_Scripts/chapters/ch1-field/prelim_ch1_data.csv")
+```
+
+
+# 4. Data Exploration
+``` {r cleaned-data}
+df <- read_csv("01_Scripts/chapters/ch1-field/prelim_ch1_data.csv")
+# Define our true ecological photo-derived categories
+eco_photo_cols <- c(
+  "prop_Leaf Litter", "prop_Native Forbs", "prop_Native Grasses", 
+  "prop_Woody Pyrophytic", "prop_Bare Soil", "prop_Invasive", 
+  "prop_Ferns", "prop_Woody Mesic", "prop_Woody Conifer", "prop_Moss and Lichen"
+)
+
+# 1. Aggregate photogrammetry proportions by summing across split quadrat records
+df_quad_prop <- df %>%
+  group_by(Site, Subsite, Transect, Quadrat, Treatment) %>%
+  summarize(across(starts_with("prop_"), ~ sum(.x, na.rm = TRUE)), .groups = "drop") %>%
+  # Filter out the 5 empty quadrats lacking photo data
+  filter(rowSums(across(all_of(eco_photo_cols))) > 0)
+
+# 2. Normalize proportions so that the ecological classes sum to exactly 1.0 per quadrat
+df_quad_prop <- df_quad_prop %>%
+  mutate(total_eco = rowSums(across(all_of(eco_photo_cols)))) %>%
+  mutate(across(all_of(eco_photo_cols), ~ .x / total_eco)) %>%
+  select(-total_eco, -prop_UNCLASSIFIED)
+
+# 3. Aggregate physical field data by taking the mean across quadrat records
+field_cols <- c(
+  "native_grass", "native_forb", "fern", "mesic_woody", "pyro_woody", 
+  "invasive", "moss", "bare_soil", "litter", 
+  "avg_duff_depth_cm", "total_fuel_load_tons_acre"
+)
+
+df_quad_field <- df %>%
+  group_by(Site, Subsite, Transect, Quadrat, Treatment) %>%
+  summarize(across(all_of(field_cols), ~ mean(.x, na.rm = TRUE)), .groups = "drop")
+
+# 4. Merge clean datasets into one unified quadrat-level analytical dataframe
+df_analytical <- inner_join(
+  df_quad_prop, df_quad_field, 
+  by = c("Site", "Subsite", "Transect", "Quadrat", "Treatment")
+)
+```
+
+4.1 Validate our photogrammetry classification workflow by directly comparing photo-derived cover proportions against traditional visual field estimates across six major cover categories.
+``` {r method-validation}
+## 1. Multi-Category Method Validation (Subsite included to prevent duplicate nested keys)
+df_validation <- df_analytical %>%
+  select(Site, Subsite, Treatment, Transect, Quadrat, 
+         litter, `prop_Leaf Litter`,
+         native_forb, `prop_Native Forbs`,
+         native_grass, `prop_Native Grasses`,
+         fern, `prop_Ferns`,
+         invasive, `prop_Invasive`,
+         mesic_woody, `prop_Woody Mesic`,
+         pyro_woody, `prop_Woody Pyrophytic`,
+         `moss`, `prop_Moss and Lichen`) %>%
+  pivot_longer(
+    cols = -c(Site, Subsite, Treatment, Transect, Quadrat),
+    names_to = "Metric",
+    values_to = "Value"
+  ) %>%
+  mutate(
+    Source = if_else(str_detect(Metric, "prop_"), "Photo", "Field"),
+    Cover_Type = case_when(
+      str_detect(Metric, "litter|Leaf Litter") ~ "Leaf Litter",
+      str_detect(Metric, "native_forb|Native Forbs") ~ "Native Forbs",
+      str_detect(Metric, "native_grass|Native Grasses") ~ "Native Grasses",
+      str_detect(Metric, "fern|Ferns") ~ "Ferns",
+      str_detect(Metric, "invasive|Invasive") ~ "Invasives",
+      str_detect(Metric, "moss|Moss and Lichen") ~ "Moss & Lichen"
+    )
+  ) %>%
+  select(-Metric) %>%
+  pivot_wider(names_from = Source, values_from = Value)
+
+# Generate Peer-Review Validation Scatterplot with 1:1 Reference Line
+ggplot(df_validation, aes(x = Field / 100, y = Photo)) +
+  geom_point(aes(color = Treatment), alpha = 0.6, size = 2) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dotted", color = "grey50") +
+  # Fixed the deprecated 'size' warning to 'linewidth'
+  geom_smooth(method = "lm", color = "black", se = TRUE, linetype = "dashed", linewidth = 0.8) +
+  facet_wrap(~ Cover_Type, scales = "free") +
+  scale_color_brewer(palette = "Set1") +
+  theme_bw() +
+  labs(
+    title = "Method Validation: Photogrammetry vs. Field Estimates",
+    subtitle = "Faceted comparison showing photo-derived proportions vs. field visual estimates",
+    x = "Field Visual Estimate (Proportion, 0-1)",
+    y = "Photogrammetry Estimate (Proportion, 0-1)"
+  ) +
+  theme(
+    strip.text = element_text(face = "bold", size = 10),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## 4.2 Average Ground Cover Proportions
+``` {r ground-cover}
+df_composition <- df_analytical %>%
+  select(Treatment, all_of(eco_photo_cols)) %>%
+  pivot_longer(cols = all_of(eco_photo_cols), names_to = "Cover_Type", values_to = "Proportion") %>%
+  mutate(Cover_Type = str_replace(Cover_Type, "prop_", "")) %>%
+  group_by(Treatment, Cover_Type) %>%
+  summarize(Mean_Proportion = mean(Proportion, na.rm = TRUE), .groups = "drop")
+
+ggplot(df_composition, aes(x = Treatment, y = Mean_Proportion, fill = Cover_Type)) +
+  geom_col(color = "black", width = 0.5, size = 0.3) +
+  scale_fill_viridis_d(option = "mako", name = "Cover Category") +
+  theme_bw() +
+  labs(
+    title = "Ground Cover Composition by Prescribed Fire Treatment",
+    subtitle = "Aggregated quadrat-level photo proportions normalized to 1.0",
+    x = "Treatment",
+    y = "Mean Proportion"
+  ) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+# 5. Prelim Results
+## 5.1 Hill Numbers
+``` {r hill-numbers}
+## 3. Calculate Hill Numbers
+# Extract just the normalized ecological cover proportions matrix
+cover_matrix <- df_analytical %>% select(all_of(eco_photo_cols))
+
+df_analytical <- df_analytical %>%
+  mutate(
+    # q = 0: Cover Type Richness
+    hill_q0 = rowSums(cover_matrix > 0),
+    # q = 1: Exponential of Shannon Diversity (Common Classes)
+    hill_q1 = exp(diversity(cover_matrix, index = "shannon")),
+    # q = 2: Inverse Simpson Diversity (Dominant Classes)
+    hill_q2 = diversity(cover_matrix, index = "invsimpson")
+  )
+
+# Reshape Hill numbers for plotting
+df_hill_long <- df_analytical %>%
+  select(Site, Treatment, hill_q0, hill_q1, hill_q2) %>%
+  pivot_longer(cols = starts_with("hill_"), names_to = "Order", values_to = "Diversity") %>%
+  mutate(Order = case_when(
+    Order == "hill_q0" ~ "q = 0 (Richness)",
+    Order == "hill_q1" ~ "q = 1 (Shannon Diversity)",
+    Order == "hill_q2" ~ "q = 2 (Simpson Diversity)"
+  ))
+
+# Diversity Boxplot
+ggplot(df_hill_long, aes(x = Treatment, y = Diversity, fill = Treatment)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21, outlier.fill = "white") +
+  facet_wrap(~ Order, scales = "free_y") +
+  scale_fill_brewer(palette = "Set2") +
+  theme_bw() +
+  labs(
+    title = "Ground Cover Structural Complexity via Hill Numbers",
+    y = "Effective Number of Cover Types",
+    x = "Treatment"
+  ) +
+  theme(
+    strip.text = element_text(face = "bold", size = 11),
+    plot.title = element_text(face = "bold"),
+    legend.position = "none"
+  )
+
+# Testing fire's impact on Shannon diversity (q = 1) while accounting for nesting
+model_q1 <- lmer(
+  hill_q1 ~ Treatment + (1 | Site/Subsite/Transect), 
+  data = df_analytical
+)
+summary(model_q1)
+
+# Testing fire's impact on Simpson diversity (q = 2)
+model_q2 <- lmer(
+  hill_q2 ~ Treatment + (1 | Site/Subsite/Transect), 
+  data = df_analytical
+)
+summary(model_q2)
+```
+

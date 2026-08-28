@@ -1,0 +1,204 @@
+---
+title: "Field Data Exploration"
+format: html
+---
+
+## Setup and Data Preparation
+
+```{r setup, echo = FALSE}
+
+library(dplyr)
+library(ggplot2)
+library(car)
+library(broom)
+library(patchwork)
+library(knitr)
+
+# Load and clean data
+df <- read.csv('prelim_ch1_data.csv') %>%
+  mutate(
+    Treatment = factor(ifelse(Treatment == 'Unurned', 'Unburned', Treatment), 
+                       levels = c("Unburned", "Burned")),
+    Site = trimws(Site),
+    midstory_total = rowSums(select(., mid_pyro, mid_mesic, mid_conifer), na.rm = TRUE),
+    
+    # Chronological ordering based on Years Since Burn
+    Years_Since_Burn = case_when(
+      Treatment == "Unburned" ~ 0,
+      Site == "DANS MTN" ~ 1,
+      Site %in% c("FINZEL", "FORT HILL", "WARRIOR MTN") ~ 2,
+      Site == "SIDLING HILL" ~ 5.5, 
+      TRUE ~ NA_real_
+    ),
+    Site = factor(Site, levels = c("DANS MTN", "FINZEL", "FORT HILL", "WARRIOR MTN", "SIDLING HILL"))
+  )
+
+# Global plot theme
+my_theme <- theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 35, hjust = 1, size = 9),
+        plot.title = element_text(size = 11, face = "bold"))
+```
+
+---
+
+## Part 1: Chronological Shifts (Abiotic & Biotic)
+
+```{r grid-1-shifts, fig.width=10, fig.height=5}
+p_shift_duff <- ggplot(df %>% filter(!is.na(avg_duff_depth_cm)), aes(x = Site, y = avg_duff_depth_cm, fill = Treatment)) +
+  geom_boxplot(alpha = 0.8, outlier.shape = NA) + 
+  scale_fill_manual(values = c("#D95F02", "#1B9E77")) + my_theme +
+  labs(title = "Abiotic Shift: Duff Depth", y = "Duff (cm)", x = "")
+
+p_shift_nat <- ggplot(df %>% filter(!is.na(total_pyro_herb)), aes(x = Site, y = total_pyro_herb, fill = Treatment)) +
+  geom_boxplot(alpha = 0.8, outlier.shape = NA) + 
+  scale_fill_manual(values = c("#D95F02", "#1B9E77")) + my_theme +
+  labs(title = "Biotic Shift: Native Herbs", y = "Cover (%)", x = "")
+
+grid_shifts <- (p_shift_duff / p_shift_nat) + plot_layout(guides = "collect")
+grid_shifts
+```
+
+### Key Discussion Points
+*   **Chronological Organization:** The sites are ordered from left to right by Time Since Burn (from 1 year post-fire at Dan's Mountain to roughly 5-7 years at Sideling Hill).
+*   **The Abiotic Reset is Immediate:** We see duff depth (top plot) drop significantly 1 year post burn.
+*   **The Biotic Lag:** Native herbaceous recovery (bottom plot) does not respond immediately
+
+---
+
+## Part 2: Mechanistic Linkages & Diagnostics
+
+```{r grid-2-mechanisms, fig.width=10, fig.height=4.5}
+p_mech_duff <- ggplot(df %>% filter(!is.na(avg_duff_depth_cm) & !is.na(total_pyro_herb)), 
+                      aes(x = avg_duff_depth_cm, y = total_pyro_herb, color = Treatment)) +
+  geom_point(alpha = 0.5) + geom_smooth(method = "lm", se = FALSE, linewidth = 1.2) +
+  scale_color_manual(values = c("#D95F02", "#1B9E77")) + my_theme +
+  labs(title = "Mechanism 1: Duff Depth vs. Native Recovery", x = "Duff Depth (cm)", y = "Native Herbs (%)")
+
+p_mech_soil <- ggplot(df %>% filter(!is.na(bare_soil) & !is.na(total_invasive)), 
+                      aes(x = bare_soil, y = total_invasive, color = Treatment)) +
+  geom_point(alpha = 0.5) + geom_smooth(method = "lm", se = FALSE, linewidth = 1.2) +
+  scale_color_manual(values = c("#D95F02", "#1B9E77")) + my_theme +
+  labs(title = "Mechanism 2: Bare Soil vs. Invasive Runways", x = "Bare Soil (%)", y = "Invasive Cover (%)")
+
+grid_mechanisms <- (p_mech_duff | p_mech_soil) + plot_layout(guides = "collect")
+grid_mechanisms
+```
+
+```{r diagnostics}
+#| code-summary: "Diagnostic Statistical Outputs"
+cat("--- Variance Check (Levene's Test) ---\n")
+p_lev <- leveneTest(avg_duff_depth_cm ~ Site, data = df)$`Pr(>F)`[1]
+cat("p-value:", round(p_lev, 4), "\n")
+cat(ifelse(p_lev < 0.05, "ACTION: Use Mixed Models (Site as random effect).\n", "ACTION: ANOVA is safe.\n"))
+
+cat("\n--- Interaction Check (Duff * Burned on Native Herbs) ---\n")
+interact_p <- tidy(lm(total_pyro_herb ~ avg_duff_depth_cm * Treatment, data = df)) %>% 
+  filter(grepl(":", term)) %>% pull(p.value)
+cat("p-value:", round(interact_p, 4), "\n")
+cat(ifelse(interact_p < 0.05, "ACTION: Do not lump. Slopes are diverging.\n", "ACTION: Safe to lump.\n"))
+```
+
+### Key Discussion Points
+*   **The Interaction Problem:** The statistical output confirms an interaction effect (diverging trendlines in Mechanism 1). Duff dictates plant growth differently depending on fire presence, meaning we must retain an interaction term in our mixed-effects model.
+*   **Invasive Runways:** Mechanism 2 highlights a risk factor. Exposing too much bare soil in burned plots appears to disproportionately favor invasive establishment.
+
+---
+
+## Part 3: Fuel Consumptions (Fire Intensity Proxies)
+
+```{r grid-3-fuels, fig.width=10, fig.height=4.5}
+p_fuel_1hr <- ggplot(df %>% filter(!is.na(load_1hr_tons)), aes(x = Site, y = load_1hr_tons, fill = Treatment)) +
+  geom_boxplot(alpha = 0.8, outlier.shape = NA) + 
+  scale_fill_manual(values = c("#D95F02", "#1B9E77")) + my_theme +
+  labs(title = "1-Hour Fuels (Flashy)", y = "Tons/Ac", x = "")
+
+p_fuel_tot <- ggplot(df %>% filter(!is.na(total_fuel_load_tons_acre)), aes(x = Site, y = total_fuel_load_tons_acre, fill = Treatment)) +
+  geom_boxplot(alpha = 0.8, outlier.shape = NA) + 
+  scale_fill_manual(values = c("#D95F02", "#1B9E77")) + my_theme +
+  labs(title = "Total Fuel Loads", y = "Tons/Ac", x = "")
+
+grid_fuels <- (p_fuel_1hr | p_fuel_tot) + plot_layout(guides = "collect")
+grid_fuels
+```
+
+### Key Discussion Points
+*   **Addressing Site Inconsistencies:** Use fuel reduction as a proxy for fire intensity?
+*   **The Stalled Fires:** Fort Hill and Finzel show virtually no reduction in 1-hour or total fuels, explaining the lack of abiotic reset. 
+*   **Statistical Power vs. Biological Reality:** At some sites, sample sizes are too small to yield p < 0.05 for fuel reduction, despite obvious ecological stalling. We need to frame these sites around low fire intensity rather than just biological failure.
+
+---
+
+## Part 4: Comprehensive Significance Sweep
+
+```{r significance-sweeper, echo=FALSE}
+#| code-summary: "Automated loop to find all significant relationships"
+
+# Define the core continuous variables to test
+vars_to_test <- c(
+  "avg_duff_depth_cm", "bare_soil", 
+  "total_pyro_herb", "total_invasive", "total_pyro_regen", "midstory_total",
+  "load_1hr_tons", "load_10hr_tons", "load_100hr_tons", "total_fuel_load_tons_acre"
+)
+
+# Create an empty list to store results
+results_list <- list()
+
+# Loop through every site and every variable
+for(s in unique(df$Site)) {
+  for(v in vars_to_test) {
+    
+    # Subset data and remove NAs for the specific variable
+    sub_data <- df %>% filter(Site == s, !is.na(!!sym(v)))
+    
+    # Ensure there is enough variance and sample size to run a t-test
+    n_burned <- sum(sub_data$Treatment == "Burned")
+    n_unburned <- sum(sub_data$Treatment == "Unburned")
+    
+    if(n_burned >= 2 & n_unburned >= 2) {
+      
+      # Use tryCatch to prevent the loop from breaking on zero-variance errors
+      tt <- try(t.test(as.formula(paste(v, "~ Treatment")), data = sub_data), silent = TRUE)
+      
+      if(class(tt) != "try-error") {
+        # Keep it if p < 0.10 to capture both significant and marginal relationships
+        if(tt$p.value < 0.10) {
+          results_list[[length(results_list) + 1]] <- data.frame(
+            Site = s,
+            Metric = v,
+            Unburned_Mean = round(tt$estimate[1], 2),
+            Burned_Mean = round(tt$estimate[2], 2),
+            P_Value = round(tt$p.value, 4),
+            Status = ifelse(tt$p.value < 0.05, "**Significant**", "Marginal")
+          )
+        }
+      }
+    }
+  }
+}
+
+# Bind everything into a clean table and sort by Site and P-Value
+sig_table <- bind_rows(results_list) %>%
+  arrange(Site, P_Value) %>%
+  # Clean up the metric names for better readability in the meeting
+  mutate(Metric = case_when(
+    Metric == "avg_duff_depth_cm" ~ "Duff Depth (cm)",
+    Metric == "bare_soil" ~ "Bare Soil (%)",
+    Metric == "total_pyro_herb" ~ "Native Herbs (%)",
+    Metric == "total_invasive" ~ "Invasive Cover (%)",
+    Metric == "total_pyro_regen" ~ "Woody Regen (%)",
+    Metric == "midstory_total" ~ "Midstory Stems",
+    Metric == "load_1hr_tons" ~ "1-hr Fuels (Tons)",
+    Metric == "load_10hr_tons" ~ "10-hr Fuels (Tons)",
+    Metric == "load_100hr_tons" ~ "100-hr Fuels (Tons)",
+    Metric == "total_fuel_load_tons_acre" ~ "Total Fuels (Tons)",
+    TRUE ~ Metric
+  ))
+
+# Render as a clean markdown table
+kable(sig_table, row.names = FALSE, align = c("l", "l", "c", "c", "c", "l"))
+```
+
+### Key Discussion Points
+*   **The Full Picture:** This table reveals every metric that shifted at a $p < 0.10$ threshold.
+*   **Marginal vs. Significant:** Relationships labeled "Marginal" ($p$ between $0.05$ and $0.10$) are highly important for our discussion. Given our small sample sizes at certain sites, these marginal $p$-values could represent massive ecological shifts (large effect sizes) that are simply underpowered statistically. 
+*   **Unexpected Cascades:** We can scan this list to see if abiotic changes (like bare soil or duff) are consistently pairing with biotic shifts (like invasive runways or native recovery) at specific sites.

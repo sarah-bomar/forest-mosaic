@@ -1,0 +1,96 @@
+---
+title: "One-on-One Meeting Aug 26, 2026"
+format: html
+---
+
+# Setup
+```{r setup}
+#| label: setup
+
+# Core Libraries
+library(tidyverse)
+library(lme4)
+library(lmerTest)
+library(vegan)
+library(ranger)
+library(patchwork)
+library(knitr)
+library(broom.mixed)
+
+# Load data and construct response variable
+
+df <- read.csv("01_Scripts/chapters/ch1-field/prelim_ch1_data.csv")
+
+native_understory_cols <- grep("prop_Native.Grasses|prop_Native.Forbs|prop_Ferns|prop_Woody.Pyrophytic", names(df), value = TRUE)
+midstory_cols <- grep("mid_pyro|mid_mesic|mid_conifer", names(df), value = TRUE)
+
+df <- df |>
+    mutate(
+        Treatment = factor(Treatment, levels = c("Unburned", "Burned")),
+        Site = factor(trimws(Site), levels = c("DANS MTN", "FINZEL", "FORT HILL", "WARRIOR MTN", "SIDELING HILL")),
+        # Combined native understory (native forbs, native graminoids, ferns, and pyrophytic regen)
+        native_understory_total = rowSums(across(all_of(native_understory_cols)), na.rm = TRUE),
+        midstory_total = rowSums(across(all_of(midstory_cols)), na.rm = TRUE)
+    )
+
+# Global ggplot theme
+my_theme <- theme_minimal(base_size = 11) +
+    theme(
+        axis.text.x = element_text(angle = 35, hjust = 1),
+        plot.title = element_text(face = "bold", size = 14),
+        legend.position = "bottom"
+    )
+
+# Set Seed
+set.seed(123)
+```
+
+# Look for significance with mixed models instead of t-tests
+``` {r mixed_models}
+#| label: mixed_models
+
+# continuous metrics to evaluate
+metrics <- c("native_understory_total", "midstory_total", "avg_duff_depth_cm", "prop_Bare.Soil", "prop_Leaf.Litter", "prop_Invasive", "prop_Woody.Mesic","load_1hr_tons", "load_10hr_tons", "load_100hr_tons", "load_1000hr_sound_tons", "load_1000hr_rotten_tons", "total_fuel_load_tons_acre")
+
+# Fit pooled LMMs with Site as a random intercept
+sweep_results <- map_dfr(metrics, function(m) {
+  
+  # Model structure: Response ~ Fixed Treatment + Random Site Intercept
+  formula_str <- as.formula(paste(m, "~ Treatment + (1|Site)"))
+  fit <- lmer(formula_str, data = df)
+  
+  # Extract fixed effect parameter for the Burned treatment contrast
+  tidy(fit, effects = "fixed") |> 
+    filter(term == "TreatmentBurned") |> 
+    mutate(Metric = m)
+}) |> 
+  mutate(
+    # Calculate Benjamini-Hochberg False Discovery Rate (FDR) adjusted p-value
+    p.adj = p.adjust(p.value, method = "BH"),
+    
+    # Categorize statistical outcomes to highlight FDR impact
+    Significance_Status = case_when(
+      p.adj < 0.05 ~ "Robust (FDR < 0.05)",
+      p.value < 0.05 ~ "Unadjusted Only (p < 0.05)",
+      TRUE ~ "Non-significant"
+    )
+  ) |> 
+  # Retain both base (uncorrected) and adjusted p-values for advisor comparison
+  select(
+    `Ecosystem Metric` = Metric, 
+    `Effect Size` = estimate, 
+    `Std. Error` = std.error, 
+    `t-statistic` = statistic, 
+    `Base p-value` = p.value, 
+    `Adjusted p-value (FDR)` = p.adj, 
+    `Status` = Significance_Status
+  )
+
+# Output formatted Markdown table
+kable(
+  sweep_results, 
+  digits = 4, 
+  align = c("l", "r", "r", "r", "r", "r", "l"),
+  caption = "Table 1.1: Mixed-Effects Models evaluating prescribed fire treatment responses with unadjusted base p-values and FDR-adjusted p-values."
+)
+```

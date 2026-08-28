@@ -1,0 +1,224 @@
+---
+title: "Untitled"
+format: html
+---
+## 1. Setup and Environment Configuration
+```{r setup}
+# Core data manipulation and visualization
+library(tidyverse)
+library(fs)
+library(corrplot)
+
+# Statistical modeling & Community Ecology
+library(lme4)        # Linear mixed-effects models
+library(lmerTest)    # p-values for lme4
+library(vegan)       # Diversity and ordination analysis
+library(indicspecies)# Indicator species analysis
+
+# Optional parallel execution for high-throughput photo processing
+library(furrr)
+plan(multisession, workers = availableCores() - 1)
+```
+
+## 2. Load and Clean Master Field Datasheet
+This step cleans raw field attributes and applies Brown's 1974 planar intersect formulas.
+```{r clean_fuel}
+field_raw <- read.csv("02_Data/ch1-field/FIELD_COLLECTED_ONLY.csv")
+
+# Planar Intersect Constants (Brown 1974)
+L_1hr_m    <- 3   # 1-hr fuels measured over 3m
+L_10hr_m   <- 3   # 10-hr fuels measured over 3m
+L_100hr_m  <- 3   # 100-hr fuels measured over 3m
+L_1000hr_m <- 10  # 1000-hr fuels measured over 10m
+
+m_to_ft            <- 3.28084
+cm_to_in           <- 1 / 2.54
+tons_acre_to_mg_ha <- 2.2417
+
+# Standardize site mapping dictionary to align short codes and long names
+site_alias_map <- c(
+  "FINZ"            = "FINZEL",
+  "FINZEL"          = "FINZEL",
+  "SHCP"            = "SIDLING HILL",
+  "SIDELING HILL"   = "SIDLING HILL",
+  "SIDLING HILL"    = "SIDLING HILL",
+  "WARR"            = "WARRIOR MTN",
+  "WARRIOR MOUNTAIN"= "WARRIOR MTN",
+  "WARRIOR MTN"     = "WARRIOR MTN",
+  "DANS"            = "DANS MTN",
+  "DANS MOUNTAIN"   = "DANS MTN",
+  "DANS MTN"        = "DANS MTN",
+  "FTHI"            = "FORT HILL",
+  "FORT HILL"       = "FORT HILL"
+)
+
+field_data <- field_raw |> 
+  # 1. Standardize core identifiers
+  mutate(
+    Site_Raw = toupper(trimws(Site)),
+    Site     = recode(Site_Raw, !!!site_alias_map, .default = Site_Raw),
+    Subsite  = toupper(trimws(as.character(Subsite))),
+    Transect = as.numeric(Transect),
+    Quadrat  = as.numeric(Quadrat)
+  ) |> 
+  
+  # 2. Fill missing fuel counts with zero for math operations
+  mutate(across(
+    c(count_1hr, count_10hr, count_100hr, 
+      sound1, sound2, sound3, rotten1, rotten2, rotten3), 
+    ~ replace_na(as.numeric(.), 0)
+  )) |> 
+  
+  # 3. Compute derived fuel metrics
+  mutate(
+    avg_duff_depth_cm       = (replace_na(duff1, 0) + replace_na(duff2, 0)) / 2,
+    total_pyro_herb         = replace_na(native_grass, 0) + replace_na(native_forb, 0),
+    total_pyro_regen        = replace_na(pyro_woody, 0),
+    total_mesic_competitors = replace_na(mesic_woody, 0) + replace_na(fern, 0),
+    total_invasive          = replace_na(invasive, 0),
+    
+    # Transect conversions to feet
+    L_1hr_ft    = L_1hr_m * m_to_ft,
+    L_10hr_ft   = L_10hr_m * m_to_ft,
+    L_100hr_ft  = L_100hr_m * m_to_ft,
+    L_1000hr_ft = L_1000hr_m * m_to_ft,
+    
+    # FWD calculations
+    load_1hr_tons   = (0.0953 * count_1hr) / L_1hr_ft,
+    load_10hr_tons  = (1.824 * count_10hr) / L_10hr_ft,
+    load_100hr_tons = (14.51 * count_100hr) / L_100hr_ft,
+    
+    # CWD calculations
+    sum_d2_sound_in  = ((sound1 * cm_to_in)^2 + (sound2 * cm_to_in)^2 + (sound3 * cm_to_in)^2),
+    sum_d2_rotten_in = ((rotten1 * cm_to_in)^2 + (rotten2 * cm_to_in)^2 + (rotten3 * cm_to_in)^2),
+    
+    load_1000hr_sound_tons  = (4.656 * sum_d2_sound_in) / L_1000hr_ft,
+    load_1000hr_rotten_tons = (3.492 * sum_d2_rotten_in) / L_1000hr_ft,
+    
+    total_fuel_load_tons_acre = load_1hr_tons + load_10hr_tons + load_1000hr_sound_tons + load_1000hr_rotten_tons,
+    total_fuel_load_mg_ha     = total_fuel_load_tons_acre * tons_acre_to_mg_ha
+  ) |> 
+  select(-ends_with("_ft"), -starts_with("sum_d2_"))
+
+glimpse(field_data)
+```
+
+### Data Merging: Ground Cover Photo CSVs to Field Data
+``` {r merge_ground_cover}
+# Load raw filenames into a tibble
+file_list <- list.files("01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/quadrat_data", pattern = "\\.csv$", full.names = TRUE)
+file_data <- tibble(filename = file_list)
+
+clean_file_data <- file_data |> 
+  mutate(
+    #Extract the site name
+    site = str_extract(filename, "(?<=Summer2026_)[A-Za-z_']+?(?=_([BU]\\d))"),
+
+    # Extract the plot identifier (e.g., U1-2-5 or B10)
+    plot_id = str_extract(filename, "[BU]\\d+(?:-\\d+-\\d+)?"),
+
+    #Extract treatment from the first letter of the plot_id
+    treatment = ifelse(str_starts(plot_id, "B"), "Burned", "Control")
+  ) |> 
+    # Clean up incosistent site naming conventions eg. removing trailing underscores
+  mutate(site = str_replace_all(site, "_$", ""))
+
+  head(clean_file_data)
+```
+
+
+
+## 3. Ground Cover Photo Data Processing and Integration
+This section parses photo CSVs, reconciles differing plot identification naming patterns across transect and grid sites, calculates proportional ground cover, and merges the result back to the master field data.
+
+```{r ground_photos}
+# Locate warped photo CSVs
+ground_csv_files <- list.files(
+  path = "01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/quadrat_data", 
+  pattern = "_warped_data\\.csv$", 
+  full.names = TRUE
+)
+
+# Robust filename parser handling both Transect (e.g. U1-2-5) and Grid (e.g. B10, BG-10) formats
+process_ground_csv <- function(filepath) {
+  df_photo <- read_csv(filepath, show_col_types = FALSE)
+  fname    <- basename(filepath)
+  
+  # Extracts: [1]=SeasonYear, [2]=Site, [3]=PlotID
+  match_data <- str_match(fname, "^([A-Za-z0-9]+)_([A-Za-z0-9]+)_([A-Za-z0-9-]+)_warped_data\\.csv$")
+  
+  if (!is.na(match_data[1, 1])) {
+    site_raw <- match_data[1, 3]
+    plot_id  <- match_data[1, 4]
+    
+    # Standardize site name using lookup map
+    site_clean <- recode(toupper(site_raw), !!!site_alias_map, .default = toupper(site_raw))
+    
+    if (str_detect(plot_id, "-")) {
+      parts <- str_split(plot_id, "-")[[1]]
+      if (length(parts) == 3) {
+        # Format: Subsite-Transect-Quadrat (e.g., U1-2-5)
+        subsite  <- toupper(parts[1])
+        transect <- as.numeric(parts[2])
+        quadrat  <- as.numeric(parts[3])
+      } else {
+        # Format: Subsite-Quadrat (e.g., BG-10)
+        subsite  <- toupper(parts[1])
+        transect <- NA_real_
+        quadrat  <- as.numeric(parts[2])
+      }
+    } else {
+      # Format: Grid Plot ID (e.g., B10 -> Subsite B, Quadrat 10)
+      subsite  <- str_extract(plot_id, "^[A-Za-z]+") |> toupper()
+      transect <- NA_real_
+      quadrat  <- as.numeric(str_extract(plot_id, "\\d+"))
+    }
+    
+    df_photo %>%
+      mutate(
+        file_name = fname,
+        Site      = site_clean,
+        Subsite   = subsite,
+        Transect  = transect,
+        Quadrat   = quadrat
+      )
+  } else {
+    warning(paste("Pattern match failed for:", fname))
+    return(NULL)
+  }
+}
+
+# Read and bind photo records (using parallel processing if large volume)
+combined_ground_cover <- future_map_dfr(ground_csv_files, process_ground_csv) %>%
+  drop_na(Site, Quadrat)
+
+# Summarize point counts to relative cover proportions per quadrat key
+photo_cover_summary <- combined_ground_cover %>%
+  # Standardize classification text
+  mutate(classification = trimws(classification)) %>%
+  group_by(Site, Subsite, Transect, Quadrat, classification) %>%
+  summarize(point_count = n(), .groups = "drop") %>%
+  group_by(Site, Subsite, Transect, Quadrat) %>%
+  mutate(proportion = point_count / sum(point_count)) %>%
+  ungroup() %>%
+  # Pivot into wide format: cover types as columns
+  pivot_wider(
+    id_cols     = c(Site, Subsite, Transect, Quadrat),
+    names_from  = classification, 
+    values_from = proportion,
+    names_prefix= "prop_",
+    values_fill = 0,
+    values_fn   = mean
+  )
+
+# Perform join with key matching logic on available spatial keys
+df <- field_data %>%
+  select(-starts_with("prop_")) %>%
+  left_join(
+    photo_cover_summary, 
+    by = c("Site", "Subsite", "Transect", "Quadrat")
+  )
+
+# Export cleaned analytical dataset
+write_csv(df, "01_Scripts/chapters/ch1-field/prelim_ch1_data.csv")
+```
