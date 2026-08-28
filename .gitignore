@@ -1,0 +1,130 @@
+# ==============================================================================
+# DISSERTATION GIT IGNORE
+# ==============================================================================
+02_Data/tmp/*
+03_Writing/*
+04_Admin/*
+05_Defunct/*
+
+# MISC
+*.pptx
+
+# ==============================================================================
+# LARGE SPATIAL & ECOHYDROLOGICAL DATASETS
+# Heavy raster, vector, point cloud, and remote sensing files (GEDI, Sentinel, DEMs)
+# ==============================================================================
+# Raster formats
+*.heic
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.img
+*.grd
+*.gri
+*.asc
+*.sdat
+*.sgrd
+*.NEF
+
+# NetCDF & HDF5 (NicheMapR, CHELSA, GEDI L2B)
+*.nc
+*.nc4
+*.cdf
+*.h5
+*.hdf
+*.he5
+
+# LiDAR & Point Cloud Data
+*.las
+*.laz
+
+# Large Vector Formats & Databases
+*.gpkg
+*.gdb/
+*.mdf
+*.sqlite
+*.sqlite3
+*.kml
+
+# Shapefile component files (Keep .shp optional if tracked, ignore binary sidecars)
+*.dbf
+*.prj
+*.sbn
+*.sbx
+*.shp.xml
+*.shx
+*.cpg
+
+# ==============================================================================
+# FORTRAN & NICHEMAPR COMPILED BINARIES
+# Fortran subroutines (microrun, gfortran) and scratch outputs
+# ==============================================================================
+*.o
+*.mod
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.dat
+*.bin
+
+# ==============================================================================
+# R LANGUAGE & POSITRON ARTIFACTS
+# Workspace images, history, and user settings
+# ==============================================================================
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+*.Rout
+.httr-oauth
+
+# Keep environment variables safe
+.Renviron
+.env
+
+# ==============================================================================
+# PYTHON & VIRTUAL ENVIRONMENTS
+# Python bytecode, environment folders, and test caches
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# Jupyter & Pytest
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================================================================
+# IDE & OS METADATA (POSITRON / VS CODE / SYSTEM)
+# ==============================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.positron/
+.idea/
+
+# OS System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
