@@ -1,12 +1,10 @@
 # ==============================================================================
 # DISSERTATION GIT IGNORE
 # ==============================================================================
-02_Data/tmp/*
-03_Writing/*
+00_Literature/*
 04_Admin/*
-05_Defunct/*
+06_Defunct/*
 
-02_Data/ch1-field/Plant ID Guide/FSUS_2023_Northern_Tier.pdf
 
 # MISC
 *.pptx

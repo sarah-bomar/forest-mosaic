@@ -8,19 +8,21 @@
 # SET WORKING DIRECTORY TO THE CORRECT FOLDER
 
 import cv2
+import glob
 import numpy as np
 import os
-import glob
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 # --- 1. Setup Paths & Parameters ---
-input_folder = "01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/raw_images/"
-output_folder = "01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/warped_images/"
+root_dir = Path("ch1_01_warp_quadrat_images.py").resolve().parent.parent
+input_folder = root_dir / "02_Data/raw/ch1_quadrat_images/"
+output_folder = root_dir / "02_Data/processed/ch1_warped_images/"
 target_dimension = 1000  # Outputs a perfect 1000x1000 pixel square
 padding_top = 60         # Creates a dedicated 60px tall header banner above the image
 
 # Look for TIFF files (handles both .tif and .tiff)
-image_files = glob.glob(os.path.join(input_folder, "*.[tT][iI][fF]*"))
+image_files = glob.glob(os.path.join(input_folder, "2026" & "*.[tT][iI][fF]*"))
 
 # Global variables to track state across the mouse handler
 clicks = []
