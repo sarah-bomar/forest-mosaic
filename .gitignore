@@ -14,6 +14,8 @@
 *.RDS
 *.xml
 02_Data/processed/MU_FIA_67/*
+02_Data/processed/MU_State Boundaries NAD83/*
+02_Data/processed/MU_State Boundaries WGS84/*
 
 # ==============================================================================
 # LARGE SPATIAL & ECOHYDROLOGICAL DATASETS
