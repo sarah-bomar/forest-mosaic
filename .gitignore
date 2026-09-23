@@ -13,6 +13,7 @@
 *.lock
 *.RDS
 *.xml
+02_Data/processed/MU_FIA_67/*
 
 # ==============================================================================
 # LARGE SPATIAL & ECOHYDROLOGICAL DATASETS
