@@ -7,22 +7,35 @@
 
 # SET WORKING DIRECTORY TO THE CORRECT FOLDER
 
-import cv2
 import glob
-import numpy as np
 import os
 from pathlib import Path
+
+import cv2
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 # --- 1. Setup Paths & Parameters ---
-root_dir = Path("ch1_01_warp_quadrat_images.py").resolve().parent.parent
+root_dir = Path("ch1_01_warp_quadrat_images.py").resolve().parent
 input_folder = root_dir / "02_Data/raw/ch1_quadrat_images/"
-output_folder = root_dir / "02_Data/processed/ch1_warped_images/"
+output_folder = root_dir / "02_Data/processed/ch1_warped_quadrat_images/"
 target_dimension = 1000  # Outputs a perfect 1000x1000 pixel square
 padding_top = 60         # Creates a dedicated 60px tall header banner above the image
 
 # Look for TIFF files (handles both .tif and .tiff)
-image_files = glob.glob(os.path.join(input_folder, "2026" & "*.[tT][iI][fF]*"))
+all_image_files = glob.glob(os.path.join(input_folder, "*2026*.[tT][iI][fF]*"))
+
+# Filter out files that have already been processed
+processed_files = set(f.stem for f in output_folder.glob("*2026*.[tT][iI][fF]*"))
+image_files = [f for f in all_image_files if Path(f).stem not in processed_files]
+
+print(f"Found {len(all_image_files)} total TIFF files with '2026' in the name")
+print(f"Already processed: {len(processed_files)}")
+print(f"Remaining to process: {len(image_files)}")
+print()
+for f in image_files:
+    print(f"  - {f}")
+print()
 
 # Global variables to track state across the mouse handler
 clicks = []

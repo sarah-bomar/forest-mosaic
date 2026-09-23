@@ -2,12 +2,15 @@
 # DISSERTATION GIT IGNORE
 # ==============================================================================
 00_Literature/*
+03_Writing/*
 04_Admin/*
 06_Defunct/*
 
 
 # MISC
 *.pptx
+*.pdf
+*.lock
 
 # ==============================================================================
 # LARGE SPATIAL & ECOHYDROLOGICAL DATASETS
@@ -18,6 +21,9 @@
 *.jpg
 *.jpeg
 *.png
+*.tif.ovr
+*.tif.ovr.xml
+*.tif.aux.xml
 *.tif
 *.tiff
 *.img
