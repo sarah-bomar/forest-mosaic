@@ -12,6 +12,7 @@
 *.pdf
 *.lock
 *.RDS
+*.xml
 
 # ==============================================================================
 # LARGE SPATIAL & ECOHYDROLOGICAL DATASETS
