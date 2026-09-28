@@ -16,11 +16,11 @@ if (!dir.exists(quadrat_data_dir)) {
 }
 
 # Tells Shiny to serve images instantly without R processing lag
-addResourcePath("warped", warped_images_dir)
+addResourcePath("quadrat_images", warped_images_dir)
 
 # --- 2. Categories & Colors ---
 class_colors <- c(
-  "Native Grasses" = "#a6cee3",
+  "Native Grasses" = "#1b9e77",
   "Native Forbs" = "#1f78b4",
   "Ferns" = "#b2df8a",
   "Woody Mesic" = "#33a02c",
@@ -30,7 +30,8 @@ class_colors <- c(
   "Leaf Litter" = "#6a3d9a",
   "UNCLASSIFIED" = "white",
   "Moss and Lichen" = "#de14d7",
-  "Woody Coniferous" = "#e0f542"
+  "Woody Coniferous" = "#e0f542",
+  "Live Tree" = "#228b22"
 )
 
 # --- 3. User Interface ---
@@ -90,7 +91,7 @@ ui <- fluidPage(
           actionButton(
             "btn_grass",
             "Native Grasses",
-            style = "background:#a6cee3; width:100%; margin-bottom:5px;"
+            style = "background:#1b9e77; color:white; width:100%; margin-bottom:5px;"
           ),
           actionButton(
             "btn_forbs",
@@ -100,7 +101,7 @@ ui <- fluidPage(
           actionButton(
             "btn_ferns",
             "Ferns",
-            style = "background:#b2df8a; width:100%; margin-bottom:5px;"
+            style = "background:#b2df8a; color:white; width:100%; margin-bottom:5px;"
           ),
           actionButton(
             "btn_mesic",
@@ -123,12 +124,12 @@ ui <- fluidPage(
           actionButton(
             "btn_inv",
             "Invasive",
-            style = "background:#ff7f00; width:100%; margin-bottom:5px;"
+            style = "background:#ff7f00; color:white; width:100%; margin-bottom:5px;"
           ),
           actionButton(
             "btn_soil",
             "Bare Soil",
-            style = "background:#cab2d6; width:100%; margin-bottom:5px;"
+            style = "background:#cab2d6; color:white; width:100%; margin-bottom:5px;"
           ),
           actionButton(
             "btn_litter",
@@ -139,6 +140,11 @@ ui <- fluidPage(
             "btn_Conifer",
             "Woody Coniferous",
             style = "background:#e0f542; color:white; width:100%; margin-bottom:5px;"
+          ),
+          actionButton(
+            "btn_live_tree",
+            "Live Tree",
+            style = "background:#228b22; color:white; width:100%; margin-bottom:5px;"
           )
         )
       ),
@@ -174,7 +180,7 @@ server <- function(input, output, session) {
   output$dynamic_plot_container <- renderUI({
     req(input$image_select)
     img_url <- paste0(
-      "ch1_warped_quadrat_images/",
+      "/quadrat_images/",
       URLencode(input$image_select)
     )
     plot_size <- 800 * input$zoom
@@ -219,7 +225,6 @@ server <- function(input, output, session) {
   }
 
   update_queue <- function() {
-    req(input$image_select)
     all_warped <- list.files(
       warped_images_dir,
       pattern = "_warped\\.png$"
@@ -239,7 +244,7 @@ server <- function(input, output, session) {
     updateSelectInput(session, "image_select", choices = remaining_images)
   }
 
-  isolate({
+  observe({
     update_queue()
   })
   observeEvent(input$refresh_btn, {
@@ -335,8 +340,11 @@ server <- function(input, output, session) {
     assign_class("Moss and Lichen")
   })
   observeEvent(input$btn_Conifer, {
-    assign_class("Woody Conifer")
-  }) # Hooked up to reset values
+    assign_class("Woody Coniferous")
+  })
+  observeEvent(input$btn_live_tree, {
+    assign_class("Live Tree")
+  })
 
   output$quadrat_plot <- renderPlot(
     {
