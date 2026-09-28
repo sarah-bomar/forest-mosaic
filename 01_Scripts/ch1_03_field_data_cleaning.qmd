@@ -1,29 +1,19 @@
 ---
-title: "Untitled"
+title: "Field Data Cleaning and Ground Cover Integration"
 format: html
 ---
 ## 1. Setup and Environment Configuration
 ```{r setup}
 # Core data manipulation and visualization
 library(tidyverse)
-library(fs)
-library(corrplot)
-
-# Statistical modeling & Community Ecology
-library(lme4)        # Linear mixed-effects models
-library(lmerTest)    # p-values for lme4
-library(vegan)       # Diversity and ordination analysis
-library(indicspecies)# Indicator species analysis
-
-# Optional parallel execution for high-throughput photo processing
+library(stringr)
 library(furrr)
-plan(multisession, workers = availableCores() - 1)
 ```
 
 ## 2. Load and Clean Master Field Datasheet
 This step cleans raw field attributes and applies Brown's 1974 planar intersect formulas.
 ```{r clean_fuel}
-field_raw <- read.csv("02_Data/ch1-field/FIELD_COLLECTED_ONLY.csv")
+field_raw <- read.csv("02_Data/raw/ch1_2026_field_collection.csv")
 
 # Planar Intersect Constants (Brown 1974)
 L_1hr_m    <- 3   # 1-hr fuels measured over 3m
@@ -104,26 +94,24 @@ glimpse(field_data)
 ```
 
 ### Data Merging: Ground Cover Photo CSVs to Field Data
-``` {r merge_ground_cover}
+```{r merge_ground_cover}
 # Load raw filenames into a tibble
-file_list <- list.files("01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/quadrat_data", pattern = "\\.csv$", full.names = TRUE)
+file_list <- list.files("02_Data/processed/ch1_quadrat_data", pattern = "\\.csv$", full.names = TRUE)
 file_data <- tibble(filename = file_list)
 
-clean_file_data <- file_data |> 
+clean_file_data <- file_data |>
   mutate(
-    #Extract the site name
+    # Extract the site name
     site = str_extract(filename, "(?<=Summer2026_)[A-Za-z_']+?(?=_([BU]\\d))"),
-
     # Extract the plot identifier (e.g., U1-2-5 or B10)
     plot_id = str_extract(filename, "[BU]\\d+(?:-\\d+-\\d+)?"),
-
-    #Extract treatment from the first letter of the plot_id
+    # Extract treatment from the first letter of the plot_id
     treatment = ifelse(str_starts(plot_id, "B"), "Burned", "Control")
-  ) |> 
-    # Clean up incosistent site naming conventions eg. removing trailing underscores
+  ) |>
+  # Clean up inconsistent site naming conventions e.g. removing trailing underscores
   mutate(site = str_replace_all(site, "_$", ""))
 
-  head(clean_file_data)
+head(clean_file_data)
 ```
 
 
@@ -134,61 +122,61 @@ This section parses photo CSVs, reconciles differing plot identification naming 
 ```{r ground_photos}
 # Locate warped photo CSVs
 ground_csv_files <- list.files(
-  path = "01_Scripts/chapters/ch1-field/GROUND_COVER_CLASSIFICATION/quadrat_data", 
+  path = "02_Data/processed/ch1_quadrat_data", 
   pattern = "_warped_data\\.csv$", 
   full.names = TRUE
 )
 
 # Robust filename parser handling both Transect (e.g. U1-2-5) and Grid (e.g. B10, BG-10) formats
 process_ground_csv <- function(filepath) {
-  df_photo <- read_csv(filepath, show_col_types = FALSE)
-  fname    <- basename(filepath)
-  
-  # Extracts: [1]=SeasonYear, [2]=Site, [3]=PlotID
-  match_data <- str_match(fname, "^([A-Za-z0-9]+)_([A-Za-z0-9]+)_([A-Za-z0-9-]+)_warped_data\\.csv$")
-  
-  if (!is.na(match_data[1, 1])) {
-    site_raw <- match_data[1, 3]
-    plot_id  <- match_data[1, 4]
-    
-    # Standardize site name using lookup map
-    site_clean <- recode(toupper(site_raw), !!!site_alias_map, .default = toupper(site_raw))
-    
-    if (str_detect(plot_id, "-")) {
-      parts <- str_split(plot_id, "-")[[1]]
-      if (length(parts) == 3) {
-        # Format: Subsite-Transect-Quadrat (e.g., U1-2-5)
-        subsite  <- toupper(parts[1])
-        transect <- as.numeric(parts[2])
-        quadrat  <- as.numeric(parts[3])
-      } else {
-        # Format: Subsite-Quadrat (e.g., BG-10)
-        subsite  <- toupper(parts[1])
-        transect <- NA_real_
-        quadrat  <- as.numeric(parts[2])
-      }
-    } else {
-      # Format: Grid Plot ID (e.g., B10 -> Subsite B, Quadrat 10)
-      subsite  <- str_extract(plot_id, "^[A-Za-z]+") |> toupper()
-      transect <- NA_real_
-      quadrat  <- as.numeric(str_extract(plot_id, "\\d+"))
-    }
-    
-    df_photo %>%
-      mutate(
-        file_name = fname,
-        Site      = site_clean,
-        Subsite   = subsite,
-        Transect  = transect,
-        Quadrat   = quadrat
-      )
-  } else {
-    warning(paste("Pattern match failed for:", fname))
+  fname <- basename(filepath)
+  # remove expected suffix and split on underscore tokens
+  fname_no_ext <- stringr::str_remove(fname, "_warped_data\\.csv$")
+  toks <- stringr::str_split(fname_no_ext, "_")[[1]]
+  season <- toks[1]
+
+  # Identify plot token as the first token after season containing a digit
+  plot_idx_rel <- which(stringr::str_detect(toks[-1], "\\d"))[1]
+  if (is.na(plot_idx_rel)) {
+    warning("Could not locate plot token in filename: ", fname)
     return(NULL)
   }
-}
+  plot_idx <- plot_idx_rel + 1
+  plot_id <- toks[plot_idx]
 
-# Read and bind photo records (using parallel processing if large volume)
+  # Site is everything between season and plot_id
+  site_raw <- if (plot_idx > 2) paste(toks[2:(plot_idx - 1)], collapse = "_") else toks[2]
+  site_clean <- dplyr::recode(toupper(site_raw), !!!site_alias_map, .default = toupper(site_raw))
+
+  # Parse plot id formats
+  if (stringr::str_detect(plot_id, "-")) {
+    parts <- stringr::str_split(plot_id, "-", simplify = TRUE)
+    if (ncol(parts) == 3) {
+      subsite  <- toupper(parts[1])
+      transect <- as.numeric(parts[2])
+      quadrat  <- as.numeric(parts[3])
+    } else {
+      subsite  <- toupper(parts[1])
+      transect <- NA_real_
+      quadrat  <- as.numeric(parts[2])
+    }
+  } else {
+    subsite  <- toupper(stringr::str_extract(plot_id, "^[A-Za-z]+"))
+    transect <- NA_real_
+    quadrat  <- as.numeric(stringr::str_extract(plot_id, "\\d+"))
+  }
+
+  df_photo <- readr::read_csv(filepath, show_col_types = FALSE)
+  df_photo %>%
+    dplyr::mutate(
+      file_name = fname,
+      Site      = site_clean,
+      Subsite   = subsite,
+      Transect  = transect,
+      Quadrat   = quadrat
+    )
+}
+# Read and bind photo records
 combined_ground_cover <- future_map_dfr(ground_csv_files, process_ground_csv) %>%
   drop_na(Site, Quadrat)
 
@@ -220,5 +208,5 @@ df <- field_data %>%
   )
 
 # Export cleaned analytical dataset
-write_csv(df, "01_Scripts/chapters/ch1-field/prelim_ch1_data.csv")
+write_csv(df, "02_Data/processed/ch1_field_master.csv")
 ```
