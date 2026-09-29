@@ -38,6 +38,9 @@ cover_summary_df <- map_dfr(file_paths, process_quadrat_file)
 # 4. Join summary directly to field collection sheet on Plot_ID
 collated_data <- field_df |>
   left_join(cover_summary_df, by = "Plot_ID")
+#round all numeric columns to 2 decimal places
+collated_data <- collated_data |>
+  mutate_if(is.numeric, round, digits = 2)
 
 # 5. Export finalized collated dataset
 write_csv(collated_data, "02_Data/Processed/ch1_groundcover_field.csv")
