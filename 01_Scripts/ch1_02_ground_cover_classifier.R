@@ -31,7 +31,9 @@ class_colors <- c(
   "UNCLASSIFIED" = "white",
   "Moss and Lichen" = "#de14d7",
   "Woody Coniferous" = "#e0f542",
-  "Live Tree" = "#228b22"
+  "Live Tree" = "#228b22",
+  "Not Identifiable" = "black",
+  "Rock" = "#808080"
 )
 
 # --- 3. User Interface ---
@@ -46,38 +48,6 @@ ui <- fluidPage(
         choices = NULL
       ),
       actionButton("refresh_btn", "Refresh Queue", class = "btn-info btn-sm"),
-      hr(),
-
-      h4("2. Image Adjustments"),
-      sliderInput(
-        "brightness",
-        "Image Brightness:",
-        min = 0.5,
-        max = 3.0,
-        value = 1.0,
-        step = 0.1
-      ),
-      sliderInput(
-        "zoom",
-        "Image Magnification (Zoom):",
-        min = 1,
-        max = 5,
-        value = 1,
-        step = 0.5
-      ),
-      hr(),
-
-      h4("3. Current Point Navigator"),
-      h3(
-        textOutput("active_node_text"),
-        style = "color: #d9534f; font-weight: bold; text-align: center;"
-      ),
-      fluidRow(
-        column(6, actionButton("prev_pt", "<< Previous", width = "100%")),
-        column(6, actionButton("next_pt", "Next >>", width = "100%"))
-      ),
-      br(),
-      checkboxInput("show_markers", "Show Point Markers (X-Ray)", value = TRUE),
       hr(),
 
       h4("4. Classify Active Point"),
@@ -112,6 +82,11 @@ ui <- fluidPage(
             "btn_mossandlichen",
             "Moss and Lichen",
             style = "background:#de14d7; color:white; width:100%; margin-bottom:5px;"
+          ),
+          actionButton(
+            "btn_not_identifiable",
+            "Not Identifiable",
+            style = "background:#000000; color:white; width:100%; margin-bottom:5px;"
           )
         ),
         column(
@@ -145,22 +120,63 @@ ui <- fluidPage(
             "btn_live_tree",
             "Live Tree",
             style = "background:#228b22; color:white; width:100%; margin-bottom:5px;"
+          ),
+          actionButton(
+            "btn_rock",
+            "Rock",
+            style = "background:#808080; color:white; width:100%; margin-bottom:5px;"
           )
-        )
-      ),
-      # The new full-width Unclassify button
-      actionButton(
-        "btn_unclass",
-        "Reset Point to UNCLASSIFIED / Flag",
-        width = "100%",
-        style = "background-color: #e67e22; color: white; font-weight: bold; margin-top: 5px;"
-      ),
-      hr(),
+        ),
+        # The new full-width Unclassify button
+        actionButton(
+          "btn_unclass",
+          "Reset Point to UNCLASSIFIED / Flag",
+          width = "100%",
+          style = "background-color: #e67e22; color: white; font-weight: bold; margin-top: 5px;"
+        ),
+        hr(),
 
-      h4("5. Progress"),
-      textOutput("progress_text"),
-      hr(),
-      uiOutput("dynamic_finish_btn")
+        h4("2. Image Adjustments"),
+        sliderInput(
+          "brightness",
+          "Image Brightness:",
+          min = 0.5,
+          max = 3.0,
+          value = 1.0,
+          step = 0.1
+        ),
+        sliderInput(
+          "zoom",
+          "Image Magnification (Zoom):",
+          min = 1,
+          max = 5,
+          value = 1,
+          step = 0.5
+        ),
+        hr(),
+
+        h4("3. Current Point Navigator"),
+        h3(
+          textOutput("active_node_text"),
+          style = "color: #d9534f; font-weight: bold; text-align: center;"
+        ),
+        fluidRow(
+          column(6, actionButton("prev_pt", "<< Previous", width = "100%")),
+          column(6, actionButton("next_pt", "Next >>", width = "100%"))
+        ),
+        br(),
+        checkboxInput(
+          "show_markers",
+          "Show Point Markers (X-Ray)",
+          value = TRUE
+        ),
+        hr(),
+
+        h4("5. Progress"),
+        textOutput("progress_text"),
+        hr(),
+        uiOutput("dynamic_finish_btn")
+      )
     ),
 
     mainPanel(
@@ -176,6 +192,14 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   active_node_id <- reactiveVal(1)
   nodes <- reactiveVal(NULL)
+
+  save_nodes <- function(current_nodes, save_path) {
+    if (requireNamespace("data.table", quietly = TRUE)) {
+      data.table::fwrite(current_nodes, save_path)
+    } else {
+      write.csv(current_nodes, save_path, row.names = FALSE)
+    }
+  }
 
   output$dynamic_plot_container <- renderUI({
     req(input$image_select)
@@ -302,7 +326,7 @@ server <- function(input, output, session) {
 
     base_name <- file_path_sans_ext(input$image_select)
     save_path <- file.path(quadrat_data_dir, paste0(base_name, "_data.csv"))
-    write.csv(current_nodes, save_path, row.names = FALSE)
+    save_nodes(current_nodes, save_path)
 
     if (current_id < 100) {
       active_node_id(current_id + 1)
@@ -345,12 +369,22 @@ server <- function(input, output, session) {
   observeEvent(input$btn_live_tree, {
     assign_class("Live Tree")
   })
+  observeEvent(input$btn_rock, {
+    assign_class("Rock")
+  })
+  observeEvent(input$btn_not_identifiable, {
+    assign_class("Not Identifiable")
+  })
 
   output$quadrat_plot <- renderPlot(
     {
       req(nodes())
       current_nodes <- nodes()
-      active_node <- current_nodes %>% filter(id == active_node_id())
+      active_node <- current_nodes[
+        current_nodes$id == active_node_id(),
+        ,
+        drop = FALSE
+      ]
 
       p <- ggplot(current_nodes, aes(x = x, y = y)) +
         theme_void() +
