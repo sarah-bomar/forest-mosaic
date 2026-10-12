@@ -2,9 +2,6 @@
 # The user clicks the 4 inside corners of the quadrat
 # The script flattens the quadrat into a perfect top-down square, saving it to the warped_images folder
 
-# BEFORE SWITCHING CONSOLE TO PYTHON
-## reticulate::use_virtualenv("r-reticulate", required = TRUE)
-
 # SET WORKING DIRECTORY TO THE CORRECT FOLDER
 
 import glob
