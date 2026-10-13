@@ -4,6 +4,7 @@
 library(shiny)
 library(ggplot2)
 library(dplyr)
+library(png)
 library(tools)
 library(here)
 
@@ -203,33 +204,13 @@ server <- function(input, output, session) {
 
   output$dynamic_plot_container <- renderUI({
     req(input$image_select)
-    img_url <- paste0(
-      "/quadrat_images/",
-      URLencode(input$image_select)
-    )
     plot_size <- 800 * input$zoom
 
-    div(
-      style = paste0(
-        "width: ",
-        plot_size,
-        "px; ",
-        "height: ",
-        plot_size,
-        "px; ",
-        "background-image: url('",
-        img_url,
-        "'); background-size: 100% 100%; ",
-        "filter: brightness(",
-        input$brightness,
-        ");"
-      ),
-      plotOutput(
-        "quadrat_plot",
-        click = "plot_click",
-        width = "100%",
-        height = "100%"
-      )
+    plotOutput(
+      "quadrat_plot",
+      click = "plot_click",
+      width = plot_size,
+      height = plot_size
     )
   })
 
@@ -263,14 +244,32 @@ server <- function(input, output, session) {
       }
     }
 
+    bare_soil_bases <- character(0)
+    for (csv in all_csvs) {
+      tmp_data <- read.csv(file.path(quadrat_data_dir, csv))
+      if ("Bare Soil" %in% tmp_data$classification) {
+        bare_soil_bases <- c(bare_soil_bases, gsub("_data\\.csv$", "", csv))
+      }
+    }
+
     warped_bases <- file_path_sans_ext(all_warped)
     remaining_images <- all_warped[!(warped_bases %in% finished_bases)]
-    updateSelectInput(session, "image_select", choices = remaining_images)
+    bare_soil_images <- all_warped[warped_bases %in% bare_soil_bases]
+
+    updateSelectInput(
+      session,
+      "image_select",
+      choices = unique(c(bare_soil_images, remaining_images))
+    )
   }
+
+  # --- 5. Bare Soil Requeue Helper ---
+  # Images with bare soil are kept in the queue even when they are otherwise complete, so they can be reviewed and reclassified after the soil/rock split.
 
   observe({
     update_queue()
   })
+
   observeEvent(input$refresh_btn, {
     update_queue()
   })
@@ -380,6 +379,9 @@ server <- function(input, output, session) {
     {
       req(nodes())
       current_nodes <- nodes()
+      img_path <- file.path(warped_images_dir, input$image_select)
+      img <- png::readPNG(img_path)
+      img <- pmin(img * input$brightness, 1)
       active_node <- current_nodes[
         current_nodes$id == active_node_id(),
         ,
@@ -387,10 +389,19 @@ server <- function(input, output, session) {
       ]
 
       p <- ggplot(current_nodes, aes(x = x, y = y)) +
+        annotation_raster(
+          img,
+          xmin = 0,
+          xmax = 1,
+          ymin = 0,
+          ymax = 1,
+          interpolate = FALSE
+        ) +
         theme_void() +
         theme(
           panel.background = element_rect(fill = "transparent", colour = NA),
-          plot.background = element_rect(fill = "transparent", colour = NA)
+          plot.background = element_rect(fill = "transparent", colour = NA),
+          plot.margin = margin(0, 0, 0, 0)
         ) +
         coord_fixed(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE)
 

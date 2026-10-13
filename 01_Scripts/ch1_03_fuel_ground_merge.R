@@ -8,38 +8,38 @@ ground <- read_csv("02_Data/processed/ch1_groundcover_field.csv")
 
 # Remove field fuel estimates and ground cover field estimations
 fuel <- fuel |>
-  select(c(
-    Site,
-    Subsite,
-    Transect,
-    Quadrat,
-    Plot_ID,
-    Slope,
-    mid_pyro,
-    mid_mesic,
-    mid_conifer,
-    over_pyro,
-    over_mesic,
-    over_conifer,
-    Mg_ha_1hr,
-    Mg_ha_10hr,
-    Mg_ha_100hr,
-    Mg_ha_FWD_total,
-    Mg_ha_CWD_total,
-    Mg_ha_woody_total,
-    duff_depth_cm,
-    fuel_height_cm
-  ))
+  select(all_of(c(
+    "Site",
+    "Subsite",
+    "Transect",
+    "Quadrat",
+    "Plot_ID",
+    "Slope",
+    "mid_pyro",
+    "mid_mesic",
+    "mid_conifer",
+    "over_pyro",
+    "over_mesic",
+    "over_conifer",
+    "Mg_ha_1hr",
+    "Mg_ha_10hr",
+    "Mg_ha_100hr",
+    "Mg_ha_FWD_total",
+    "Mg_ha_CWD_total",
+    "Mg_ha_woody_total",
+    "duff_depth_cm",
+    "fuel_height_cm"
+  )))
 
 # Remove field ground cover estimates
 
 ground <- ground |>
-  select(c(
-    Site,
-    Subsite,
-    Transect,
-    Quadrat,
-    Plot_ID,
+  select(all_of(c(
+    "Site",
+    "Subsite",
+    "Transect",
+    "Quadrat",
+    "Plot_ID",
     "Bare Soil",
     "Leaf Litter",
     "Native Forbs",
@@ -53,7 +53,7 @@ ground <- ground |>
     "UNCLASSIFIED",
     "Woody Conifer",
     "Woody Coniferous"
-  ))
+  )))
 
 #Woody Conifer and woody coniferous should be the same thing. Move any value in woody coniferous and add it to the woody conifer column, then remove the woody coniferous column
 # And update all column names with spaces to underscores
@@ -76,7 +76,7 @@ merged_data <- merged_data |>
   rowwise() |>
   mutate(
     total_ground_cover = sum(
-      c_across(c(
+      c_across(all_of(c(
         "Bare_Soil",
         "Leaf_Litter",
         "Native_Forbs",
@@ -89,7 +89,7 @@ merged_data <- merged_data |>
         "Live_Tree",
         "UNCLASSIFIED",
         "Woody_Conifer"
-      )),
+      ))),
       na.rm = TRUE
     )
   ) |>

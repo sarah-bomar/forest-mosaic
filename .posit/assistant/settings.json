@@ -4,7 +4,8 @@
       "*.qmd": "allow"
     },
     "read": {
-      "*.py": "allow"
+      "*.py": "allow",
+      "*.R": "allow"
     }
   },
   "sandbox": {
