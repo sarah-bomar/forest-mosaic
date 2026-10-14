@@ -1,18 +1,9 @@
 # ==============================================================================
 # DISSERTATION GIT IGNORE
 # ==============================================================================
-00_Literature/*
-03_Writing/*
-04_Admin/*
-06_Defunct/*
+03_Resources/*
+01_Deliverables/*
 
-
-# MISC
-*.pptx
-*.pdf
-*.lock
-*.RDS
-*.xml
 02_Data/processed/MU_FIA_67/*
 02_Data/processed/MU_State Boundaries NAD83/*
 02_Data/processed/MU_State Boundaries WGS84/*
@@ -38,6 +29,7 @@
 *.sdat
 *.sgrd
 *.NEF
+*.xml
 
 # NetCDF & HDF5 (NicheMapR, CHELSA, GEDI L2B)
 *.nc
@@ -69,59 +61,6 @@
 *.cpg
 
 # ==============================================================================
-# FORTRAN & NICHEMAPR COMPILED BINARIES
-# Fortran subroutines (microrun, gfortran) and scratch outputs
-# ==============================================================================
-*.o
-*.mod
-*.a
-*.so
-*.dylib
-*.dll
-*.exe
-*.out
-*.dat
-*.bin
-
-# ==============================================================================
-# R LANGUAGE & POSITRON ARTIFACTS
-# Workspace images, history, and user settings
-# ==============================================================================
-.Rproj.user/
-.Rhistory
-.RData
-.RDataTmp
-.Ruserdata
-*.Rout
-.httr-oauth
-
-# Keep environment variables safe
-.Renviron
-.env
-
-# ==============================================================================
-# PYTHON & VIRTUAL ENVIRONMENTS
-# Python bytecode, environment folders, and test caches
-# ==============================================================================
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-
-# Environments
-.venv/
-venv/
-ENV/
-env/
-.conda/
-
-# Jupyter & Pytest
-.ipynb_checkpoints/
-.pytest_cache/
-.coverage
-htmlcov/
-
-# ==============================================================================
 # IDE & OS METADATA (POSITRON / VS CODE / SYSTEM)
 # ==============================================================================
 .vscode/*
@@ -130,12 +69,3 @@ htmlcov/
 !.vscode/launch.json
 .positron/
 .idea/
-
-# OS System Files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
