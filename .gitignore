@@ -2,7 +2,7 @@
 # DISSERTATION GIT IGNORE
 # ==============================================================================
 03_Resources/*
-01_Deliverables/*
+04_Deliverables/*
 
 02_Data/processed/MU_FIA_67/*
 02_Data/processed/MU_State Boundaries NAD83/*
