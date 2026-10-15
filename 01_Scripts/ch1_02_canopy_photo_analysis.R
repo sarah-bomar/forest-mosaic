@@ -28,7 +28,8 @@ num_cores <- future::availableCores() - 1
 plan(multisession, workers = num_cores)
 
 # 1. BLUE-RED DIFFERENCE INDEX (BRDI) GENERATION ----
-
+# BRDI Paper (Nobis & Hunziker, 2005) and was meant for deep blue skies, not
+# ! CHECK THIS REFERENCE
 # Check Gamma using photo metadata
 # Nikon D60
 # Color Profile: Display P3 (from .NEF files being converted to .TIF)
@@ -103,6 +104,10 @@ message(paste(
 # 2. BINARY IMAGE GENERATION ----
 binary_create <- function(file_path) {
   img_name <- basename(file_path)
+  raw_stem <- sub("_BRDI$", "", tools::file_path_sans_ext(img_name))
+
+  bin_path <- file.path(dir_binary, paste0(raw_stem, "_binary.tif"))
+
   img_imported <- import_fisheye(
     filename = file_path,
     # channel is 1 because BRDI is a single-band raster
@@ -131,6 +136,9 @@ binary_create <- function(file_path) {
   )
 
   # Save binary raster (1 = Sky, 0 = Canopy)
+  if (is.null(img_bin) || inherits(img_bin, "try-error")) {
+    return(FALSE)
+  }
   writeRaster(img_bin, bin_path, overwrite = TRUE)
   return(TRUE)
 }
@@ -148,7 +156,7 @@ message(paste(
   "BRDI images for binarization..."
 ))
 start_time <- Sys.time()
-future_lapply(brdi_files, process_binarization, future.seed = TRUE)
+future_lapply(brdi_files, binary_create, future.seed = TRUE)
 message(paste(
   "Binarization completed in",
   round(difftime(Sys.time(), start_time, units = "mins"), 2),
@@ -182,12 +190,13 @@ message(paste(
 start_time <- Sys.time()
 future_lapply(brdi_files, binary_create, future.seed = TRUE)
 message(paste(
-  "Binarization and QC processing completed in",
+  "Binarization completed in",
   round(difftime(Sys.time(), start_time, units = "mins"), 2),
   "mins."
 ))
 
 # 3. QUALITY CONTROL ----
+
 # STEP 1. Visual Audit
 ## Open the QC folder and visually inspect the overlay images for any obvious errors in the binarization process. Look for areas where the canopy is misclassified as sky or vice versa.
 
@@ -197,6 +206,119 @@ message(paste(
 ### OVER-BINARIZED (TOO LIGHT): Red bleeds into canopy areas (overestimation of gap fraction)
 
 ## STEP 3: ACTION ON IMAGES
+qc_create <- function(file_path) {
+  # pull out the file path and name of the binary image
+  img_name <- basename(file_path)
+  raw_stem <- sub("_binary$", "", tools::file_path_sans_ext(img_name))
+
+  # set input and output paths
+  bin_path <- file.path(dir_binary, paste0(raw_stem, "_binary.tif"))
+  qc_path <- file.path(dir_qc, paste0(raw_stem, "_QC.png"))
+
+  # raw images file name list for grayscale background
+  raw_file <- list.files(
+    dir_raw,
+    pattern = paste0("^", raw_stem, "\\.(tif|tiff)$"),
+    ignore.case = TRUE,
+    full.names = TRUE
+  )
+
+  if (length(raw_file) == 0) {
+    warning(paste(
+      "QC skipped for",
+      img_name,
+      ": no matching raw image found in",
+      dir_raw
+    ))
+    return(FALSE)
+  }
+
+  if (!file.exists(bin_path)) {
+    warning(paste(
+      "QC skipped for",
+      img_name,
+      ": binary raster not found at",
+      bin_path
+    ))
+    return(FALSE)
+  }
+
+  tryCatch(
+    {
+      # Load blue channel of the raw image for grayscale background
+      # The blue channel is used because it is less affected by vegetation reflectance and provides better contrast for canopy gaps.
+      raw_img <- suppressWarnings(rast(raw_file[1]))[[3]]
+
+      if (nlyr(raw_img) < 1) {
+        stop("Raw image could not be loaded.")
+      }
+
+      # Get rid of unknown extent warnings by setting extent to match the number of rows and columns
+      terra::ext(raw_img) <- ext(0, ncol(raw_img), 0, nrow(raw_img))
+
+      # Force landscape orientation (width > height)
+      if (ncol(raw_img) < nrow(raw_img)) {
+        raw_img <- trans(raw_img)
+      }
+
+      # Turn all zeros to NA in binary raster for plotting
+      bin_img <- suppressWarnings(rast(paste0(bin_path)))
+      bin_img[bin_img == 0] <- NA
+
+      # generate qc png
+      png(
+        filename = qc_path,
+        width = ncol(raw_img),
+        height = nrow(raw_img),
+        res = 300
+      )
+
+      # The raw images must be normalized before plotting so that the grayscale values are visible instead of saturating to white.
+      plot(
+        raw_img,
+        col = gray(seq(0, 1, length.out = 256)),
+        main = raw_stem,
+        legend = FALSE
+      )
+
+      plot(
+        bin_img,
+        col = rgb(1, 0, 0, alpha = 0.5),
+        add = TRUE,
+        legend = FALSE
+      )
+
+      dev.off()
+    },
+    error = function(e) {
+      warning(paste("QC failed for", img_name, ":", e))
+      return(FALSE)
+    }
+  )
+}
+
+# Execute QC in parallel
+bin_files <- list.files(
+  dir_binary,
+  pattern = "\\.(tif|tiff)$",
+  ignore.case = TRUE,
+  full.names = TRUE
+)
+
+message(paste(
+  "Processing",
+  length(bin_files),
+  "Binary images for quality control ..."
+))
+
+start_time <- Sys.time()
+future_lapply(bin_files, qc_create, future.seed = TRUE)
+message(paste(
+  "QC processing completed in",
+  round(difftime(Sys.time(), start_time, units = "mins"), 2),
+  "mins."
+))
+
 # Acceptable Noise (KEEP)
 ## Localized Vignette: A single outer zenith ring thresholded too dark from lens falloff
 
