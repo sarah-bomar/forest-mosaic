@@ -69,3 +69,5 @@
 !.vscode/launch.json
 .positron/
 .idea/
+/.uvr/library/
+/.uvr/activate*

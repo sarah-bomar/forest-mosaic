@@ -8,127 +8,61 @@ library(hemispheR)
 library(terra)
 library(autothresholdr)
 library(future.apply)
+library(dplyr)
 library(here)
 
 # Set directories & create output folders if necessary
 dir_raw <- here("02_Data/raw/ch1_canopy_images")
-dir_brdi <- here("02_Data/processed/ch1_canopy_images/brdi_canopy")
 dir_binary <- here("02_Data/processed/ch1_canopy_images/binary_canopy")
 dir_qc <- here("02_Data/processed/ch1_canopy_images/qc_canopy")
 dir_output <- here("02_Data/processed/ch1_canopy_images/analysis_canopy")
 
-lapply(c(dir_brdi, dir_binary, dir_qc, dir_output), function(x) {
+lapply(c(dir_blue, dir_binary, dir_qc, dir_output), function(x) {
   if (!dir.exists(x)) {
     dir.create(x)
   }
 })
 
+# Record the thresholding method used for each binary image for reproducibility.
+method_log_path <- file.path(dir_output, "thresholding_log.csv")
+
 # Configure CPU for parallel processing
-num_cores <- future::availableCores() - 1
+num_cores <- future::availableCores() - 2
 plan(multisession, workers = num_cores)
-
-# 1. BLUE-RED DIFFERENCE INDEX (BRDI) GENERATION ----
-# BRDI Paper (Nobis & Hunziker, 2005) and was meant for deep blue skies, not
-# ! CHECK THIS REFERENCE
-# Check Gamma using photo metadata
-# Nikon D60
-# Color Profile: Display P3 (from .NEF files being converted to .TIF)
-# Gamma: 2.2 (Display P3 value)
-
-brdi_create <- function(file_path) {
-  img_name <- basename(file_path)
-  brdi_path <- file.path(
-    dir_brdi,
-    paste0(tools::file_path_sans_ext(img_name), "_BRDI.tif")
-  )
-
-  # Skip file if already processed
-  if (file.exists(brdi_path)) {
-    message(paste("Skipping", img_name, "- already processed."))
-    return(NULL)
-  }
-  tryCatch(
-    {
-      # Read raster
-      img_rgb <- suppressWarnings(rast(file_path))
-
-      # Set extent to avoid warnings during processing
-      ext(img_rgb) <- ext(0, ncol(img_rgb), 0, nrow(img_rgb))
-
-      # Force landscape orientation (width > height)
-      if (ncol(img_rgb) < nrow(img_rgb)) {
-        img_rgb <- trans(img_rgb)
-      }
-
-      # Channel Extraction, Normalization, and Linearization
-      ## Standard digital cameras save pixel brightness as integers ranging from 0 (black) to 255 (max saturation). Dividing by 255 normalizes values to a 0-1 range.
-      ## Consumer digital cameras apply a curve to compress highlights and stretch mid-tones/shadows to make the picture look nicer to the human eye. For analysis, the camera's built in gamma curve has to be reversed to get the linear radiance, which is directly proportional to the actual light intensity hitting the sensor.
-      # ! CHANGE DEPENDING ON CAMERA USED
-      blue_lin <- (img_rgb[[3]] / 255)^2.2
-      red_lin <- (img_rgb[[1]] / 255)^2.2
-
-      # Compute Blue-Red Difference Index (BRDI)
-      brdi <- blue_lin - red_lin
-      # Set any negative values to 0 (no light)
-      brdi[brdi < 0] <- 0
-
-      # Save intermediate BRDI raster
-      writeRaster(brdi, brdi_path, overwrite = TRUE)
-      return(TRUE)
-    },
-    error = function(e) {
-      message(paste("Phase 1: Error processing", img_name, ":", e))
-      return(FALSE)
-    }
-  )
-}
-
-# Process all images in parallel
-raw_files <- list.files(
-  dir_raw,
-  pattern = "\\.(tif|tiff)$",
-  ignore.case = TRUE,
-  full.names = TRUE
-)
-message(paste("Processing", length(raw_files), "raw images for BRDI..."))
-
-start_time <- Sys.time()
-# Future seed ensures reproducibility of random number generation in parallel processing
-future_lapply(raw_files, brdi_create, future.seed = TRUE)
-message(paste(
-  "BRDI processing completed in",
-  round(difftime(Sys.time(), start_time, units = "mins"), 2),
-  "mins."
-))
 
 # 2. BINARY IMAGE GENERATION ----
 binary_create <- function(file_path) {
   img_name <- basename(file_path)
-  raw_stem <- sub("_BRDI$", "", tools::file_path_sans_ext(img_name))
-
-  bin_path <- file.path(dir_binary, paste0(raw_stem, "_binary.tif"))
+  bin_path <- file.path(
+    dir_binary,
+    paste0(tools::file_path_sans_ext(img_name), "_binary.tif")
+  )
 
   img_imported <- import_fisheye(
     filename = file_path,
-    # channel is 1 because BRDI is a single-band raster
-    channel = 1,
+    # channel is 1 because blue is a single-band raster
+    channel = 3,
     # gamma is 1 because we already linearized the image in the previous step
-    gamma = 1,
+    gamma = 2.2,
     # circular is false because the fisheye lens used is a full-frame diagonal fisheye
     # ! CHANGE DEPENDING ON LENS USED
     circular = FALSE,
   )
 
+  method_used <- NA_character_
   img_bin <- tryCatch(
     {
+      method_used <- "Minimum"
       binarize_fisheye(img_imported, method = "Minimum", zonal = TRUE)
     },
     error = function(e1) {
       tryCatch(
         {
+          method_used <- "IsoData"
           binarize_fisheye(img_imported, method = "IsoData", zonal = TRUE)
         },
         error = function(e2) {
+          method_used <<- "Otsu"
           binarize_fisheye(img_imported, method = "Otsu", zonal = TRUE)
         }
       )
@@ -137,26 +71,37 @@ binary_create <- function(file_path) {
 
   # Save binary raster (1 = Sky, 0 = Canopy)
   if (is.null(img_bin) || inherits(img_bin, "try-error")) {
-    return(FALSE)
+    return(NULL)
   }
+
   writeRaster(img_bin, bin_path, overwrite = TRUE)
-  return(TRUE)
+
+  data.frame(
+    image = img_name,
+    method = method_used,
+    zonal = TRUE,
+    timestamp = as.character(Sys.time()),
+    stringsAsFactors = FALSE
+  )
 }
 
-brdi_files <- list.files(
-  dir_brdi,
+# Execute binarization in parallel
+raw_files <- list.files(
+  dir_raw,
   pattern = "\\.(tif|tiff)$",
   ignore.case = TRUE,
   full.names = TRUE
 )
-
 message(paste(
   "Processing",
-  length(brdi_files),
-  "BRDI images for binarization..."
+  length(raw_files),
+  "raw images for binarization ..."
 ))
+
 start_time <- Sys.time()
-future_lapply(brdi_files, binary_create, future.seed = TRUE)
+method_log <- future_lapply(raw_files, binary_create, future.seed = TRUE)
+method_log <- dplyr::bind_rows(method_log)
+write.csv(method_log, file = method_log_path, row.names = FALSE)
 message(paste(
   "Binarization completed in",
   round(difftime(Sys.time(), start_time, units = "mins"), 2),
@@ -173,27 +118,6 @@ message(paste(
 ## Minimum: Generates smoothed histogram of pixel values for a ring. Finds the minimum point between the two peaks of the histogram and uses that as the threshold value for that ring. (Chianucci & Macek, 2023??)
 ## IsoData: Iteratively picks a threshold, splits the pixels into two groups, calculates the mean of each group, and then picks a new threshold as the average of the two means. Repeats until convergence. (Ridler & Calvard, 1978??); used when ring's histogram doesn't have a clear minimum between two peaks
 ## Otsu: Calculates variance between two pixel classes for every possible threshold and then maximizes inter-class variance; used when histogram is unimodal or noisy (Otsu, 1979??)
-
-# Execute binarization in parallel
-brdi_files <- list.files(
-  dir_brdi,
-  pattern = "\\.(tif|tiff)$",
-  ignore.case = TRUE,
-  full.names = TRUE
-)
-message(paste(
-  "Processing",
-  length(brdi_files),
-  "BRDI images for binarization ..."
-))
-
-start_time <- Sys.time()
-future_lapply(brdi_files, binary_create, future.seed = TRUE)
-message(paste(
-  "Binarization completed in",
-  round(difftime(Sys.time(), start_time, units = "mins"), 2),
-  "mins."
-))
 
 # 3. QUALITY CONTROL ----
 
@@ -213,7 +137,7 @@ qc_create <- function(file_path) {
 
   # set input and output paths
   bin_path <- file.path(dir_binary, paste0(raw_stem, "_binary.tif"))
-  qc_path <- file.path(dir_qc, paste0(raw_stem, "_QC.png"))
+  qc_path <- file.path(dir_qc, paste0(raw_stem, "_blue_QC.png"))
 
   # raw images file name list for grayscale background
   raw_file <- list.files(
@@ -253,16 +177,32 @@ qc_create <- function(file_path) {
         stop("Raw image could not be loaded.")
       }
 
-      # Get rid of unknown extent warnings by setting extent to match the number of rows and columns
-      terra::ext(raw_img) <- ext(0, ncol(raw_img), 0, nrow(raw_img))
+      # Load the binary raster and standardize both rasters to the same orientation
+      bin_img <- suppressWarnings(rast(bin_path))
 
-      # Force landscape orientation (width > height)
+      # Force landscape orientation (width > height) on both rasters so overlays align.
       if (ncol(raw_img) < nrow(raw_img)) {
         raw_img <- trans(raw_img)
+        bin_img <- trans(bin_img)
+      }
+
+      # Get rid of unknown extent warnings by setting extent to match the number of rows and columns.
+      terra::ext(raw_img) <- ext(0, ncol(raw_img), 0, nrow(raw_img))
+      terra::ext(bin_img) <- ext(0, ncol(bin_img), 0, nrow(bin_img))
+
+      if (nrow(raw_img) != nrow(bin_img) || ncol(raw_img) != ncol(bin_img)) {
+        stop(
+          sprintf(
+            "QC orientation mismatch: raw (%sx%s) vs binary (%sx%s)",
+            nrow(raw_img),
+            ncol(raw_img),
+            nrow(bin_img),
+            ncol(bin_img)
+          )
+        )
       }
 
       # Turn all zeros to NA in binary raster for plotting
-      bin_img <- suppressWarnings(rast(paste0(bin_path)))
       bin_img[bin_img == 0] <- NA
 
       # generate qc png
