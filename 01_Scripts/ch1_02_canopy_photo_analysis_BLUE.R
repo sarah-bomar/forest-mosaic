@@ -258,14 +258,3 @@ message(paste(
   round(difftime(Sys.time(), start_time, units = "mins"), 2),
   "mins."
 ))
-
-# Acceptable Noise (KEEP)
-## Localized Vignette: A single outer zenith ring thresholded too dark from lens falloff
-
-# LOCALIZED FLARE (CREATE CUSTOM MASK)
-## patch/spike covering < 30% of the image
-
-# Unusable (DISCARD)
-## washed out patch covering > 30% of the image or in the zenith center
-
-## THEN: MOVE ON TO NEXT STEP IN SCRIPT: CANOPY METRICS
