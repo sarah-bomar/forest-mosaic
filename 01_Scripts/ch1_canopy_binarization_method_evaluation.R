@@ -277,26 +277,27 @@ cat(
   Sys.time(),
   "\n"
 )
+plan(sequential)
 
 # EVALUATION/RANKING SUMMARY ----
-# Calculate ensemble consensus median gap fraction for each image across all parameter combinations
-# ! WHY ARE WE DOING THIS? WHAT DOES THIS TELL US? NEED TO DOCUMENT
+# Calculate ensemble consensus median gap fraction for each image across all parameter combinations.
+# This provides a single per-image reference against which each method configuration can be compared.
 consensus_per_image <- benchmark_results |>
   filter(Status == "Success") |>
   group_by(Image) |>
-  summarize(
+  summarise(
     Consensus_Gap_Fraction = median(Gap_Fraction_Pct, na.rm = TRUE),
     .groups = "drop"
   )
 
-# Evaluate spearman correlation between each method's gap fraction and the consensus gap fraction
-# ! WHY ARE WE DOING THIS? WHAT DOES THIS TELL US? NEED TO DOCUMENT
+# Evaluate spearman correlation between each method's gap fraction and the consensus gap fraction.
+# Higher values indicate a configuration tracks the overall image-wise canopy signal more closely.
 benchmark_with_consensus <- benchmark_results |>
   left_join(consensus_per_image, by = "Image")
 
 summary_rank <- benchmark_with_consensus |>
   group_by(Method, Mode, Gamma, Clamped, Max_Angle) |>
-  summarize(
+  summarise(
     Total_Runs = n(),
     Success_Count = sum(Status == "Success" & Failure_Flag == "OK"),
     Crash_Count = sum(Status == "Crashed"),
@@ -322,40 +323,136 @@ summary_rank <- benchmark_with_consensus |>
   ) |>
   arrange(desc(Success_Rate_Pct), desc(Spearman_rs))
 
-View(summary_rank)
+# Keep the full ranking for all methods, but also report the best-performing parameter set for each method.
+summary_rank_top <- summary_rank |>
+  group_by(Method) |>
+  slice_max(order_by = Success_Rate_Pct, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  arrange(desc(Success_Rate_Pct), desc(Spearman_rs)) |>
+  select(
+    Method,
+    Mode,
+    Gamma,
+    Clamped,
+    Max_Angle,
+    Success_Rate_Pct,
+    Spearman_rs,
+    Mean_Gap_Pct
+  )
+
+View(summary_rank_top)
 
 write.csv(
-  summary_rank,
+  summary_rank_top,
   here("02_Data/processed/ch1_canopy_images/binarization_methods_summary.csv"),
   row.names = FALSE
 )
 
+# METHODS SHORTLIST ----
+# Final shortlist used for visual QC and method comparison:
+# Intermodes, IsoData, and Otsu; gamma = 1; clamped = TRUE; max angle = 70; both global and zonal modes.
+three_methods <- c("Intermodes", "IsoData", "Otsu")
+
+shortlist_rank <- summary_rank |>
+  filter(
+    Method %in% three_methods,
+    Gamma == 1,
+    Clamped == TRUE,
+    Max_Angle == 70,
+    Mode %in% c("Zonal", "Global")
+  ) |>
+  arrange(Method, Mode) |>
+  select(
+    Method,
+    Mode,
+    Gamma,
+    Clamped,
+    Max_Angle,
+    Success_Rate_Pct,
+    Spearman_rs,
+    Mean_Gap_Pct
+  )
+
+print(shortlist_rank)
+
+bench <- benchmark_results |>
+  filter(
+    Method %in% three_methods,
+    Gamma == 1,
+    Clamped == TRUE,
+    Max_Angle == 70,
+    Mode %in% c("Zonal", "Global")
+  ) |>
+  filter(Status == "Success") |>
+  group_by(Method, Gamma, Mode, Max_Angle) |>
+  summarise(
+    Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE),
+    Median_Gap = median(Gap_Fraction_Pct, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  ) |>
+  arrange(Method, Mode)
+
+print(bench)
+
+bench_summary <- benchmark_results |>
+  filter(
+    Method %in% three_methods,
+    Gamma == 1,
+    Clamped == TRUE,
+    Max_Angle == 70,
+    Mode %in% c("Zonal", "Global")
+  ) |>
+  filter(Status == "Success") |>
+  group_by(Method, Gamma, Mode, Max_Angle) |>
+  summarise(
+    Success_n = n(),
+    Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+print(bench_summary)
+
+# Rank the shortlisted methods under the final screening grid used for visual QC.
+shortlist_rank |>
+  arrange(Method, Mode) |>
+  select(
+    Method,
+    Mode,
+    Gamma,
+    Clamped,
+    Max_Angle,
+    Success_Rate_Pct,
+    Spearman_rs,
+    Mean_Gap_Pct
+  )
 
 # Marginal Main Effects Summary
 cat("\n=== MARGINAL EFFECT OF PARAMETERS ON MEAN GAP FRACTION ===\n")
 cat("Gamma Effect:\n")
 print(
-  benchmark_results %>%
-    filter(Status == "Success") %>%
-    group_by(Gamma) %>%
+  benchmark_results |>
+    filter(Status == "Success") |>
+    group_by(Gamma) |>
     summarise(Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE))
 )
 
 cat("\nClamping Effect:\n")
 print(
-  benchmark_results %>%
-    filter(Status == "Success") %>%
-    group_by(Clamped) %>%
+  benchmark_results |>
+    filter(Status == "Success") |>
+    group_by(Clamped) |>
     summarise(Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE))
 )
 
 cat("\nSpatial Mode Effect:\n")
 print(
-  benchmark_results %>%
-    filter(Status == "Success") %>%
-    group_by(Mode) %>%
+  benchmark_results |>
+    filter(Status == "Success") |>
+    group_by(Mode) |>
     summarise(Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE))
 )
+
 
 # MANUAL THRESHOLDING
 ## Image Prep for thresholding in ImageJ
@@ -516,20 +613,336 @@ summary_v_manual <- comparison |>
   arrange(MAE)
 print(summary_v_manual)
 
-comparison <- auto_results %>%
-  filter(Gamma == 2.2, Max_Angle == 70, Mode == "Zonal", Clamped == TRUE) %>%
-  select(Image, Method, Gap_Fraction_Pct) %>%
-  inner_join(manual_benchmarks, by = "Image") %>%
+# Compare manual benchmarks against automated ones for the final shortlisted methods.
+# Final settings: Intermodes, IsoData, Otsu; gamma = 1; clamped = TRUE; max angle = 70; global and zonal.
+comparison <- auto_results |>
+  filter(
+    Method %in% c("Intermodes", "IsoData", "Otsu"),
+    Gamma == 1,
+    Max_Angle == 70,
+    Clamped == TRUE,
+    Mode %in% c("Global", "Zonal")
+  ) |>
+  select(Image, Method, Mode, Gap_Fraction_Pct) |>
+  inner_join(manual_benchmarks, by = "Image") |>
   mutate(Delta = round(Gap_Fraction_Pct - Manual_Gap_Pct, 2))
 
-# View method bias relative to human benchmark
-summary_vs_manual <- comparison %>%
-  group_by(Method) %>%
+# View method bias relative to human benchmark for the final shortlisted methods.
+summary_vs_manual <- comparison |>
+  group_by(Method, Mode) |>
   summarize(
-    Mean_Bias = round(mean(Delta), 2), # Positive = over-binarizing, Negative = under-binarizing
-    MAE = round(mean(abs(Delta)), 2), # Mean Absolute Error
+    Mean_Bias = round(mean(Delta), 2),
+    MAE = round(mean(abs(Delta)), 2),
     Correlation = round(cor(Gap_Fraction_Pct, Manual_Gap_Pct), 3)
-  ) %>%
+  ) |>
   arrange(MAE)
 
 print(summary_vs_manual)
+
+# VISUAL QC OVERLAYS ----
+# Final shortlisted methods: Intermodes, IsoData, Otsu.
+# Final screening settings: gamma = 1, clamp = TRUE, max angle = 70, both global and zonal modes.
+summary_rank |>
+  filter(
+    Method %in% c("Intermodes", "IsoData", "Otsu"),
+    Gamma == 1,
+    Clamped == TRUE,
+    Max_Angle == 70,
+    Mode %in% c("Global", "Zonal")
+  ) |>
+  arrange(Method, Mode, desc(Success_Rate_Pct), desc(Spearman_rs)) |>
+  select(
+    Method,
+    Mode,
+    Gamma,
+    Clamped,
+    Max_Angle,
+    Success_Rate_Pct,
+    Spearman_rs,
+    Mean_Gap_Pct
+  )
+
+# Confirm the final parameter settings for the shortlisted methods under the chosen screening grid.
+qc_method_settings <- summary_rank |>
+  filter(
+    Method %in% c("Intermodes", "IsoData", "Otsu"),
+    Gamma == 1,
+    Clamped == TRUE,
+    Max_Angle == 70,
+    Mode %in% c("Global", "Zonal")
+  ) |>
+  group_by(Method, Mode) |>
+  slice_max(order_by = Spearman_rs, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  transmute(
+    Method,
+    Mode,
+    Gamma,
+    Clamped,
+    Max_Angle
+  ) |>
+  arrange(Method, Mode)
+
+print(qc_method_settings)
+print(summary_vs_manual)
+
+# Visual QC on the 20 benchmark images using the final screening settings for the shortlist.
+qc_dir <- here("02_Data/processed/ch1_canopy_images/qc_canopy")
+if (!dir.exists(qc_dir)) {
+  dir.create(qc_dir, recursive = TRUE)
+}
+
+qc_method_create <- function(
+  raw_path,
+  method_name,
+  gamma_value,
+  clamp_flag,
+  max_angle,
+  mode_label
+) {
+  img_stem <- tools::file_path_sans_ext(basename(raw_path))
+  qc_file <- file.path(
+    qc_dir,
+    sprintf(
+      "%s_%s_%s_g%.1f_clamp%s_max%d_QC.png",
+      img_stem,
+      method_name,
+      mode_label,
+      gamma_value,
+      if (clamp_flag) "TRUE" else "FALSE",
+      max_angle
+    )
+  )
+
+  if (file.exists(qc_file)) {
+    return(TRUE)
+  }
+
+  tryCatch(
+    {
+      raw_img <- import_fisheye(
+        raw_path,
+        channel = 3,
+        gamma = gamma_value,
+        circular = FALSE
+      ) |>
+        standardize_landscape()
+
+      if (clamp_flag) {
+        raw_img <- clamp_highlights(raw_img, p = 0.98)
+      }
+
+      masked_img <- apply_zenith_mask(
+        raw_img,
+        max_angle = max_angle,
+        maxVZA = 90,
+        projection = "stereographic"
+      )
+
+      raw_plot <- masked_img
+      bin_img <- binarize_fisheye(
+        masked_img,
+        method = method_name,
+        zonal = mode_label == "Zonal"
+      )
+
+      if (is.null(bin_img) || inherits(bin_img, "try-error")) {
+        stop("Binary raster generation failed.")
+      }
+
+      terra::ext(raw_img) <- ext(0, ncol(raw_img), 0, nrow(raw_img))
+      terra::ext(bin_img) <- ext(0, ncol(bin_img), 0, nrow(bin_img))
+
+      if (nrow(raw_img) != nrow(bin_img) || ncol(raw_img) != ncol(bin_img)) {
+        stop(
+          sprintf(
+            "QC mismatch: raw (%sx%s) vs binary (%sx%s)",
+            nrow(raw_img),
+            ncol(raw_img),
+            nrow(bin_img),
+            ncol(bin_img)
+          )
+        )
+      }
+
+      bin_plot <- bin_img
+      bin_plot[bin_plot == 0] <- NA
+
+      png(
+        filename = qc_file,
+        width = ncol(raw_img),
+        height = nrow(raw_img),
+        res = 300
+      )
+      on.exit(dev.off(), add = TRUE)
+
+      plot(
+        raw_plot,
+        col = gray(seq(0, 1, length.out = 256)),
+        main = paste0(
+          img_stem,
+          "\n",
+          method_name,
+          " (",
+          mode_label,
+          "; gamma=",
+          gamma_value,
+          "; clamp=",
+          if (clamp_flag) "TRUE" else "FALSE",
+          "; max-angle=",
+          max_angle,
+          ")"
+        ),
+        legend = FALSE
+      )
+
+      plot(
+        bin_plot,
+        col = rgb(1, 0, 0, alpha = 0.5),
+        add = TRUE,
+        legend = FALSE
+      )
+
+      TRUE
+    },
+    error = function(e) {
+      warning(paste("QC failed for", img_stem, method_name, ":", e))
+      FALSE
+    }
+  )
+}
+
+plan(multisession, workers = num_cores)
+
+qc_jobs <- do.call(
+  rbind,
+  lapply(seq_len(nrow(qc_method_settings)), function(i) {
+    data.frame(
+      raw_path = benchmark_subset,
+      Method = qc_method_settings$Method[i],
+      Gamma = qc_method_settings$Gamma[i],
+      Clamped = qc_method_settings$Clamped[i],
+      Max_Angle = qc_method_settings$Max_Angle[i],
+      Mode = qc_method_settings$Mode[i],
+      stringsAsFactors = FALSE
+    )
+  })
+)
+
+cat(
+  "Generating benchmark QC overlays for",
+  nrow(qc_jobs),
+  "image-method combinations...\n"
+)
+
+qc_results <- future_lapply(
+  seq_len(nrow(qc_jobs)),
+  function(i) {
+    row <- qc_jobs[i, ]
+    qc_method_create(
+      raw_path = row$raw_path,
+      method_name = row$Method,
+      gamma_value = row$Gamma,
+      clamp_flag = row$Clamped,
+      max_angle = row$Max_Angle,
+      mode_label = row$Mode
+    )
+  },
+  future.seed = TRUE
+)
+
+cat(
+  "QC generation complete:",
+  sum(unlist(qc_results), na.rm = TRUE),
+  "of",
+  nrow(qc_jobs),
+  "successful.\n"
+)
+plan(sequential)
+
+
+# FINAL MARGINAL EFFECTS FOR SHORTLISTED METHODS ----
+shortlist <- benchmark_results %>%
+  filter(
+    Method %in% c("Intermodes", "IsoData", "Otsu"),
+    Gamma == 1,
+    Clamped == TRUE,
+    Max_Angle == 70,
+    Mode %in% c("Global", "Zonal"),
+    Status == "Success"
+  )
+
+cat("\n=== FINAL SHORTLIST MARGINAL EFFECTS ON SKY FRACTION ===\n")
+print(
+  shortlist %>%
+    group_by(Method, Mode) %>%
+    summarise(
+      Mean_Gap = round(mean(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      Median_Gap = round(median(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      SD_Gap = round(sd(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      n = n(),
+      .groups = "drop"
+    ) %>%
+    arrange(Method, Mode)
+)
+
+print(
+  shortlist %>%
+    group_by(Method) %>%
+    summarise(
+      Mean_Gap = round(mean(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      Median_Gap = round(median(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      n = n(),
+      .groups = "drop"
+    ) %>%
+    arrange(Method)
+)
+
+print(
+  shortlist %>%
+    group_by(Mode) %>%
+    summarise(
+      Mean_Gap = round(mean(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      Median_Gap = round(median(Gap_Fraction_Pct, na.rm = TRUE), 2),
+      n = n(),
+      .groups = "drop"
+    ) %>%
+    arrange(Mode)
+)
+
+print(
+  shortlist %>%
+    group_by(Method, Mode) %>%
+    summarise(
+      Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    tidyr::spread(Mode, Mean_Gap) %>%
+    mutate(Global_minus_Zonal = Global - Zonal)
+)
+
+# Visualization of marginal method-mode effects on detected sky fraction.
+plot_shortlist <- shortlist %>%
+  group_by(Method, Mode) %>%
+  summarise(
+    Mean_Gap = mean(Gap_Fraction_Pct, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ggplot(plot_shortlist, aes(x = Method, y = Mean_Gap, fill = Mode)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
+  labs(
+    x = "Thresholding method",
+    y = "Mean detected sky fraction (%)",
+    fill = "Mode",
+    title = "Marginal effect of method and mode on detected canopy openness"
+  ) +
+  scale_fill_manual(values = c("Global" = "#4C78A8", "Zonal" = "#F58518")) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "top",
+    plot.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 0, hjust = 0.5)
+  )
+
+# FOR MY DATA, GOING WITH INTERMODAL, GLOBAL, GAMMA=1, CLAMP = TRUE, ANGLE = 70
