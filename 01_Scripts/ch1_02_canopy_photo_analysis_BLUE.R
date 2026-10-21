@@ -15,7 +15,7 @@ library(here)
 
 # Final selected settings from the benchmark evaluation.
 selected_method <- "Intermodes"
-selected_zonal <- FALSE
+selected_zonal <- TRUE
 selected_gamma <- 1
 selected_clamp <- TRUE
 selected_max_angle <- 70
@@ -45,7 +45,7 @@ for (dir_path in c(dir_raw, dir_binary, dir_qc, dir_output)) {
 method_log_path <- file.path(dir_output, "thresholding_log.csv")
 
 # Configure CPU for parallel processing.
-num_cores <- max(1, future::availableCores() - 2)
+num_cores <- max(1, future::availableCores() - 4)
 plan(multisession, workers = num_cores)
 
 # 1. HELPER FUNCTIONS ----
@@ -391,13 +391,198 @@ message(paste(
 
 plan(sequential)
 
-# IMAGES THAT NEED TO BE REMOVED FROM ANALYSIS (LENS FLARE)
+# IMAGES THAT NEED TO BE REMOVED FROM ANALYSIS STEP (LENS FLARE)
 discard_list <- c(
   "Summer2026_WARR_B1-2-6_Canopy_binary",
   "Summer2026_DANS_BG_12_Canopy_binary",
   "Summer2026_FINZ_U1-2-1_Canopy_binary",
   "Summer2026_FINZ_U2-2-5_Canopy_binary",
-  "Summer2026_WARR_BG_4_Canopy_binary"
+  "Summer2026_WARR_BG_4_Canopy_binary",
+  "Summer2026_SHCP_B1-2-5_Canopy_D_binary",
+  "Summer2026_SHCP_U1-1-6_Canopy_C_binary"
 )
 
 # 4. ANALYSIS ----
+# Get all binarized raster files
+bin_files <- list.files(
+  dir_binary,
+  pattern = "\\.(tif|tiff)$",
+  ignore.case = TRUE,
+  full.names = TRUE
+)
+
+# 1. Filter out discarded photos
+valid_bin_files <- bin_files[
+  !sapply(bin_files, function(f) {
+    raw_stem <- sub("_binary$", "", tools::file_path_sans_ext(basename(f)))
+    raw_stem %in% discard_list
+  })
+]
+
+# 2. Extract plot location IDs from all photos, including SHCP photos (4 photos per plot)
+file_info <- data.frame(
+  file_path = valid_bin_files,
+  raw_stem = sub(
+    "_binary$",
+    "",
+    tools::file_path_sans_ext(basename(valid_bin_files))
+  ),
+  stringsAsFactors = FALSE,
+) |>
+  mutate(location_id = sub("_[A-Da-d]$", "", raw_stem))
+
+unique_locations <- unique(file_info$location_id)
+
+message(paste(
+  "Processing plot-level canopy structure for",
+  length(unique_locations),
+  "plots across",
+  nrow(file_info),
+  "photos..."
+))
+
+## 3. Processing Function ----
+process_location_structure <- function(loc_id) {
+  terraOptions(threads = 1)
+
+  loc_files <- file_info |> filter(location_id == loc_id) |> pull(file_path)
+  loc_stems <- file_info |> filter(location_id == loc_id) |> pull(raw_stem)
+
+  tryCatch(
+    {
+      # compute gap fractions for each photo in plot
+      gap_objs <- lapply(loc_files, function(f) {
+        tryCatch(
+          {
+            gapfrac_fisheye(
+              rast(f),
+              maxVZA = selected_max_angle,
+              lens = "stereographic",
+              nrings = 7,
+              nseg = 8
+            )
+          },
+          error = function(e) NULL
+        )
+      })
+
+      gap_objs <- Filter(Negate(is.null), gap_objs)
+
+      if (length(gap_objs) == 0L) {
+        stop("No valid gap fractions could be computed for this plot.")
+      }
+
+      # Average gap-fraction profiles across photos within a plot.
+      # hemispheR::gapfrac_fisheye() returns a data.frame with one row per zenith
+      # ring and one set of GF columns per photo, so the pooling must happen by
+      # ring and gap-fraction column, not by a nonexistent P0 vector.
+      avg_gap_obj <- gap_objs[[1]]
+      if (length(gap_objs) > 1L) {
+        gf_cols <- names(avg_gap_obj)[grepl("^GF", names(avg_gap_obj))]
+        avg_gap_obj <- avg_gap_obj[, c("ring", gf_cols), drop = FALSE]
+
+        for (col in gf_cols) {
+          avg_gap_obj[[col]] <- rowMeans(
+            sapply(gap_objs, function(g) g[[col]]),
+            na.rm = TRUE
+          )
+        }
+      }
+
+      avg_gap_obj$id <- loc_id
+      avg_gap_obj$lens <- gap_objs[[1]]$lens[1]
+      avg_gap_obj$circ <- gap_objs[[1]]$circ[1]
+      avg_gap_obj$channel <- "3"
+      avg_gap_obj$stretch <- "FALSE"
+      avg_gap_obj$gamma <- as.character(selected_gamma)
+      avg_gap_obj$zonal <- as.character(selected_zonal)
+      avg_gap_obj$method <- selected_method
+      avg_gap_obj$thd <- gap_objs[[1]]$thd[1]
+
+      # invert canopy structure from the averaged gap-fraction profile
+      canopy_res <- as.data.frame(canopy_fisheye(avg_gap_obj))
+
+      # Attach metadata
+      canopy_res$channel <- 3
+      canopy_res$stretch <- FALSE
+      canopy_res$gamma <- selected_gamma
+      canopy_res$zonal <- selected_zonal
+      canopy_res$method <- selected_method
+
+      # Attach location mapping
+      canopy_res$location_id <- loc_id
+      canopy_res$n_photos_pooled <- length(gap_objs)
+      canopy_res$photos_included <- paste(loc_stems, collapse = ", ")
+
+      canopy_res <- canopy_res |>
+        select(location_id, n_photos_pooled, photos_included, everything()) |>
+        mutate(across(where(is.numeric), ~ round(.x, 4)))
+
+      return(canopy_res)
+    },
+    error = function(e) {
+      warning(paste(
+        "Plot-level analysis failed for location: ",
+        loc_id,
+        "-",
+        e
+      ))
+      return(NULL)
+    }
+  )
+}
+
+## Execute Analysis ----
+plan(multisession, workers = num_cores)
+start_time <- Sys.time()
+location_summary_list <- future_lapply(
+  unique_locations,
+  process_location_structure,
+  future.seed = TRUE
+)
+master_location_summary <- bind_rows(location_summary_list)
+
+message(paste(
+  "Plot-level canopy analysis completed in",
+  round(difftime(Sys.time(), start_time, units = "mins"), 2),
+  "mins"
+))
+plan(sequential)
+
+# Save canopy dataset
+master_output_path <- file.path(
+  dir_output,
+  "canopy_metrics_location_summary.csv"
+)
+write.csv(master_location_summary, master_output_path, row.names = FALSE)
+
+# 5. APPEND TO MASTER DATA SHEET
+master_path <- here("02_Data/processed/ch1_2026_dem_fuel_ground.csv")
+master <- read.csv(master_path, stringsAsFactors = FALSE)
+canopy_analysis <- master_location_summary |>
+  select(location_id, Le, L, LX, LXG1, LXG2, DIFN, MTA.ell, x, thd) |>
+  # Remove "Summer2026_" and "_Canopy" from location_id to match master dataset and rename column to Plot_ID for joining
+  mutate(location_id = sub("^Summer2026_", "", location_id)) |>
+  mutate(location_id = sub("_Canopy$", "", location_id)) |>
+  rename(Plot_ID = location_id)
+
+# join canopy analysis to master dataset
+master_updated <- master |>
+  left_join(canopy_analysis, by = "Plot_ID") |>
+  # get rid of uneccessary columns from DEM & Field data
+  select(
+    -c(
+      "cng_meters",
+      "fid",
+      "layer",
+      "path",
+      "geometry",
+      "Site",
+      "Subsite",
+      "Transect",
+      "Quadrat"
+    )
+  ) |>
+  rename(field_slope = Slope)
+
+write.csv(master_updated, master_path, row.names = FALSE)
