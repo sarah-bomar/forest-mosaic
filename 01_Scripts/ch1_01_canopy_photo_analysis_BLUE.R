@@ -584,5 +584,5 @@ master_updated <- master |>
     )
   ) |>
   rename(field_slope = Slope)
-
+output_path <- here("02_Data/processed/ch1_field_master.csv")
 write.csv(master_updated, master_path, row.names = FALSE)
