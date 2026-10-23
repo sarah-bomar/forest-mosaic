@@ -6,7 +6,6 @@ format: html
 ```{r setup}
 # Core data manipulation and visualization
 library(tidyverse)
-library(stringr)
 library(furrr)
 ```
 

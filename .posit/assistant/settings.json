@@ -8,7 +8,7 @@
       "*.R": "allow"
     },
     "external_directory": {
-      "/Users/sarahroth/Library/CloudStorage/GoogleDrive-sarah.bomar@umces.edu/My%20Drive/10-PROJECTS/Dissertation_Master/01_Scripts/*": "allow"
+      "/Users/sarahroth/Library/CloudStorage/GoogleDrive-sarah.bomar@umces.edu/My%20Drive/10-PROJECTS/Dissertation_Master/*": "allow"
     },
     "bash": {
       "Rscript *": "allow"
