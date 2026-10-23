@@ -5,7 +5,7 @@ library(stringr)
 library(fs)
 library(here)
 
-build_ground_cover_sphere <- function() {
+build_ground_cover_output_vars <- function() {
   field_key <- read_csv(
     here("02_Data/raw/ch1_2026_field_collection.csv"),
     show_col_types = FALSE
@@ -69,10 +69,6 @@ build_ground_cover_sphere <- function() {
   ground_cover <- raw_cover |>
     transmute(
       Plot_ID,
-      Site,
-      Subsite,
-      Transect,
-      Quadrat,
       bare_soil,
       leaf_litter,
       native_forbs,
@@ -90,10 +86,10 @@ build_ground_cover_sphere <- function() {
 
   write_csv(
     ground_cover,
-    here("02_Data/processed/ch1_ground_cover_sphere.csv"),
+    here("02_Data/processed/ch1_vars_ground_cover.csv"),
     na = ""
   )
   invisible(ground_cover)
 }
 
-build_ground_cover_sphere()
+build_ground_cover_output_vars()

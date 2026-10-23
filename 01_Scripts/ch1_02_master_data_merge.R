@@ -2,49 +2,40 @@ library(readr)
 library(dplyr)
 library(here)
 
-sphere_files <- c(
-  "ch1_fuel_sphere.csv",
-  "ch1_ground_cover_sphere.csv",
-  "ch1_dem_sphere.csv",
-  "ch1_midstory_sphere.csv",
-  "ch1_overstory_sphere.csv",
-  "ch1_canopy_sphere.csv"
+
+output_vars_files <- c(
+  "02_Data/processed/ch1_vars_canopy.csv",
+  "02_Data/processed/ch1_vars_dem.csv",
+  "02_Data/processed/ch1_vars_fuels.csv",
+  "02_Data/processed/ch1_vars_ground_cover.csv",
+  "02_Data/processed/ch1_vars_midstory_overstory.csv"
+# //  , "02_Data/processed/ch1_vars_soil.csv"
 )
 
-sphere_dir <- here("02_Data/processed")
-
-load_sphere <- function(file_name) {
-  read_csv(file.path(sphere_dir, file_name), show_col_types = FALSE)
+for(file in output_vars_files){
+  df <- read_csv(here(file))
+  if(!exists("master_df")){
+    master_df <- df
+  } else {
+    master_df <- full_join(master_df, df, by = "Plot_ID")
+  }
 }
 
-master <- load_sphere(sphere_files[1]) |>
-  left_join(
-    load_sphere(sphere_files[2]),
-    by = c("Plot_ID", "Site", "Subsite", "Transect", "Quadrat")
-  ) |>
-  left_join(load_sphere(sphere_files[3]), by = "Plot_ID") |>
-  left_join(
-    load_sphere(sphere_files[4]),
-    by = c("Plot_ID", "Site", "Subsite", "Transect", "Quadrat")
-  ) |>
-  left_join(
-    load_sphere(sphere_files[5]),
-    by = c("Plot_ID", "Site", "Subsite", "Transect", "Quadrat")
-  ) |>
-  left_join(load_sphere(sphere_files[6]), by = "Plot_ID")
+# TODO UPDATE WITH SOIL NAMES
+# TODO Write metadata sheet with column names, units, and descriptions
 
-final_order <- c(
+column_order <- c(
   "Plot_ID",
-  "Site",
-  "Subsite",
-  "Transect",
-  "Quadrat",
-  "elevation",
-  "slope_deg",
-  "trasp",
+  "elev",
+  "slope",
+  "aspect",
+  "northness",
+  "eastness",
+  "beers_aspect",
   "tpi",
   "twi",
-  "field_slope",
+  "tpi_class",
+  "aspect_class",
   "bare_soil",
   "leaf_litter",
   "native_forbs",
@@ -83,8 +74,8 @@ final_order <- c(
   "thd"
 )
 
-master <- master |>
-  select(all_of(final_order))
+# Reorder columns in master dataset
+master_df <- master_df |> 
+  select(all_of(column_order), everything())
 
-write_csv(master, here("02_Data/processed/ch1_master_processed.csv"), na = "")
-message("Wrote master dataset to ", here("02_Data/processed/ch1_master_processed.csv"))
+write_csv(master_df, here("02_Data/processed/ch1_vars_master.csv"), na = "")
