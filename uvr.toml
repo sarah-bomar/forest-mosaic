@@ -1,2 +1,12 @@
 [project]
 name = "Dissertation_Master"
+
+[dependencies]
+dplyr = "*"
+furrr = "*"
+hemispheR = "*"
+here = "*"
+sf = "*"
+terra = "*"
+tidyverse = "*"
+whitebox = "*"

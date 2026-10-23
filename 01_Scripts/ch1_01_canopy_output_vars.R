@@ -552,13 +552,9 @@ plan(sequential)
 # Save canopy dataset
 master_output_path <- file.path(
   dir_output,
-  "canopy_metrics_location_summary.csv"
+  "ch1_vars_canopy.csv"
 )
-write.csv(master_location_summary, master_output_path, row.names = FALSE)
 
-# 5. APPEND TO MASTER DATA SHEET
-master_path <- here("02_Data/processed/ch1_2026_dem_fuel_ground.csv")
-master <- read.csv(master_path, stringsAsFactors = FALSE)
 canopy_analysis <- master_location_summary |>
   select(location_id, Le, L, LX, LXG1, LXG2, DIFN, MTA.ell, x, thd) |>
   # Remove "Summer2026_" and "_Canopy" from location_id to match master dataset and rename column to Plot_ID for joining
@@ -566,23 +562,4 @@ canopy_analysis <- master_location_summary |>
   mutate(location_id = sub("_Canopy$", "", location_id)) |>
   rename(Plot_ID = location_id)
 
-# join canopy analysis to master dataset
-master_updated <- master |>
-  left_join(canopy_analysis, by = "Plot_ID") |>
-  # get rid of uneccessary columns from DEM & Field data
-  select(
-    -c(
-      "cng_meters",
-      "fid",
-      "layer",
-      "path",
-      "geometry",
-      "Site",
-      "Subsite",
-      "Transect",
-      "Quadrat"
-    )
-  ) |>
-  rename(field_slope = Slope)
-output_path <- here("02_Data/processed/ch1_field_master.csv")
-write.csv(master_updated, master_path, row.names = FALSE)
+write.csv(canopy_analysis, master_output_path, row.names = FALSE)

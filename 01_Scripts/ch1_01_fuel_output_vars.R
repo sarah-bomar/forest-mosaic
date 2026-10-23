@@ -102,10 +102,30 @@ calculate_fuel_loading <- function(
   return(results)
 }
 
-# Run Calculation
+# Run Calculation ----
 fuel_data <- calculate_fuel_loading(
   input_path = "02_Data/raw/ch1_2026_field_collection.csv",
-  output_path = "02_Data/processed/ch1_2026_fuel_loading.csv",
   cwd_length_m = 10.0,
   fwd_length_m = 3.0
+)
+
+# Format and Export CSV ----
+fuel_data <- fuel_data |>
+  select(
+    Plot_ID,
+    Mg_ha_1hr,
+    Mg_ha_10hr,
+    Mg_ha_100hr,
+    Mg_ha_FWD_total,
+    Mg_ha_CWD_sound,
+    Mg_ha_CWD_rotten,
+    Mg_ha_CWD_total,
+    Mg_ha_woody_total,
+    duff_depth_cm,
+    fuel_height_cm
+  )
+write.csv(
+  fuel_data,
+  "02_Data/processed/ch1_vars_fuels.csv",
+  na = "", row.names = FALSE
 )
