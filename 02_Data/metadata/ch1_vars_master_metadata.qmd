@@ -1,0 +1,189 @@
+---
+title: "Column Descriptions of ch1_vars_master.csv"
+format: html
+---
+**This master dataset is created by joining the canopy, DEM, fuel, ground cover, midstory/overstory, and soil output tables by `Plot_ID`** \n
+*Source Script:* `01_Scripts/ch1_02_master_data_merge.R`
+
+## IDENTIFIERS AND LOCATION
+`Plot_ID` = Unique identifier for each plot.
+* Site Codes: Dans Mountain Wildlife Management Area (DANS), Finzel Swamp Preserve (FINZ), Ft. Hill Preserve (FTHI), Sideling Hill Creek Preserve (SHCP), Warrior Mountain (WARR)
+* Grid Point Format: SiteCode_Treatment+G_PlotNumber (e.g. DANS_BG_01)
+* Transect Point Format: SiteCode_Treatment+Unit-Transect-Quadrat (e.g. DANS_B1-1-1)
+
+`lat_NAD83` = Latitude in decimal degrees, referenced to NAD83 datum (EPSG:4269)
+
+`lon_NAD83` = Longitude in decimal degrees, referenced to NAD83 datum (EPSG: 4269)
+
+## TOPOGRAPHY
+*All derived from USGS 3DEP 1/3 arc second Digital Elevation Model*
+U.S. Geological Survey, 2024, 1/3rd arc-second Digital Elevation Models (DEMs) - USGS National Map 3DEP Downloadable Data Collection: U.S. Geological Survey.
+* *Specifically, this tile: U.S. Geological Survey, 20260512, USGS 1/3 Arc Second n40w079 20260512: U.S. Geological Survey.*
+* *Download Link:* https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n40w079/USGS_13_n40w079_20260512.tif
+* Dataset provided and extracted in NAD83 (epsg:4269) with elevation values in meters
+*Source Script:* `01_Scripts/ch1_01_dem_output_vars.R`
+
+`elev` = elevation in meters above sea level
+
+`slope` = terrain slope in degrees
+
+`aspect` = Terrain aspect in degrees azimuth, measured clockwise from north
+
+`northness` = Cosine-transformed aspect. Values range from -1 to 1 where 1 represents north-facing terrain and -1 represents south-facing terrain
+
+`eastness` = Sine-transformed aspect. Values range from -1 to 1 where 1 represents east-facing terrain and -1 represents west-facing terrain
+
+`beers_aspect` = Beers transformed aspect index, calculated as `cos(45-aspect) + 1`. Larger values indicate a more northeast-facing aspect and smaller values indicate a more southwest facing aspect.
+
+`tpi` = Topographic Position Index. Positive values indicate locally higher terrain. This index is dimensionless and is relative to the neighbordhood of DEM pixels.
+
+`twi` = Topographic Wetness Index calculated using WhiteboxTools D-Infinity flow accumulation and slope. Largervalues indicate a greater potential for moisture accumulation. The index is dimensionless
+
+`tpi_class` = Categorical topographic position class based on TPI:
+- `ridge` = TPI > 5
+- `valley` = TPI < -5
+- `slope` = -5 <= TPI <=5
+
+`aspect_class` = Categorical aspect class based on slope and aspect:
+- `Flat (No Aspect)` = slope < 2 degrees
+- `Warm (S/W)` = slope >= 2 degrees AND 135 <=135 <= 315
+- `Cool (N/E)` = all other non-flat aspects
+
+## GROUND COVER CLASSIFICATION
+Ground cover was classified by quadrat photographs using point-intercept image glassification. Values are percentages of classified points within each quadrat and range from 0 to 1.
+*Source Script:* `01_Scripts/ch1_01_ground1_warp_quadrat_images.py`, `01_Scripts/ch1_01_ground2_classifier.R`, and `01_Scripts/ch1_01_ground4_output_vars.R`
+
+`native_forbs` = Ratio of cover classified as forb vegetation that is not one of the invasives of most concern (see 'invasive')
+
+`native_grasses` = Ratio of cover classified as grass vegetation that is not one of the invasives of most concern (see 'invasive')
+
+`ferns` = Ratio of cover classified as ferns
+
+`woody_mesic` = Ratio of cover classified as mesic shrub and tree regenration
+
+`woody_pyrophytic` = Ratio of cover classified as fire-adapted shrub and tree regeneration
+
+`woody_conifer` = Ratio of cover classified as woody coniferous regeneration
+
+`invasive` = Ratio of cover of vegetation classified as *Berberis thunbergii*, *Microstegium vimineum*, or *Persicaria perfoliata*
+
+`bare_soil` = Ratio of cover classified as bare soil
+
+`live_tree` = Ratio of cover classified as large live tree material (e.g. a root from a nearby canopy tree)
+
+`moss_lichen` = Ratio of cover classified as moss or lichen
+
+`leaf_litter` = Ratio of cover classified as leaf litter
+
+`rock` = Ratio of cover classified as rock
+
+`not_identifiable` = Ratio of cover that could not be assigned to an identifiable ground-cover class based on the photographs available
+
+## MIDSTORY AND OVERSTORY STEM COUNTS
+Direct field measurements. Midstory stems (< 3" diameter) were counted within a 3m radius of plot center. Overstory stems were counted using a 10 BAF variable radius plot prism.
+*Source Script:* `01_Scripts/ch1_01_midstory-overstory_output_vars.R`
+
+`mid_pyro` = Number of pyrophytic stems in the midstory layer
+
+`mid_mesic` = Number of non-pyrophytic broadleaf stems in the midstory layer
+
+`mid_conifer` = Number of conifer stems in the midstory layer
+
+`mid_total` = Total midstory stem count, calculated as the sum of `mid-pyro`, `mid_mesic`, and `mid_conifer`
+
+`over_pyro` = Number of pyrophytic stems in the  variable-radius plot
+
+`over_mesic` = Number of non-pyrophytic broadleaf stems in the  variable-radius plot
+
+`over_conifer` = Number of conifer stems in the variable-radius plot
+
+`over_total` = Total variable-radius plot count, calculated as the sum of `over_pyro`, `over-mesic`, and `over_conifer`
+
+## FUEL LOADS
+Calculated using the Brown planar-intercept method, adjusted for eastern oak-hickory forests. Fuel load variables are expressed as megagrams per hectare (`Mg/ha`)
+*Source_Script:* `01_Scripts/ch1_01_fuel_output_vars.R`
+
+`Mg_ha_1hr` = Loading of 1-hour fuels (0" < diameter < 0.25")
+
+`Mg_ha_10hr` = Loading of 10-hour fuels (0.25" <= diameter < 1")
+
+`Mg_ha_100hr` = Loading of 100-hour fuels (1" <= diameter < 3")
+
+`Mg_ha_FWD_total` = Total fine woody debris loading, calculated as the sum of `Mg_ha_1hr`, Mg_ha_10hr`, `Mg_ha_100hr`
+
+`Mg_ha_CWD_sound` = Loading of sound coarse woody debris (3" <= diameter)
+
+`Mg_ha_CWD_rotten` = Loading of rotten coarse woody debris (3" <= diameter)
+
+`Mg_ha_CWD_total` = Total coarse woody debris loading, calculated as the sum of `Mg_ha_CWD_sound` and `Mg_ha_CWD_rotten`
+
+`Mg_ha_woody_total` = Total woody fuel loading, calculated as the sum of `Mg_ha_FWD_total` and `Mg_ha_CWD_total`
+
+`duff_depth_cm` = Mean duff depth in centimeters, calculated from two field measurements 
+
+`fuel_height_cm` = Mean fuel-bed height in centimeters, calculated from three field measurements
+
+## CANOPY DENSITY
+Canopy variables were derived from hemispherical photographs using the `hemispheR` R package. Images were captured with a Vivitar 8-mm f/3.5 fisheye lens mounted on a Nikon D60 camera. Specific binarization parameters are available in the source script. Canopy metric definitions from `hemispheR::canopy_fisheye()`
+*Source Script:* `01_Scripts/ch1_01_canopy_output_vars.R`
+
+`Le` = Effective leaf area index, accounting for canopy clumping
+
+`L` = Actual leaf area index estimated from the angular gap fraction profile
+
+`LX` = Lang-Xiang clumping index; Le / L
+
+`LXG1` = Gap-distribution clumbing index calculated using the 1st method of Chianucci et al. (2019)
+
+`LXG2` = Gap-distribution clumping index calculated using the 2nd method of Chianucci et al. (2019)
+
+`DIFN` = Diffuse non-interceptance, expressed as a percentage of diffuse sky radiation transmitted through the canopy. Larger values indicate greater canopy openness.
+
+`MTA.ell` = Mean leaf tilt angle estimated using the ellipsoidal leaf-angle distribution model; expressed in degrees
+
+`x` = Ellipsoidal leaf-angle distribution parameter used to describe canopy leaf-angle distribution (dimensionless)
+
+`thd` = Image-classification threshold(s) returned by the canopy image processing workflow. The multiple values represent each zonal quadrant (N-E-S-W)
+
+## SOIL PROPERTIES
+Soil test results were obtained from reports generated by the University of Delaware Soil Testing Laboratory.
+Imperial values converted to metric.
+*Source Script:* `01_Scripts/ch1_01_soil_output_vars.R`
+
+`Soil_ID` = Soil sample identifier
+
+`Date_Soil_Collected` = Date on which the soil sample was collected
+
+`pH` = pH
+
+`P_Index` = Phosphorus fertility index
+
+`K_Index` = Potassium fertility index
+
+`Mg_Index` = Magnesium fertility index
+
+`Ca_Index` = Calcium fertility index
+
+`B_kg_ha` = Extractable boron concentration in kilograms per hectare
+
+`Mn_kg_ha` = Extractable magnesium concentration in kilograms per hectare
+
+`Zn_kg_ha` =  Extractable zinc concentration in kilograms per hectare
+
+`SO4-S_kg_ha` =  Extractable sulfate-sulphur concentration in kilograms per hectare
+
+`OM_pct` = organic matter concent as a percentage
+
+`Buffer_pH` = Buffered soil pH used to estimate lime requirements
+
+`P_sat_Pct` = Phosphorus saturation as a percentage
+
+`CEC_meq_100g` = Cation exchange capacity in milliequivalents per 100 grams
+
+`Base_Sat_Pct` = Base saturation as a percentage
+
+`Lime_Blueberries` = Laboratory lime recommendation for blueberries
+
+`Lime_Shade-Trees` = Laboratory lime recommendation for shade trees
+
+`Lime_Ground-Covers` = Laboratory lime recommendation for ground cover vegetation

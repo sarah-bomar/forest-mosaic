@@ -1,4 +1,5 @@
 library(readr)
+library(tidyr)
 library(dplyr)
 library(purrr)
 library(stringr)
@@ -82,7 +83,13 @@ build_ground_cover_output_vars <- function() {
       woody_conifer,
       rock,
       not_identifiable
-    )
+    ) |> 
+    # convert all of the counts to decimal percentages
+    mutate(across(-Plot_ID, ~ .x / 100)) |> 
+    # make all NA values 0
+    mutate(across(-Plot_ID, ~ ifelse(is.na(.x), 0, .x))) |> 
+    # round to 2 decimal places
+    mutate(across(-Plot_ID, ~ round(.x, 2)))
 
   write_csv(
     ground_cover,
