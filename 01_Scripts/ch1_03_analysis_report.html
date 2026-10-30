@@ -104,8 +104,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="data-prep" class="level1">
-<h1>DATA PREP</h1>
+<section id="data-prep-summary-tables" class="level1">
+<h1>DATA PREP &amp; SUMMARY TABLES</h1>
 <section id="setup-and-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="setup-and-configuration">0. SETUP AND CONFIGURATION</h2>
 <div class="cell">
@@ -113,9 +113,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Load master dataset</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>master_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"02_Data/processed/ch1_vars_master.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Load master dataset</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>master_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"02_Data/processed/ch1_vars_master.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="calculate-summary-metrics" class="level2">
@@ -264,23 +267,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="dans-mountain-wildlife-management-area">Dans Mountain Wildlife Management Area</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="zretxnlgtz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zretxnlgtz table {
+<div id="bxldrboudt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bxldrboudt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zretxnlgtz thead, #zretxnlgtz tbody, #zretxnlgtz tfoot, #zretxnlgtz tr, #zretxnlgtz td, #zretxnlgtz th {
+#bxldrboudt thead, #bxldrboudt tbody, #bxldrboudt tfoot, #bxldrboudt tr, #bxldrboudt td, #bxldrboudt th {
   border-style: none;
 }
 
-#zretxnlgtz p {
+#bxldrboudt p {
   margin: 0;
   padding: 0;
 }
 
-#zretxnlgtz .gt_table {
+#bxldrboudt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -306,12 +309,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_caption {
+#bxldrboudt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zretxnlgtz .gt_title {
+#bxldrboudt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: bold;
@@ -323,7 +326,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#zretxnlgtz .gt_subtitle {
+#bxldrboudt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -335,7 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#zretxnlgtz .gt_heading {
+#bxldrboudt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -347,13 +350,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_bottom_border {
+#bxldrboudt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_col_headings {
+#bxldrboudt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -368,7 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_col_heading {
+#bxldrboudt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -388,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#zretxnlgtz .gt_column_spanner_outer {
+#bxldrboudt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -400,15 +403,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#zretxnlgtz .gt_column_spanner_outer:first-child {
+#bxldrboudt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zretxnlgtz .gt_column_spanner_outer:last-child {
+#bxldrboudt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zretxnlgtz .gt_column_spanner {
+#bxldrboudt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -420,11 +423,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#zretxnlgtz .gt_spanner_row {
+#bxldrboudt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zretxnlgtz .gt_group_heading {
+#bxldrboudt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -450,7 +453,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#zretxnlgtz .gt_empty_group_heading {
+#bxldrboudt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -465,15 +468,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#zretxnlgtz .gt_from_md > :first-child {
+#bxldrboudt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zretxnlgtz .gt_from_md > :last-child {
+#bxldrboudt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zretxnlgtz .gt_row {
+#bxldrboudt .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -492,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#zretxnlgtz .gt_stub {
+#bxldrboudt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -505,7 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zretxnlgtz .gt_stub_row_group {
+#bxldrboudt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -519,15 +522,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#zretxnlgtz .gt_row_group_first td {
+#bxldrboudt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zretxnlgtz .gt_row_group_first th {
+#bxldrboudt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zretxnlgtz .gt_summary_row {
+#bxldrboudt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -537,16 +540,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zretxnlgtz .gt_first_summary_row {
+#bxldrboudt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_first_summary_row.thick {
+#bxldrboudt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zretxnlgtz .gt_last_summary_row {
+#bxldrboudt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -556,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_grand_summary_row {
+#bxldrboudt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -566,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zretxnlgtz .gt_first_grand_summary_row {
+#bxldrboudt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -576,7 +579,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_last_grand_summary_row_top {
+#bxldrboudt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -586,11 +589,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_striped {
+#bxldrboudt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zretxnlgtz .gt_table_body {
+#bxldrboudt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -599,7 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_footnotes {
+#bxldrboudt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -613,7 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_footnote {
+#bxldrboudt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -622,7 +625,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zretxnlgtz .gt_sourcenotes {
+#bxldrboudt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -636,7 +639,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zretxnlgtz .gt_sourcenote {
+#bxldrboudt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -644,72 +647,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zretxnlgtz .gt_left {
+#bxldrboudt .gt_left {
   text-align: left;
 }
 
-#zretxnlgtz .gt_center {
+#bxldrboudt .gt_center {
   text-align: center;
 }
 
-#zretxnlgtz .gt_right {
+#bxldrboudt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zretxnlgtz .gt_font_normal {
+#bxldrboudt .gt_font_normal {
   font-weight: normal;
 }
 
-#zretxnlgtz .gt_font_bold {
+#bxldrboudt .gt_font_bold {
   font-weight: bold;
 }
 
-#zretxnlgtz .gt_font_italic {
+#bxldrboudt .gt_font_italic {
   font-style: italic;
 }
 
-#zretxnlgtz .gt_super {
+#bxldrboudt .gt_super {
   font-size: 65%;
 }
 
-#zretxnlgtz .gt_footnote_marks {
+#bxldrboudt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zretxnlgtz .gt_asterisk {
+#bxldrboudt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zretxnlgtz .gt_indent_1 {
+#bxldrboudt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zretxnlgtz .gt_indent_2 {
+#bxldrboudt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zretxnlgtz .gt_indent_3 {
+#bxldrboudt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zretxnlgtz .gt_indent_4 {
+#bxldrboudt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zretxnlgtz .gt_indent_5 {
+#bxldrboudt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zretxnlgtz .katex-display {
+#bxldrboudt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zretxnlgtz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bxldrboudt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -826,23 +829,23 @@ Ground Layer Response (%)
 <h2 class="anchored" data-anchor-id="finzel-swamp-preserve">Finzel Swamp Preserve</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="oeiyemxqyo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oeiyemxqyo table {
+<div id="gezklivbye" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gezklivbye table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oeiyemxqyo thead, #oeiyemxqyo tbody, #oeiyemxqyo tfoot, #oeiyemxqyo tr, #oeiyemxqyo td, #oeiyemxqyo th {
+#gezklivbye thead, #gezklivbye tbody, #gezklivbye tfoot, #gezklivbye tr, #gezklivbye td, #gezklivbye th {
   border-style: none;
 }
 
-#oeiyemxqyo p {
+#gezklivbye p {
   margin: 0;
   padding: 0;
 }
 
-#oeiyemxqyo .gt_table {
+#gezklivbye .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -868,12 +871,12 @@ Ground Layer Response (%)
   border-left-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_caption {
+#gezklivbye .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oeiyemxqyo .gt_title {
+#gezklivbye .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: bold;
@@ -885,7 +888,7 @@ Ground Layer Response (%)
   border-bottom-width: 0;
 }
 
-#oeiyemxqyo .gt_subtitle {
+#gezklivbye .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -897,7 +900,7 @@ Ground Layer Response (%)
   border-top-width: 0;
 }
 
-#oeiyemxqyo .gt_heading {
+#gezklivbye .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -909,13 +912,13 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_bottom_border {
+#gezklivbye .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_col_headings {
+#gezklivbye .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -930,7 +933,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_col_heading {
+#gezklivbye .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -950,7 +953,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#oeiyemxqyo .gt_column_spanner_outer {
+#gezklivbye .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -962,15 +965,15 @@ Ground Layer Response (%)
   padding-right: 4px;
 }
 
-#oeiyemxqyo .gt_column_spanner_outer:first-child {
+#gezklivbye .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oeiyemxqyo .gt_column_spanner_outer:last-child {
+#gezklivbye .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oeiyemxqyo .gt_column_spanner {
+#gezklivbye .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -982,11 +985,11 @@ Ground Layer Response (%)
   width: 100%;
 }
 
-#oeiyemxqyo .gt_spanner_row {
+#gezklivbye .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oeiyemxqyo .gt_group_heading {
+#gezklivbye .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1012,7 +1015,7 @@ Ground Layer Response (%)
   text-align: left;
 }
 
-#oeiyemxqyo .gt_empty_group_heading {
+#gezklivbye .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1027,15 +1030,15 @@ Ground Layer Response (%)
   vertical-align: middle;
 }
 
-#oeiyemxqyo .gt_from_md > :first-child {
+#gezklivbye .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oeiyemxqyo .gt_from_md > :last-child {
+#gezklivbye .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oeiyemxqyo .gt_row {
+#gezklivbye .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1054,7 +1057,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#oeiyemxqyo .gt_stub {
+#gezklivbye .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1067,7 +1070,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#oeiyemxqyo .gt_stub_row_group {
+#gezklivbye .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1081,15 +1084,15 @@ Ground Layer Response (%)
   vertical-align: top;
 }
 
-#oeiyemxqyo .gt_row_group_first td {
+#gezklivbye .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oeiyemxqyo .gt_row_group_first th {
+#gezklivbye .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oeiyemxqyo .gt_summary_row {
+#gezklivbye .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1099,16 +1102,16 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#oeiyemxqyo .gt_first_summary_row {
+#gezklivbye .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_first_summary_row.thick {
+#gezklivbye .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oeiyemxqyo .gt_last_summary_row {
+#gezklivbye .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1118,7 +1121,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_grand_summary_row {
+#gezklivbye .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1128,7 +1131,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#oeiyemxqyo .gt_first_grand_summary_row {
+#gezklivbye .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1138,7 +1141,7 @@ Ground Layer Response (%)
   border-top-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_last_grand_summary_row_top {
+#gezklivbye .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1148,11 +1151,11 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_striped {
+#gezklivbye .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oeiyemxqyo .gt_table_body {
+#gezklivbye .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1161,7 +1164,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_footnotes {
+#gezklivbye .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1175,7 +1178,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_footnote {
+#gezklivbye .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1184,7 +1187,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#oeiyemxqyo .gt_sourcenotes {
+#gezklivbye .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1198,7 +1201,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#oeiyemxqyo .gt_sourcenote {
+#gezklivbye .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1206,72 +1209,72 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#oeiyemxqyo .gt_left {
+#gezklivbye .gt_left {
   text-align: left;
 }
 
-#oeiyemxqyo .gt_center {
+#gezklivbye .gt_center {
   text-align: center;
 }
 
-#oeiyemxqyo .gt_right {
+#gezklivbye .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oeiyemxqyo .gt_font_normal {
+#gezklivbye .gt_font_normal {
   font-weight: normal;
 }
 
-#oeiyemxqyo .gt_font_bold {
+#gezklivbye .gt_font_bold {
   font-weight: bold;
 }
 
-#oeiyemxqyo .gt_font_italic {
+#gezklivbye .gt_font_italic {
   font-style: italic;
 }
 
-#oeiyemxqyo .gt_super {
+#gezklivbye .gt_super {
   font-size: 65%;
 }
 
-#oeiyemxqyo .gt_footnote_marks {
+#gezklivbye .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oeiyemxqyo .gt_asterisk {
+#gezklivbye .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oeiyemxqyo .gt_indent_1 {
+#gezklivbye .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oeiyemxqyo .gt_indent_2 {
+#gezklivbye .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oeiyemxqyo .gt_indent_3 {
+#gezklivbye .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oeiyemxqyo .gt_indent_4 {
+#gezklivbye .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oeiyemxqyo .gt_indent_5 {
+#gezklivbye .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oeiyemxqyo .katex-display {
+#gezklivbye .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oeiyemxqyo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gezklivbye div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1408,23 +1411,23 @@ Ground Layer Response (%)
 <h2 class="anchored" data-anchor-id="fort-hill-preserve">Fort Hill Preserve</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="lkqgpasjra" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lkqgpasjra table {
+<div id="noxtdjyvki" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#noxtdjyvki table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lkqgpasjra thead, #lkqgpasjra tbody, #lkqgpasjra tfoot, #lkqgpasjra tr, #lkqgpasjra td, #lkqgpasjra th {
+#noxtdjyvki thead, #noxtdjyvki tbody, #noxtdjyvki tfoot, #noxtdjyvki tr, #noxtdjyvki td, #noxtdjyvki th {
   border-style: none;
 }
 
-#lkqgpasjra p {
+#noxtdjyvki p {
   margin: 0;
   padding: 0;
 }
 
-#lkqgpasjra .gt_table {
+#noxtdjyvki .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1450,12 +1453,12 @@ Ground Layer Response (%)
   border-left-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_caption {
+#noxtdjyvki .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lkqgpasjra .gt_title {
+#noxtdjyvki .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: bold;
@@ -1467,7 +1470,7 @@ Ground Layer Response (%)
   border-bottom-width: 0;
 }
 
-#lkqgpasjra .gt_subtitle {
+#noxtdjyvki .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1479,7 +1482,7 @@ Ground Layer Response (%)
   border-top-width: 0;
 }
 
-#lkqgpasjra .gt_heading {
+#noxtdjyvki .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1491,13 +1494,13 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_bottom_border {
+#noxtdjyvki .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_col_headings {
+#noxtdjyvki .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1512,7 +1515,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_col_heading {
+#noxtdjyvki .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1532,7 +1535,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#lkqgpasjra .gt_column_spanner_outer {
+#noxtdjyvki .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1544,15 +1547,15 @@ Ground Layer Response (%)
   padding-right: 4px;
 }
 
-#lkqgpasjra .gt_column_spanner_outer:first-child {
+#noxtdjyvki .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lkqgpasjra .gt_column_spanner_outer:last-child {
+#noxtdjyvki .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lkqgpasjra .gt_column_spanner {
+#noxtdjyvki .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1564,11 +1567,11 @@ Ground Layer Response (%)
   width: 100%;
 }
 
-#lkqgpasjra .gt_spanner_row {
+#noxtdjyvki .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lkqgpasjra .gt_group_heading {
+#noxtdjyvki .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1594,7 +1597,7 @@ Ground Layer Response (%)
   text-align: left;
 }
 
-#lkqgpasjra .gt_empty_group_heading {
+#noxtdjyvki .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1609,15 +1612,15 @@ Ground Layer Response (%)
   vertical-align: middle;
 }
 
-#lkqgpasjra .gt_from_md > :first-child {
+#noxtdjyvki .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lkqgpasjra .gt_from_md > :last-child {
+#noxtdjyvki .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lkqgpasjra .gt_row {
+#noxtdjyvki .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1636,7 +1639,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#lkqgpasjra .gt_stub {
+#noxtdjyvki .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1649,7 +1652,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#lkqgpasjra .gt_stub_row_group {
+#noxtdjyvki .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1663,15 +1666,15 @@ Ground Layer Response (%)
   vertical-align: top;
 }
 
-#lkqgpasjra .gt_row_group_first td {
+#noxtdjyvki .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lkqgpasjra .gt_row_group_first th {
+#noxtdjyvki .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lkqgpasjra .gt_summary_row {
+#noxtdjyvki .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1681,16 +1684,16 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#lkqgpasjra .gt_first_summary_row {
+#noxtdjyvki .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_first_summary_row.thick {
+#noxtdjyvki .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lkqgpasjra .gt_last_summary_row {
+#noxtdjyvki .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1700,7 +1703,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_grand_summary_row {
+#noxtdjyvki .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1710,7 +1713,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#lkqgpasjra .gt_first_grand_summary_row {
+#noxtdjyvki .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1720,7 +1723,7 @@ Ground Layer Response (%)
   border-top-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_last_grand_summary_row_top {
+#noxtdjyvki .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1730,11 +1733,11 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_striped {
+#noxtdjyvki .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lkqgpasjra .gt_table_body {
+#noxtdjyvki .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1743,7 +1746,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_footnotes {
+#noxtdjyvki .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1757,7 +1760,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_footnote {
+#noxtdjyvki .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1766,7 +1769,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#lkqgpasjra .gt_sourcenotes {
+#noxtdjyvki .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1780,7 +1783,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#lkqgpasjra .gt_sourcenote {
+#noxtdjyvki .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1788,72 +1791,72 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#lkqgpasjra .gt_left {
+#noxtdjyvki .gt_left {
   text-align: left;
 }
 
-#lkqgpasjra .gt_center {
+#noxtdjyvki .gt_center {
   text-align: center;
 }
 
-#lkqgpasjra .gt_right {
+#noxtdjyvki .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lkqgpasjra .gt_font_normal {
+#noxtdjyvki .gt_font_normal {
   font-weight: normal;
 }
 
-#lkqgpasjra .gt_font_bold {
+#noxtdjyvki .gt_font_bold {
   font-weight: bold;
 }
 
-#lkqgpasjra .gt_font_italic {
+#noxtdjyvki .gt_font_italic {
   font-style: italic;
 }
 
-#lkqgpasjra .gt_super {
+#noxtdjyvki .gt_super {
   font-size: 65%;
 }
 
-#lkqgpasjra .gt_footnote_marks {
+#noxtdjyvki .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lkqgpasjra .gt_asterisk {
+#noxtdjyvki .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lkqgpasjra .gt_indent_1 {
+#noxtdjyvki .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lkqgpasjra .gt_indent_2 {
+#noxtdjyvki .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lkqgpasjra .gt_indent_3 {
+#noxtdjyvki .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lkqgpasjra .gt_indent_4 {
+#noxtdjyvki .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lkqgpasjra .gt_indent_5 {
+#noxtdjyvki .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lkqgpasjra .katex-display {
+#noxtdjyvki .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lkqgpasjra div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#noxtdjyvki div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1970,23 +1973,23 @@ Ground Layer Response (%)
 <h2 class="anchored" data-anchor-id="sideling-hill-creek-preserve">Sideling Hill Creek Preserve</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="gzxzxnmwgu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gzxzxnmwgu table {
+<div id="tqwnmyckpn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tqwnmyckpn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gzxzxnmwgu thead, #gzxzxnmwgu tbody, #gzxzxnmwgu tfoot, #gzxzxnmwgu tr, #gzxzxnmwgu td, #gzxzxnmwgu th {
+#tqwnmyckpn thead, #tqwnmyckpn tbody, #tqwnmyckpn tfoot, #tqwnmyckpn tr, #tqwnmyckpn td, #tqwnmyckpn th {
   border-style: none;
 }
 
-#gzxzxnmwgu p {
+#tqwnmyckpn p {
   margin: 0;
   padding: 0;
 }
 
-#gzxzxnmwgu .gt_table {
+#tqwnmyckpn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2012,12 +2015,12 @@ Ground Layer Response (%)
   border-left-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_caption {
+#tqwnmyckpn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gzxzxnmwgu .gt_title {
+#tqwnmyckpn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: bold;
@@ -2029,7 +2032,7 @@ Ground Layer Response (%)
   border-bottom-width: 0;
 }
 
-#gzxzxnmwgu .gt_subtitle {
+#tqwnmyckpn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2041,7 +2044,7 @@ Ground Layer Response (%)
   border-top-width: 0;
 }
 
-#gzxzxnmwgu .gt_heading {
+#tqwnmyckpn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2053,13 +2056,13 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_bottom_border {
+#tqwnmyckpn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_col_headings {
+#tqwnmyckpn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2074,7 +2077,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_col_heading {
+#tqwnmyckpn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2094,7 +2097,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#gzxzxnmwgu .gt_column_spanner_outer {
+#tqwnmyckpn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2106,15 +2109,15 @@ Ground Layer Response (%)
   padding-right: 4px;
 }
 
-#gzxzxnmwgu .gt_column_spanner_outer:first-child {
+#tqwnmyckpn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gzxzxnmwgu .gt_column_spanner_outer:last-child {
+#tqwnmyckpn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gzxzxnmwgu .gt_column_spanner {
+#tqwnmyckpn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2126,11 +2129,11 @@ Ground Layer Response (%)
   width: 100%;
 }
 
-#gzxzxnmwgu .gt_spanner_row {
+#tqwnmyckpn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gzxzxnmwgu .gt_group_heading {
+#tqwnmyckpn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2156,7 +2159,7 @@ Ground Layer Response (%)
   text-align: left;
 }
 
-#gzxzxnmwgu .gt_empty_group_heading {
+#tqwnmyckpn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2171,15 +2174,15 @@ Ground Layer Response (%)
   vertical-align: middle;
 }
 
-#gzxzxnmwgu .gt_from_md > :first-child {
+#tqwnmyckpn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gzxzxnmwgu .gt_from_md > :last-child {
+#tqwnmyckpn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gzxzxnmwgu .gt_row {
+#tqwnmyckpn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2198,7 +2201,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#gzxzxnmwgu .gt_stub {
+#tqwnmyckpn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2211,7 +2214,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#gzxzxnmwgu .gt_stub_row_group {
+#tqwnmyckpn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2225,15 +2228,15 @@ Ground Layer Response (%)
   vertical-align: top;
 }
 
-#gzxzxnmwgu .gt_row_group_first td {
+#tqwnmyckpn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gzxzxnmwgu .gt_row_group_first th {
+#tqwnmyckpn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gzxzxnmwgu .gt_summary_row {
+#tqwnmyckpn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2243,16 +2246,16 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#gzxzxnmwgu .gt_first_summary_row {
+#tqwnmyckpn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_first_summary_row.thick {
+#tqwnmyckpn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gzxzxnmwgu .gt_last_summary_row {
+#tqwnmyckpn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2262,7 +2265,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_grand_summary_row {
+#tqwnmyckpn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2272,7 +2275,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#gzxzxnmwgu .gt_first_grand_summary_row {
+#tqwnmyckpn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2282,7 +2285,7 @@ Ground Layer Response (%)
   border-top-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_last_grand_summary_row_top {
+#tqwnmyckpn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2292,11 +2295,11 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_striped {
+#tqwnmyckpn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gzxzxnmwgu .gt_table_body {
+#tqwnmyckpn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2305,7 +2308,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_footnotes {
+#tqwnmyckpn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2319,7 +2322,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_footnote {
+#tqwnmyckpn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2328,7 +2331,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#gzxzxnmwgu .gt_sourcenotes {
+#tqwnmyckpn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2342,7 +2345,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#gzxzxnmwgu .gt_sourcenote {
+#tqwnmyckpn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2350,72 +2353,72 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#gzxzxnmwgu .gt_left {
+#tqwnmyckpn .gt_left {
   text-align: left;
 }
 
-#gzxzxnmwgu .gt_center {
+#tqwnmyckpn .gt_center {
   text-align: center;
 }
 
-#gzxzxnmwgu .gt_right {
+#tqwnmyckpn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gzxzxnmwgu .gt_font_normal {
+#tqwnmyckpn .gt_font_normal {
   font-weight: normal;
 }
 
-#gzxzxnmwgu .gt_font_bold {
+#tqwnmyckpn .gt_font_bold {
   font-weight: bold;
 }
 
-#gzxzxnmwgu .gt_font_italic {
+#tqwnmyckpn .gt_font_italic {
   font-style: italic;
 }
 
-#gzxzxnmwgu .gt_super {
+#tqwnmyckpn .gt_super {
   font-size: 65%;
 }
 
-#gzxzxnmwgu .gt_footnote_marks {
+#tqwnmyckpn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gzxzxnmwgu .gt_asterisk {
+#tqwnmyckpn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gzxzxnmwgu .gt_indent_1 {
+#tqwnmyckpn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gzxzxnmwgu .gt_indent_2 {
+#tqwnmyckpn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gzxzxnmwgu .gt_indent_3 {
+#tqwnmyckpn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gzxzxnmwgu .gt_indent_4 {
+#tqwnmyckpn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gzxzxnmwgu .gt_indent_5 {
+#tqwnmyckpn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gzxzxnmwgu .katex-display {
+#tqwnmyckpn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gzxzxnmwgu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tqwnmyckpn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2572,23 +2575,23 @@ Ground Layer Response (%)
 <h2 class="anchored" data-anchor-id="warrior-mountain-wildlife-management-area">Warrior Mountain Wildlife Management Area</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="poewlupthf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#poewlupthf table {
+<div id="jgspsusbia" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jgspsusbia table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#poewlupthf thead, #poewlupthf tbody, #poewlupthf tfoot, #poewlupthf tr, #poewlupthf td, #poewlupthf th {
+#jgspsusbia thead, #jgspsusbia tbody, #jgspsusbia tfoot, #jgspsusbia tr, #jgspsusbia td, #jgspsusbia th {
   border-style: none;
 }
 
-#poewlupthf p {
+#jgspsusbia p {
   margin: 0;
   padding: 0;
 }
 
-#poewlupthf .gt_table {
+#jgspsusbia .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2614,12 +2617,12 @@ Ground Layer Response (%)
   border-left-color: #D3D3D3;
 }
 
-#poewlupthf .gt_caption {
+#jgspsusbia .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#poewlupthf .gt_title {
+#jgspsusbia .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: bold;
@@ -2631,7 +2634,7 @@ Ground Layer Response (%)
   border-bottom-width: 0;
 }
 
-#poewlupthf .gt_subtitle {
+#jgspsusbia .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2643,7 +2646,7 @@ Ground Layer Response (%)
   border-top-width: 0;
 }
 
-#poewlupthf .gt_heading {
+#jgspsusbia .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2655,13 +2658,13 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#poewlupthf .gt_bottom_border {
+#jgspsusbia .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#poewlupthf .gt_col_headings {
+#jgspsusbia .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2676,7 +2679,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#poewlupthf .gt_col_heading {
+#jgspsusbia .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2696,7 +2699,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#poewlupthf .gt_column_spanner_outer {
+#jgspsusbia .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2708,15 +2711,15 @@ Ground Layer Response (%)
   padding-right: 4px;
 }
 
-#poewlupthf .gt_column_spanner_outer:first-child {
+#jgspsusbia .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#poewlupthf .gt_column_spanner_outer:last-child {
+#jgspsusbia .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#poewlupthf .gt_column_spanner {
+#jgspsusbia .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2728,11 +2731,11 @@ Ground Layer Response (%)
   width: 100%;
 }
 
-#poewlupthf .gt_spanner_row {
+#jgspsusbia .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#poewlupthf .gt_group_heading {
+#jgspsusbia .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2758,7 +2761,7 @@ Ground Layer Response (%)
   text-align: left;
 }
 
-#poewlupthf .gt_empty_group_heading {
+#jgspsusbia .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2773,15 +2776,15 @@ Ground Layer Response (%)
   vertical-align: middle;
 }
 
-#poewlupthf .gt_from_md > :first-child {
+#jgspsusbia .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#poewlupthf .gt_from_md > :last-child {
+#jgspsusbia .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#poewlupthf .gt_row {
+#jgspsusbia .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2800,7 +2803,7 @@ Ground Layer Response (%)
   overflow-x: hidden;
 }
 
-#poewlupthf .gt_stub {
+#jgspsusbia .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2813,7 +2816,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#poewlupthf .gt_stub_row_group {
+#jgspsusbia .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2827,15 +2830,15 @@ Ground Layer Response (%)
   vertical-align: top;
 }
 
-#poewlupthf .gt_row_group_first td {
+#jgspsusbia .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#poewlupthf .gt_row_group_first th {
+#jgspsusbia .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#poewlupthf .gt_summary_row {
+#jgspsusbia .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2845,16 +2848,16 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#poewlupthf .gt_first_summary_row {
+#jgspsusbia .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#poewlupthf .gt_first_summary_row.thick {
+#jgspsusbia .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#poewlupthf .gt_last_summary_row {
+#jgspsusbia .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2864,7 +2867,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#poewlupthf .gt_grand_summary_row {
+#jgspsusbia .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2874,7 +2877,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#poewlupthf .gt_first_grand_summary_row {
+#jgspsusbia .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2884,7 +2887,7 @@ Ground Layer Response (%)
   border-top-color: #D3D3D3;
 }
 
-#poewlupthf .gt_last_grand_summary_row_top {
+#jgspsusbia .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2894,11 +2897,11 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#poewlupthf .gt_striped {
+#jgspsusbia .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#poewlupthf .gt_table_body {
+#jgspsusbia .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2907,7 +2910,7 @@ Ground Layer Response (%)
   border-bottom-color: #D3D3D3;
 }
 
-#poewlupthf .gt_footnotes {
+#jgspsusbia .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2921,7 +2924,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#poewlupthf .gt_footnote {
+#jgspsusbia .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2930,7 +2933,7 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#poewlupthf .gt_sourcenotes {
+#jgspsusbia .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2944,7 +2947,7 @@ Ground Layer Response (%)
   border-right-color: #D3D3D3;
 }
 
-#poewlupthf .gt_sourcenote {
+#jgspsusbia .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2952,72 +2955,72 @@ Ground Layer Response (%)
   padding-right: 5px;
 }
 
-#poewlupthf .gt_left {
+#jgspsusbia .gt_left {
   text-align: left;
 }
 
-#poewlupthf .gt_center {
+#jgspsusbia .gt_center {
   text-align: center;
 }
 
-#poewlupthf .gt_right {
+#jgspsusbia .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#poewlupthf .gt_font_normal {
+#jgspsusbia .gt_font_normal {
   font-weight: normal;
 }
 
-#poewlupthf .gt_font_bold {
+#jgspsusbia .gt_font_bold {
   font-weight: bold;
 }
 
-#poewlupthf .gt_font_italic {
+#jgspsusbia .gt_font_italic {
   font-style: italic;
 }
 
-#poewlupthf .gt_super {
+#jgspsusbia .gt_super {
   font-size: 65%;
 }
 
-#poewlupthf .gt_footnote_marks {
+#jgspsusbia .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#poewlupthf .gt_asterisk {
+#jgspsusbia .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#poewlupthf .gt_indent_1 {
+#jgspsusbia .gt_indent_1 {
   text-indent: 5px;
 }
 
-#poewlupthf .gt_indent_2 {
+#jgspsusbia .gt_indent_2 {
   text-indent: 10px;
 }
 
-#poewlupthf .gt_indent_3 {
+#jgspsusbia .gt_indent_3 {
   text-indent: 15px;
 }
 
-#poewlupthf .gt_indent_4 {
+#jgspsusbia .gt_indent_4 {
   text-indent: 20px;
 }
 
-#poewlupthf .gt_indent_5 {
+#jgspsusbia .gt_indent_5 {
   text-indent: 25px;
 }
 
-#poewlupthf .katex-display {
+#jgspsusbia .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#poewlupthf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jgspsusbia div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3130,6 +3133,589 @@ Ground Layer Response (%)
 </div>
 </div>
 </section>
+</section>
+<section id="global-dbrda" class="level1">
+<h1>Global dbRDA</h1>
+<section id="variable-selection" class="level2">
+<h2 class="anchored" data-anchor-id="variable-selection">Variable Selection</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for variable collinearity</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>abiotic_vars <span class="ot">&lt;-</span> master_df <span class="sc">|&gt;</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># topography</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    elev, slope, aspect, northness, eastness, beers_aspect, tpi, twi,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Canopy</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    Le, L, LX, LXG1, LXG2, DIFN, MTA.ell, x,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fuels</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    Mg_ha_1hr, Mg_ha_10hr, Mg_ha_100hr, Mg_ha_FWD_total, Mg_ha_CWD_rotten, Mg_ha_CWD_sound, Mg_ha_CWD_total, Mg_ha_woody_total, duff_depth_cm, fuel_height_cm,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Soils</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    pH, P_Index, K_Index, Mg_Index, Ca_Index, B_kg_ha, Mn_kg_ha, Zn_kg_ha, <span class="st">`</span><span class="at">SO4-S_kg_ha</span><span class="st">`</span>, OM_pct, CEC_meq_100g, P_sat_Pct, Base_Sat_Pct, Buffer_pH,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Trees</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    over_total, over_pyro, over_mesic, over_conifer, mid_total, mid_pyro, mid_mesic, mid_conifer</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># remove na rows</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>()</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>corr_matrix <span class="ot">&lt;-</span> abiotic_vars <span class="sc">|&gt;</span> </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># check for collinearity</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cor</span>() <span class="sc">|&gt;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># convert to a data frame and pivot longer to make things easier to see</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rownames_to_column</span>(<span class="at">var =</span> <span class="st">"Variable"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Variable, <span class="at">names_to =</span> <span class="st">"Variable2"</span>, <span class="at">values_to =</span> <span class="st">"Correlation"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># filter for high correlations</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">abs</span>(Correlation) <span class="sc">&gt;=</span> <span class="fl">0.7</span> <span class="sc">&amp;</span> Variable <span class="sc">!=</span> Variable2) <span class="sc">|&gt;</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(Correlation)))</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(corr_matrix)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 58 × 3
+   Variable          Variable2         Correlation
+   &lt;chr&gt;             &lt;chr&gt;                   &lt;dbl&gt;
+ 1 LXG1              LXG2                    0.991
+ 2 LXG2              LXG1                    0.991
+ 3 Mg_ha_CWD_total   Mg_ha_woody_total       0.989
+ 4 Mg_ha_woody_total Mg_ha_CWD_total         0.989
+ 5 Mg_ha_100hr       Mg_ha_FWD_total         0.985
+ 6 Mg_ha_FWD_total   Mg_ha_100hr             0.985
+ 7 Ca_Index          CEC_meq_100g            0.965
+ 8 CEC_meq_100g      Ca_Index                0.965
+ 9 Ca_Index          B_kg_ha                 0.961
+10 B_kg_ha           Ca_Index                0.961
+# ℹ 48 more rows</code></pre>
+</div>
+</div>
+<p>So basically, except for topography, all of the other variables are highly correlated with at least one other variable in their group. So, I’ll just pick one variable from each group to use in the RDA. - <strong>Light/Structure:</strong> DIFN - <strong>Soil Chemistry:</strong> pH - <strong>Organic Matter:</strong> duff_depth_cm - <strong>Fuels:</strong> Mg_ha_woody_total - <strong>Trees:</strong> over_mesic_ratio AND mid_mesic_ratio (since they are not highly correlated with each other) - <strong>Topography:</strong> elev, slope, beers_aspect, tpi, twi (since they are not highly correlated with each other)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rda_data <span class="ot">&lt;-</span> master_df <span class="sc">|&gt;</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Plot_ID, Site_Code, Unit,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># topography</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    elev, slope, beers_aspect, tpi, twi,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Light/Structure</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    DIFN,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Soil Chemistry</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    pH,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Organic Matter</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    duff_depth_cm,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fuels</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    Mg_ha_woody_total,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Trees</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    over_mesic_ratio, mid_mesic_ratio,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Response variables (biotic community)</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    native_forbs, native_grasses, ferns, moss_lichen, woody_pyrophytic, woody_mesic, invasive</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># filter out any rows with 0 vegetative ground cover</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>(<span class="at">total_veg =</span> native_forbs <span class="sc">+</span> native_grasses <span class="sc">+</span> ferns <span class="sc">+</span> moss_lichen <span class="sc">+</span> woody_pyrophytic <span class="sc">+</span> woody_mesic <span class="sc">+</span> invasive) <span class="sc">|&gt;</span> </span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(total_veg <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>veg_matrix <span class="ot">&lt;-</span> rda_data <span class="sc">|&gt;</span> </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(native_forbs, native_grasses, ferns, woody_mesic,moss_lichen, woody_pyrophytic, invasive) <span class="sc">|&gt;</span> </span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>()</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>env_screened <span class="ot">&lt;-</span> rda_data <span class="sc">|&gt;</span> </span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(elev, slope, beers_aspect, tpi, twi, DIFN, pH, duff_depth_cm, Mg_ha_woody_total, over_mesic_ratio, mid_mesic_ratio)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify Variance inflation factor</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>vif_check <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">vif</span>(<span class="fu">lm</span>(native_forbs <span class="sc">~</span> elev <span class="sc">+</span> slope <span class="sc">+</span> beers_aspect <span class="sc">+</span> tpi <span class="sc">+</span> twi <span class="sc">+</span> DIFN <span class="sc">+</span> pH <span class="sc">+</span> duff_depth_cm <span class="sc">+</span> Mg_ha_woody_total <span class="sc">+</span> over_mesic_ratio <span class="sc">+</span> mid_mesic_ratio, <span class="at">data =</span> master_df))</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(vif_check)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             elev             slope      beers_aspect               tpi 
+         1.896904          2.394046          1.052076          1.424526 
+              twi              DIFN                pH     duff_depth_cm 
+         2.341521          1.068563          1.392372          1.116705 
+Mg_ha_woody_total  over_mesic_ratio   mid_mesic_ratio 
+         1.032566          1.111884          1.221336 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fit null and db-RDA models with Bray-Curtis distance</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>null_mod <span class="ot">&lt;-</span> <span class="fu">capscale</span>(veg_matrix <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> env_screened, <span class="at">dist =</span> <span class="st">"bray"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>full_mod <span class="ot">&lt;-</span> <span class="fu">capscale</span>(veg_matrix <span class="sc">~</span> elev <span class="sc">+</span> slope <span class="sc">+</span> beers_aspect <span class="sc">+</span> tpi <span class="sc">+</span> twi <span class="sc">+</span> DIFN <span class="sc">+</span> pH <span class="sc">+</span> duff_depth_cm <span class="sc">+</span> Mg_ha_woody_total <span class="sc">+</span> over_mesic_ratio <span class="sc">+</span> mid_mesic_ratio, <span class="at">data =</span> env_screened, <span class="at">dist =</span> <span class="st">"bray"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Stepwise model selection based on adj R2</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>selected_mod <span class="ot">&lt;-</span> <span class="fu">ordiR2step</span>(null_mod, <span class="at">scope =</span> <span class="fu">formula</span>(full_mod), <span class="at">direction =</span> <span class="st">"both"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Step: R2.adj= 0 
+Call: veg_matrix ~ 1 
+ 
+                      R2.adjusted
+&lt;All variables&gt;      5.514674e-02
++ tpi                1.260396e-02
++ over_mesic_ratio   9.698396e-03
++ elev               7.095424e-03
++ slope              6.764540e-03
++ mid_mesic_ratio    6.239840e-03
++ DIFN               5.678221e-03
++ pH                 4.591624e-03
++ twi                3.571257e-03
++ duff_depth_cm      3.657040e-04
++ beers_aspect       1.597192e-05
+&lt;model&gt;              0.000000e+00
++ Mg_ha_woody_total -4.192693e-04
+
+      Df  AIC     F Pr(&gt;F)   
++ tpi  1 1350 4.638  0.002 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.01260396 
+Call: veg_matrix ~ tpi 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ over_mesic_ratio   0.02205527
++ elev               0.01984541
++ DIFN               0.01900509
++ slope              0.01871416
++ mid_mesic_ratio    0.01843758
++ pH                 0.01726704
++ twi                0.01427921
++ duff_depth_cm      0.01418967
++ beers_aspect       0.01282105
+&lt;model&gt;              0.01260396
++ Mg_ha_woody_total  0.01221327
+
+                   Df    AIC      F Pr(&gt;F)   
++ over_mesic_ratio  1 1348.2 3.7447  0.002 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.02205527 
+Call: veg_matrix ~ tpi + over_mesic_ratio 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ elev               0.02926426
++ slope              0.02865208
++ pH                 0.02764726
++ DIFN               0.02663014
++ mid_mesic_ratio    0.02584805
++ twi                0.02440368
++ duff_depth_cm      0.02344918
++ Mg_ha_woody_total  0.02209452
+&lt;model&gt;              0.02205527
++ beers_aspect       0.02116704
+
+       Df    AIC      F Pr(&gt;F)   
++ elev  1 1347.1 3.1016  0.006 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.02926426 
+Call: veg_matrix ~ tpi + over_mesic_ratio + elev 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ slope              0.03951041
++ pH                 0.03440238
++ DIFN               0.03399863
++ mid_mesic_ratio    0.03332479
++ duff_depth_cm      0.03245310
++ twi                0.03141054
++ Mg_ha_woody_total  0.02936742
+&lt;model&gt;              0.02926426
++ beers_aspect       0.02837917
+
+        Df    AIC      F Pr(&gt;F)   
++ slope  1 1345.1 4.0083  0.002 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.03951041 
+Call: veg_matrix ~ tpi + over_mesic_ratio + elev + slope 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ DIFN               0.04414579
++ duff_depth_cm      0.04364420
++ mid_mesic_ratio    0.04330421
++ pH                 0.04307359
++ twi                0.04190316
+&lt;model&gt;              0.03951041
++ Mg_ha_woody_total  0.03919190
++ beers_aspect       0.03855710
+
+       Df    AIC      F Pr(&gt;F)  
++ DIFN  1 1344.7 2.3627  0.016 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.04414579 
+Call: veg_matrix ~ tpi + over_mesic_ratio + elev + slope + DIFN 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ duff_depth_cm      0.04837990
++ pH                 0.04770355
++ mid_mesic_ratio    0.04705040
++ twi                0.04631182
+&lt;model&gt;              0.04414579
++ Mg_ha_woody_total  0.04393300
++ beers_aspect       0.04325348
+
+                Df    AIC      F Pr(&gt;F)  
++ duff_depth_cm  1 1344.4 2.2458  0.016 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.0483799 
+Call: veg_matrix ~ tpi + over_mesic_ratio + elev + slope + DIFN + duff_depth_cm 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ pH                 0.05181909
++ mid_mesic_ratio    0.05138854
++ twi                0.05067302
+&lt;model&gt;              0.04837990
++ Mg_ha_woody_total  0.04815861
++ beers_aspect       0.04758806
+
+     Df    AIC     F Pr(&gt;F)  
++ pH  1 1344.3 2.012  0.032 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.05181909 
+Call: veg_matrix ~ tpi + over_mesic_ratio + elev + slope + DIFN + duff_depth_cm +      pH 
+ 
+                    R2.adjusted
+&lt;All variables&gt;      0.05514674
++ mid_mesic_ratio    0.05458478
++ twi                0.05356451
+&lt;model&gt;              0.05181909
++ Mg_ha_woody_total  0.05150859
++ beers_aspect       0.05103734
+
+                  Df    AIC      F Pr(&gt;F)  
++ mid_mesic_ratio  1 1344.5 1.8133  0.038 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.05458478 
+Call: veg_matrix ~ tpi + over_mesic_ratio + elev + slope + DIFN + duff_depth_cm +      pH + mid_mesic_ratio 
+ 
+                    R2.adjusted
++ twi                0.05629875
+&lt;All variables&gt;      0.05514674
+&lt;model&gt;              0.05458478
++ Mg_ha_woody_total  0.05433747
++ beers_aspect       0.05383572</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(selected_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+capscale(formula = veg_matrix ~ tpi + over_mesic_ratio + elev +      slope + DIFN + duff_depth_cm + pH + mid_mesic_ratio, data = env_screened,      distance = "bray") 
+
+Partitioning of squared Bray distance:
+              Inertia Proportion
+Total         112.846    1.00000
+Constrained     9.154    0.08112
+Unconstrained 103.692    0.91888
+
+Eigenvalues, and their contribution to the squared Bray distance 
+
+Importance of components:
+                         CAP1    CAP2    CAP3     CAP4     CAP5     CAP6
+Eigenvalue            3.53432 2.52245 1.50827 0.695051 0.463963 0.227129
+Proportion Explained  0.03132 0.02235 0.01337 0.006159 0.004111 0.002013
+Cumulative Proportion 0.03132 0.05367 0.06704 0.073198 0.077309 0.079322
+                          CAP7      CAP8    MDS1    MDS2    MDS3    MDS4
+Eigenvalue            0.122182 0.0810565 19.7724 14.0389 8.81566 7.92930
+Proportion Explained  0.001083 0.0007183  0.1752  0.1244 0.07812 0.07027
+Cumulative Proportion 0.080404 0.0811228  0.2563  0.3807 0.45887 0.52913
+                         MDS5    MDS6    MDS7   MDS8    MDS9   MDS10   MDS11
+Eigenvalue            6.98686 6.67278 5.54753 4.6268 3.77920 3.23315 2.45738
+Proportion Explained  0.06191 0.05913 0.04916 0.0410 0.03349 0.02865 0.02178
+Cumulative Proportion 0.59105 0.65018 0.69934 0.7403 0.77383 0.80248 0.82426
+                        MDS12   MDS13   MDS14   MDS15   MDS16    MDS17    MDS18
+Eigenvalue            2.01328 1.90647 1.75007 1.59344 1.37838 1.051888 1.000696
+Proportion Explained  0.01784 0.01689 0.01551 0.01412 0.01221 0.009321 0.008868
+Cumulative Proportion 0.84210 0.85899 0.87450 0.88862 0.90084 0.910156 0.919024
+                         MDS19    MDS20    MDS21    MDS22    MDS23    MDS24
+Eigenvalue            0.835219 0.723723 0.702951 0.630385 0.532739 0.518640
+Proportion Explained  0.007401 0.006413 0.006229 0.005586 0.004721 0.004596
+Cumulative Proportion 0.926426 0.932839 0.939068 0.944654 0.949375 0.953971
+                         MDS25    MDS26   MDS27    MDS28    MDS29    MDS30
+Eigenvalue            0.418470 0.376708 0.36565 0.323467 0.284754 0.280547
+Proportion Explained  0.003708 0.003338 0.00324 0.002866 0.002523 0.002486
+Cumulative Proportion 0.957680 0.961018 0.96426 0.967124 0.969648 0.972134
+                         MDS31   MDS32    MDS33    MDS34    MDS35    MDS36
+Eigenvalue            0.267795 0.24148 0.213661 0.207276 0.174626 0.158681
+Proportion Explained  0.002373 0.00214 0.001893 0.001837 0.001547 0.001406
+Cumulative Proportion 0.974507 0.97665 0.978540 0.980377 0.981925 0.983331
+                         MDS37    MDS38    MDS39    MDS40    MDS41     MDS42
+Eigenvalue            0.145355 0.137312 0.131605 0.125527 0.116609 0.1000335
+Proportion Explained  0.001288 0.001217 0.001166 0.001112 0.001033 0.0008865
+Cumulative Proportion 0.984619 0.985836 0.987002 0.988114 0.989148 0.9900341
+                          MDS43    MDS44     MDS45     MDS46     MDS47
+Eigenvalue            0.0971296 0.087461 0.0870673 0.0782669 0.0720417
+Proportion Explained  0.0008607 0.000775 0.0007716 0.0006936 0.0006384
+Cumulative Proportion 0.9908948 0.991670 0.9924414 0.9931350 0.9937734
+                          MDS48   MDS49     MDS50     MDS51     MDS52     MDS53
+Eigenvalue            0.0686560 0.06432 0.0563704 0.0532051 0.0493833 0.0408752
+Proportion Explained  0.0006084 0.00057 0.0004995 0.0004715 0.0004376 0.0003622
+Cumulative Proportion 0.9943818 0.99495 0.9954513 0.9959228 0.9963604 0.9967226
+                          MDS54     MDS55     MDS56     MDS57     MDS58
+Eigenvalue            0.0395205 0.0352170 0.0315818 0.0273190 0.0266029
+Proportion Explained  0.0003502 0.0003121 0.0002799 0.0002421 0.0002357
+Cumulative Proportion 0.9970728 0.9973849 0.9976648 0.9979069 0.9981426
+                          MDS59     MDS60     MDS61     MDS62     MDS63
+Eigenvalue            0.0244002 0.0226740 0.0211911 0.0204961 0.0181070
+Proportion Explained  0.0002162 0.0002009 0.0001878 0.0001816 0.0001605
+Cumulative Proportion 0.9983588 0.9985598 0.9987475 0.9989292 0.9990896
+                          MDS64     MDS65     MDS66     MDS67     MDS68
+Eigenvalue            0.0160674 0.0137856 1.035e-02 9.080e-03 8.097e-03
+Proportion Explained  0.0001424 0.0001222 9.175e-05 8.047e-05 7.175e-05
+Cumulative Proportion 0.9992320 0.9993542 9.994e-01 9.995e-01 9.996e-01
+                          MDS69     MDS70     MDS71     MDS72     MDS73
+Eigenvalue            7.983e-03 7.058e-03 6.232e-03 0.0057217 3.794e-03
+Proportion Explained  7.074e-05 6.255e-05 5.522e-05 0.0000507 3.362e-05
+Cumulative Proportion 9.997e-01 9.997e-01 9.998e-01 0.9998374 9.999e-01
+                          MDS74     MDS75     MDS76     MDS77     MDS78
+Eigenvalue            3.108e-03 2.784e-03 2.738e-03 2.103e-03 1.486e-03
+Proportion Explained  2.754e-05 2.467e-05 2.426e-05 1.863e-05 1.317e-05
+Cumulative Proportion 9.999e-01 9.999e-01 9.999e-01 1.000e+00 1.000e+00
+                          MDS79     MDS80     MDS81     MDS82     MDS83
+Eigenvalue            1.125e-03 7.363e-04 2.089e-04 1.600e-04 5.100e-05
+Proportion Explained  9.966e-06 6.524e-06 1.851e-06 1.418e-06 4.519e-07
+Cumulative Proportion 1.000e+00 1.000e+00 1.000e+00 1.000e+00 1.000e+00
+                          MDS84     MDS85     MDS86
+Eigenvalue            4.701e-05 1.109e-05 1.551e-06
+Proportion Explained  4.166e-07 9.824e-08 1.375e-08
+Cumulative Proportion 1.000e+00 1.000e+00 1.000e+00
+
+Accumulated constrained eigenvalues
+Importance of components:
+                        CAP1   CAP2   CAP3    CAP4    CAP5    CAP6    CAP7
+Eigenvalue            3.5343 2.5224 1.5083 0.69505 0.46396 0.22713 0.12218
+Proportion Explained  0.3861 0.2755 0.1648 0.07593 0.05068 0.02481 0.01335
+Cumulative Proportion 0.3861 0.6616 0.8264 0.90231 0.95299 0.97780 0.99115
+                          CAP8
+Eigenvalue            0.081056
+Proportion Explained  0.008854
+Cumulative Proportion 1.000000</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(selected_mod, <span class="at">by =</span> <span class="st">"term"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Permutation test for capscale under reduced model
+Terms added sequentially (first to last)
+Permutation: free
+Number of permutations: 999
+
+Model: capscale(formula = veg_matrix ~ tpi + over_mesic_ratio + elev + slope + DIFN + duff_depth_cm + pH + mid_mesic_ratio, data = env_screened, distance = "bray")
+                  Df SumOfSqs      F Pr(&gt;F)    
+tpi                1    1.813 4.8439  0.001 ***
+over_mesic_ratio   1    1.450 3.8736  0.002 ** 
+elev               1    1.192 3.1847  0.002 ** 
+slope              1    1.524 4.0722  0.001 ***
+DIFN               1    0.894 2.3888  0.013 *  
+duff_depth_cm      1    0.846 2.2606  0.024 *  
+pH                 1    0.755 2.0179  0.030 *  
+mid_mesic_ratio    1    0.679 1.8133  0.053 .  
+Residual         277  103.692                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</section>
+<section id="dbrda-plot" class="level2">
+<h2 class="anchored" data-anchor-id="dbrda-plot">dbRDA Plot</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Fit the final selected model</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>final_rda <span class="ot">&lt;-</span> <span class="fu">capscale</span>(veg_matrix <span class="sc">~</span> tpi <span class="sc">+</span> over_mesic_ratio <span class="sc">+</span> elev <span class="sc">+</span> duff_depth_cm <span class="sc">+</span> pH, <span class="at">data =</span> env_screened, <span class="at">dist =</span> <span class="st">"bray"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Extract Site Coordinates (The dots)</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>site_scores <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">scores</span>(final_rda, <span class="at">display =</span> <span class="st">"sites"</span>))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>site_scores<span class="sc">$</span>Site_Code <span class="ot">&lt;-</span> rda_data<span class="sc">$</span>Site_Code</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>site_scores<span class="sc">$</span>Unit <span class="ot">&lt;-</span> rda_data<span class="sc">$</span>Unit</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Extract Environmental Vectors (The arrows)</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>env_scores <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">scores</span>(final_rda, <span class="at">display =</span> <span class="st">"bp"</span>))</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>env_scores<span class="sc">$</span>Variable <span class="ot">&lt;-</span> <span class="fu">rownames</span>(env_scores)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean up variable names for poster readability</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>env_scores<span class="sc">$</span>Variable <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">recode</span>(env_scores<span class="sc">$</span>Variable,</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"tpi"</span> <span class="ot">=</span> <span class="st">"Topographic Position"</span>,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"over_mesic_ratio"</span> <span class="ot">=</span> <span class="st">"Mesic Overstory Ratio"</span>,</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"elev"</span> <span class="ot">=</span> <span class="st">"Elevation"</span>,</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"duff_depth_cm"</span> <span class="ot">=</span> <span class="st">"Duff Depth"</span>,</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"pH"</span> <span class="ot">=</span> <span class="st">"Soil pH"</span>)</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="co"># We use a multiplier (e.g., * 1.5) on the vectors to scale them visually past the center cluster</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>arrow_scale <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray80"</span>) <span class="sc">+</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray80"</span>) <span class="sc">+</span></span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> site_scores, <span class="fu">aes</span>(<span class="at">x =</span> CAP1, <span class="at">y =</span> CAP2, <span class="at">color =</span> Site_Code, <span class="at">shape =</span> Unit), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="at">data =</span> env_scores, <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> CAP1 <span class="sc">*</span> arrow_scale, <span class="at">yend =</span> CAP2 <span class="sc">*</span> arrow_scale), <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.2</span>, <span class="st">"cm"</span>)), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> env_scores, <span class="fu">aes</span>(<span class="at">x =</span> CAP1 <span class="sc">*</span> arrow_scale, <span class="at">y =</span> CAP2 <span class="sc">*</span> arrow_scale, <span class="at">label =</span> Variable), <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">5</span>,) <span class="sc">+</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_d</span>(<span class="at">option =</span> <span class="st">"turbo"</span>, <span class="at">name =</span> <span class="st">"Site"</span>) <span class="sc">+</span></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Ground Cover Assembly Driven by Topography &amp; Legacy Overstory"</span>,</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="fu">paste0</span>(<span class="st">"CAP1 ("</span>, <span class="fu">round</span>(final_rda<span class="sc">$</span>CCA<span class="sc">$</span>eig[<span class="dv">1</span>] <span class="sc">/</span> final_rda<span class="sc">$</span>tot.chi <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>), <span class="st">"%)"</span>),</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">paste0</span>(<span class="st">"CAP2 ("</span>, <span class="fu">round</span>(final_rda<span class="sc">$</span>CCA<span class="sc">$</span>eig[<span class="dv">2</span>] <span class="sc">/</span> final_rda<span class="sc">$</span>tot.chi <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>), <span class="st">"%)"</span>),</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>       <span class="at">shape =</span> <span class="st">"Treatment"</span>) <span class="sc">+</span></span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"right"</span>,</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.border =</span> <span class="fu">element_rect</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">1</span>),</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>        <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead.</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch1_03_analysis_report_files/figure-html/dbRDA_plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="site-by-site-dbrda" class="level1">
+<h1>Site-by-Site dbRDA</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Prepare master data and clean variables</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Get list of unique sites</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>site_list <span class="ot">&lt;-</span> <span class="fu">unique</span>(rda_data<span class="sc">$</span>Site_Code)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Container list to store site plot objects</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>site_plots <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>site_models <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>env_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"elev"</span>, <span class="st">"slope"</span>, <span class="st">"beers_aspect"</span>, <span class="st">"tpi"</span>, <span class="st">"twi"</span>, <span class="st">"DIFN"</span>, <span class="st">"pH"</span>, <span class="st">"duff_depth_cm"</span>, <span class="st">"Mg_ha_woody_total"</span>, <span class="st">"over_mesic_ratio"</span>, <span class="st">"mid_mesic_ratio"</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Variable label lookup table for clean poster text</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>var_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"elev"</span> <span class="ot">=</span> <span class="st">"Elevation"</span>,</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"slope"</span> <span class="ot">=</span> <span class="st">"Slope"</span>,</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"beers_aspect"</span> <span class="ot">=</span> <span class="st">"Beers Aspect"</span>,</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tpi"</span> <span class="ot">=</span> <span class="st">"Topographic Position"</span>,</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"twi"</span> <span class="ot">=</span> <span class="st">"Topographic Wetness Index"</span>,</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"DIFN"</span> <span class="ot">=</span> <span class="st">"Canopy Open (%)"</span>,</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pH"</span> <span class="ot">=</span> <span class="st">"Soil pH"</span>,</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">"duff_depth_cm"</span> <span class="ot">=</span> <span class="st">"Duff Depth (cm)"</span>,</span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Mg_ha_woody_total"</span> <span class="ot">=</span> <span class="st">"Woody Fuel Load (Mg/ha)"</span>,</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"over_mesic_ratio"</span> <span class="ot">=</span> <span class="st">"Mesic Overstory Ratio"</span>,</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mid_mesic_ratio"</span> <span class="ot">=</span> <span class="st">"Mesic Midstory Ratio"</span></span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>sites <span class="ot">&lt;-</span> <span class="fu">unique</span>(rda_data<span class="sc">$</span>Site_Code)</span>
+<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>site_plots <span class="ot">&lt;-</span> <span class="fu">map</span>(sites, <span class="cf">function</span>(current_site) {</span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 1. Subset data and strictly filter NAs and zero-cover plots FOR THIS SITE</span></span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a>  sub_data <span class="ot">&lt;-</span> rda_data <span class="sc">|&gt;</span> </span>
+<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Site_Code <span class="sc">==</span> current_site) <span class="sc">|&gt;</span> </span>
+<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>(<span class="fu">all_of</span>(<span class="fu">c</span>(env_cols, <span class="st">"native_forbs"</span>, <span class="st">"native_grasses"</span>, <span class="st">"ferns"</span>, <span class="st">"woody_mesic"</span>, <span class="st">"woody_pyrophytic"</span>, <span class="st">"invasive"</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">total_veg =</span> native_forbs <span class="sc">+</span> native_grasses <span class="sc">+</span> ferns <span class="sc">+</span> woody_mesic <span class="sc">+</span> woody_pyrophytic <span class="sc">+</span> invasive) <span class="sc">|&gt;</span> </span>
+<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(total_veg <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 2. Build matrices</span></span>
+<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a>  veg_mat <span class="ot">&lt;-</span> sub_data <span class="sc">|&gt;</span> </span>
+<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(native_forbs, native_grasses, ferns, woody_mesic, woody_pyrophytic, invasive) <span class="sc">|&gt;</span> </span>
+<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.matrix</span>()</span>
+<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>  env_mat <span class="ot">&lt;-</span> sub_data <span class="sc">|&gt;</span> </span>
+<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="fu">all_of</span>(env_cols)) <span class="sc">|&gt;</span> </span>
+<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>()</span>
+<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Drop any environmental columns that have zero variance within this specific site</span></span>
+<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>  env_mat <span class="ot">&lt;-</span> env_mat[, <span class="fu">sapply</span>(env_mat, <span class="cf">function</span>(x) <span class="fu">var</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">&gt;</span> <span class="dv">0</span>), drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 3. Model selection via ordiR2step</span></span>
+<span id="cb18-52"><a href="#cb18-52" aria-hidden="true" tabindex="-1"></a>  null_mod <span class="ot">&lt;-</span> <span class="fu">capscale</span>(veg_mat <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> env_mat, <span class="at">dist =</span> <span class="st">"bray"</span>)</span>
+<span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a>  full_mod <span class="ot">&lt;-</span> <span class="fu">capscale</span>(veg_mat <span class="sc">~</span> ., <span class="at">data =</span> env_mat, <span class="at">dist =</span> <span class="st">"bray"</span>)</span>
+<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a>  sel_mod <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>({</span>
+<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ordiR2step</span>(null_mod, <span class="at">scope =</span> <span class="fu">formula</span>(full_mod), <span class="at">R2permutations =</span> <span class="dv">999</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a>  }, <span class="at">error =</span> <span class="cf">function</span>(e) {</span>
+<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(null_mod) <span class="co"># Fallback to null model if selection fails</span></span>
+<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a>  selected_terms <span class="ot">&lt;-</span> <span class="fu">attr</span>(<span class="fu">terms</span>(sel_mod), <span class="st">"term.labels"</span>)</span>
+<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-64"><a href="#cb18-64" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 4. Extract site scores dynamically (handles both CAP1/CAP2 and MDS1/MDS2 seamlessly)</span></span>
+<span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a>  site_scores <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">scores</span>(sel_mod, <span class="at">display =</span> <span class="st">"sites"</span>))</span>
+<span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">colnames</span>(site_scores)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Dim1"</span>, <span class="st">"Dim2"</span>) <span class="co"># Rename axes uniformly to Dim1 and Dim2</span></span>
+<span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a>  site_scores<span class="sc">$</span>Unit <span class="ot">&lt;-</span> sub_data<span class="sc">$</span>Unit</span>
+<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-69"><a href="#cb18-69" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Variance explained calculation</span></span>
+<span id="cb18-70"><a href="#cb18-70" aria-hidden="true" tabindex="-1"></a>  tot_var <span class="ot">&lt;-</span> sel_mod<span class="sc">$</span>tot.chi</span>
+<span id="cb18-71"><a href="#cb18-71" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(selected_terms) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb18-72"><a href="#cb18-72" aria-hidden="true" tabindex="-1"></a>    dim1_var <span class="ot">&lt;-</span> <span class="fu">round</span>(sel_mod<span class="sc">$</span>CCA<span class="sc">$</span>eig[<span class="dv">1</span>] <span class="sc">/</span> tot_var <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb18-73"><a href="#cb18-73" aria-hidden="true" tabindex="-1"></a>    dim2_var <span class="ot">&lt;-</span> <span class="fu">round</span>(sel_mod<span class="sc">$</span>CCA<span class="sc">$</span>eig[<span class="dv">2</span>] <span class="sc">/</span> tot_var <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb18-74"><a href="#cb18-74" aria-hidden="true" tabindex="-1"></a>    xlab_str <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"CAP1 ("</span>, dim1_var, <span class="st">"%)"</span>)</span>
+<span id="cb18-75"><a href="#cb18-75" aria-hidden="true" tabindex="-1"></a>    ylab_str <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"CAP2 ("</span>, dim2_var, <span class="st">"%)"</span>)</span>
+<span id="cb18-76"><a href="#cb18-76" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb18-77"><a href="#cb18-77" aria-hidden="true" tabindex="-1"></a>    dim1_var <span class="ot">&lt;-</span> <span class="fu">round</span>(sel_mod<span class="sc">$</span>CA<span class="sc">$</span>eig[<span class="dv">1</span>] <span class="sc">/</span> tot_var <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb18-78"><a href="#cb18-78" aria-hidden="true" tabindex="-1"></a>    dim2_var <span class="ot">&lt;-</span> <span class="fu">round</span>(sel_mod<span class="sc">$</span>CA<span class="sc">$</span>eig[<span class="dv">2</span>] <span class="sc">/</span> tot_var <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb18-79"><a href="#cb18-79" aria-hidden="true" tabindex="-1"></a>    xlab_str <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"MDS1 ("</span>, dim1_var, <span class="st">"%)"</span>)</span>
+<span id="cb18-80"><a href="#cb18-80" aria-hidden="true" tabindex="-1"></a>    ylab_str <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"MDS2 ("</span>, dim2_var, <span class="st">"%)"</span>)</span>
+<span id="cb18-81"><a href="#cb18-81" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb18-82"><a href="#cb18-82" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-83"><a href="#cb18-83" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 5. Build base plot</span></span>
+<span id="cb18-84"><a href="#cb18-84" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-85"><a href="#cb18-85" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray80"</span>) <span class="sc">+</span></span>
+<span id="cb18-86"><a href="#cb18-86" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray80"</span>) <span class="sc">+</span></span>
+<span id="cb18-87"><a href="#cb18-87" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> site_scores, <span class="fu">aes</span>(<span class="at">x =</span> Dim1, <span class="at">y =</span> Dim2, <span class="at">shape =</span> Unit), </span>
+<span id="cb18-88"><a href="#cb18-88" aria-hidden="true" tabindex="-1"></a>               <span class="at">color =</span> <span class="st">"darkslategrey"</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb18-89"><a href="#cb18-89" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste0</span>(<span class="st">"Site: "</span>, current_site),</span>
+<span id="cb18-90"><a href="#cb18-90" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> xlab_str, <span class="at">y =</span> ylab_str, <span class="at">shape =</span> <span class="st">"Treatment"</span>) <span class="sc">+</span></span>
+<span id="cb18-91"><a href="#cb18-91" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb18-92"><a href="#cb18-92" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">panel.border =</span> <span class="fu">element_rect</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="fl">0.8</span>),</span>
+<span id="cb18-93"><a href="#cb18-93" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">14</span>))</span>
+<span id="cb18-94"><a href="#cb18-94" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-95"><a href="#cb18-95" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 6. Add arrows if variables were selected</span></span>
+<span id="cb18-96"><a href="#cb18-96" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(selected_terms) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb18-97"><a href="#cb18-97" aria-hidden="true" tabindex="-1"></a>    env_scores <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">scores</span>(sel_mod, <span class="at">display =</span> <span class="st">"bp"</span>))</span>
+<span id="cb18-98"><a href="#cb18-98" aria-hidden="true" tabindex="-1"></a>    <span class="fu">colnames</span>(env_scores)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Dim1"</span>, <span class="st">"Dim2"</span>)</span>
+<span id="cb18-99"><a href="#cb18-99" aria-hidden="true" tabindex="-1"></a>    env_scores<span class="sc">$</span>Variable <span class="ot">&lt;-</span> <span class="fu">rownames</span>(env_scores)</span>
+<span id="cb18-100"><a href="#cb18-100" aria-hidden="true" tabindex="-1"></a>    env_scores<span class="sc">$</span>Label <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">recode</span>(env_scores<span class="sc">$</span>Variable, <span class="sc">!!!</span>var_labels)</span>
+<span id="cb18-101"><a href="#cb18-101" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-102"><a href="#cb18-102" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Scale arrows relative to plot spread</span></span>
+<span id="cb18-103"><a href="#cb18-103" aria-hidden="true" tabindex="-1"></a>    arrow_scale <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">c</span>(site_scores<span class="sc">$</span>Dim1, site_scores<span class="sc">$</span>Dim2))) <span class="sc">*</span> <span class="fl">0.75</span></span>
+<span id="cb18-104"><a href="#cb18-104" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-105"><a href="#cb18-105" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb18-106"><a href="#cb18-106" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_segment</span>(<span class="at">data =</span> env_scores, </span>
+<span id="cb18-107"><a href="#cb18-107" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> Dim1 <span class="sc">*</span> arrow_scale, <span class="at">yend =</span> Dim2 <span class="sc">*</span> arrow_scale), </span>
+<span id="cb18-108"><a href="#cb18-108" aria-hidden="true" tabindex="-1"></a>                   <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.2</span>, <span class="st">"cm"</span>)), <span class="at">color =</span> <span class="st">"firebrick"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb18-109"><a href="#cb18-109" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_text</span>(<span class="at">data =</span> env_scores, </span>
+<span id="cb18-110"><a href="#cb18-110" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">aes</span>(<span class="at">x =</span> Dim1 <span class="sc">*</span> arrow_scale, <span class="at">y =</span> Dim2 <span class="sc">*</span> arrow_scale, <span class="at">label =</span> Label), </span>
+<span id="cb18-111"><a href="#cb18-111" aria-hidden="true" tabindex="-1"></a>                      <span class="at">color =</span> <span class="st">"firebrick"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">4</span>)</span>
+<span id="cb18-112"><a href="#cb18-112" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb18-113"><a href="#cb18-113" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-114"><a href="#cb18-114" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(p)</span>
+<span id="cb18-115"><a href="#cb18-115" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb18-116"><a href="#cb18-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-117"><a href="#cb18-117" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(site_plots) <span class="ot">&lt;-</span> sites</span>
+<span id="cb18-118"><a href="#cb18-118" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine all generated plots into a multi-panel figure</span></span>
+<span id="cb18-119"><a href="#cb18-119" aria-hidden="true" tabindex="-1"></a><span class="fu">wrap_plots</span>(site_plots, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span> </span>
+<span id="cb18-120"><a href="#cb18-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(</span>
+<span id="cb18-121"><a href="#cb18-121" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Site-Specific Ground Cover Assembly Drivers"</span>,</span>
+<span id="cb18-122"><a href="#cb18-122" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"db-RDA constrained ordinations by individual study site"</span>,</span>
+<span id="cb18-123"><a href="#cb18-123" aria-hidden="true" tabindex="-1"></a>    <span class="at">theme =</span> <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>))</span>
+<span id="cb18-124"><a href="#cb18-124" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch1_03_analysis_report_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 
 </main>

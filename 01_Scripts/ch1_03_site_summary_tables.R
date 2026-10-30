@@ -1,25 +1,16 @@
----
-title: "Western MD Rx Fire Case Studies"
-format: html
----
-# DATA PREP
-## 0. SETUP AND CONFIGURATION
-```{r}
-#| message: false
-#| label: setup
+#' @title Ch1 Site Summary Tables
+
+# 0. SETUP AND CONFIGURATION ----
 library(tidyverse)
 library(here)
 library(knitr)
 library(gt)
 
+
 # Load master dataset
 master_raw <- read_csv(here("02_Data/processed/ch1_vars_master.csv"))
-```
 
-## 1. CALCULATE SUMMARY METRICS
-```{r}
-#| label: new metric calcs
-#| message: false
+# 1. Calculate Summary Statistics ----
 # Parse site code and treatment status
 # Calculate ecological indices of interest
 master_df <- master_raw |> 
@@ -78,13 +69,9 @@ master_df <- master_raw |>
         herb_total = native_forbs + native_grasses + ferns + invasive
 
     )
-```
 
-## 2. Site Metadata
-```{r}
-#| label: metadata
-#| message: false
-    # Site metadata lookup table (manager, time since burn, burn unit size, etc.)
+# 2. Generate Site Metadata Lookup Table ----
+# Site metadata lookup table (manager, time since burn, burn unit size, etc.)
     site_metadata <- tribble(
         ~Site_Code, ~Full_Name, ~Manager, ~Last_Burn_Year, ~Burn_Unit_Size_ha, ~Unit_Notes,
         "DANS", "Dans Mountain Wildlife Management Area", "MD DNR", "2025", 60, "One of 3 burn units at site",
@@ -93,13 +80,8 @@ master_df <- master_raw |>
         "SHCP", "Sideling Hill Creek Preserve", "TNC", "2019 / 2022", 20.4, "Unit B1 (4.0 ha, 2022) & Unit B2 (16.4 ha, 2019)",
         "WARR", "Warrior Mountain Wildlife Management Aera", "MD DNR", "2024", 120, "Largest burn unit"
     )
-```
 
-## 3. Aggregate Unit Summaries
-```{r}
-#| echo: false
-#| label: aggregate_table
-#| message: false
+# 3. Wrangle Data into Summary Tables ----
 unit_summary_tbl <- master_df |> 
   group_by(Site_Code, Unit) |> 
   summarise(
@@ -132,12 +114,8 @@ unit_summary_tbl <- master_df |>
     .groups = "drop"
   ) |> 
   left_join(site_metadata, by = "Site_Code")
-```
 
-## 5. FUNCTION TO GENERATE TABLE BY SITE
-```{r}
-#| message: false
-#| label: table_function
+# 4. Table Generation Function ----
 generate_site_table <- function(target_site) {
   
   # Extract site-specific metadata for table title
@@ -192,40 +170,7 @@ generate_site_table <- function(target_site) {
       column_labels.font.weight = "bold"
     )
 }
-```
 
-# Site Tables
-## Dans Mountain Wildlife Management Area
-```{r}
-#| label: dans
-#| echo: false
-generate_site_table("DANS")
-```
-
-## Finzel Swamp Preserve
-```{r}
-#| label: finz
-#| echo: false
-generate_site_table("FINZ")
-```
-
-## Fort Hill Preserve
-```{r}
-#| label: fthi
-#| echo: false
-generate_site_table("FTHI")
-```
-
-## Sideling Hill Creek Preserve
-```{r}
-#| label: shcp
-#| echo: false
-generate_site_table("SHCP")
-```
-
-## Warrior Mountain Wildlife Management Area
-```{r}
-#| label: warr
-#| echo: false
-generate_site_table("WARR")
-```
+# 5. Generate Tables for Each Site ----
+site_codes <- unique(unit_summary_tbl$Site_Code)
+site_tables <- lapply(site_codes, generate_site_table)
