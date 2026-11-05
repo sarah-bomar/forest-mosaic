@@ -20,7 +20,6 @@ midstory_overstory <- read.csv(here("02_Data/raw/ch1_2026_field_collection.csv")
     )
   )
 
-
 write.csv(
   midstory_overstory,
   here("02_Data/processed/ch1_vars_midstory_overstory.csv"),

@@ -1,0 +1,24 @@
+#' @title AGU Poster Figures
+
+# 0. SETUP AND CONFIGURATION ----
+library(tidyverse)
+library(here)
+
+master_df <- read_csv(here("02_Data/processed/ch1_vars_master.csv"))
+
+# 1. AREA 2: TOPOGRAPHY AND SOIL ----
+topo_vars <- c("elev", "slope", "aspect", "northness", "eastness",  "beers_aspect", "tpi", "twi", "tpi_class", "aspect_class")
+soil_vars <- c("pH", "P_Index", "K_Index", "Mg_Index", "Ca_Index","B_kg_ha", "Mn_kg_ha", "Zn_kg_ha", "SO4-S_kg_ha", "OM_pct", "Buffer_pH", "P_sat_Pct", "CEC_meq_100g" , "Base_Sat_Pct")
+  
+# Anomaly space plot of topography and soil variables
+
+# 2. AREA 3: FUEL ----
+fuel_vars <- c("Mg_ha_1hr", "Mg_ha_10hr", "Mg_ha_100hr", "Mg_ha_FWD_total", "Mg_ha_CWD_sound", "Mg_ha_CWD_rotten", "Mg_ha_CWD_total", "Mg_ha_woody_total", "duff_depth_cm", "fuel_height_cm")
+
+# 3. AREA 4: GROUND COVER ----
+ground_vars <- c("native_forbs", "native_grasses", "ferns", "woody_mesic", "woody_pyrophytic", "woody_conifer", "invasive", "bare_soil", "live_tree", "moss_lichen", "leaf_litter", "rock", "not_identifiable")
+
+# 4. AREA 5: TREE ----
+tree_vars <- c("mid_pyro", "mid_mesic", "mid_conifer", "mid_total", "over_pyro", "over_mesic","over_conifer", "over_total")
+canopy_vars <- c("Le", "L", "LX", "LXG1", "LXG2", "DIFN", "MTA.ell", "x")
+
