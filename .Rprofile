@@ -1,4 +1,4 @@
-# >>> uvr >>>
+
 local({
   lib <- Sys.getenv("UVR_LIBRARY")
   if (!nzchar(lib)) lib <- file.path(getwd(), ".uvr", "library")
@@ -46,4 +46,3 @@ local({
     }
   }
 })
-# <<< uvr <<<

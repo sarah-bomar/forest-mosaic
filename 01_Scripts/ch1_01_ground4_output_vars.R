@@ -8,6 +8,11 @@ library(here)
 
 # quadrats with >20% "Not Identifiable" points get NA for cover metrics
 max_unid_prop <- .20
+gc_veg_cols <- c(
+  "native_forbs", "native_grasses", "ferns",
+  "woody_mesic", "woody_pyrophytic", "woody_conifer",
+  "invasive", "moss_lichen"
+)
 
 # 1. Read plot list from field collection datasheet ----
 field_key <- read_csv(
@@ -125,6 +130,34 @@ ground_cover <- field_key |>
     rock             = `Rock`,
     not_identifiable
   ) |>
+  rowwise() |>
+  mutate(
+    veg_sum = sum(c_across(all_of(gc_veg_cols))),
+    gc_hill_q0 = if_else(
+      is.na(veg_sum),
+      NA_real_,
+      as.numeric(sum(c_across(all_of(gc_veg_cols)) > 0))
+    ),
+    gc_hill_q1 = if_else(
+      is.na(veg_sum) | veg_sum <= 0,
+      NA_real_,
+      {
+        p <- c_across(all_of(gc_veg_cols)) / veg_sum
+        p <- p[p > 0]
+        exp(-sum(p * log(p)))
+      }
+    ),
+    gc_hill_q2 = if_else(
+      is.na(veg_sum) | veg_sum <= 0,
+      NA_real_,
+      {
+        p <- c_across(all_of(gc_veg_cols)) / veg_sum
+        1 / sum(p^2)
+      }
+    )
+  ) |>
+  ungroup() |>
+  select(-veg_sum) |>
   mutate(across(-Plot_ID, ~ round(.x, 2)))
 
 write_csv(

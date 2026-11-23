@@ -551,8 +551,7 @@ plan(sequential)
 
 # Save canopy dataset
 master_output_path <- file.path(
-  dir_output,
-  "ch1_vars_canopy.csv"
+  here("02_Data/processed/ch1_vars_canopy.csv")
 )
 
 canopy_analysis <- master_location_summary |>
