@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>plan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="2026-11-18-1229-plan_files/libs/clipboard/clipboard.min.js"></script>
+<script src="2026-11-18-1229-plan_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="2026-11-18-1229-plan_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="2026-11-18-1229-plan_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="2026-11-18-1229-plan_files/libs/quarto-html/popper.min.js"></script>
+<script src="2026-11-18-1229-plan_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="2026-11-18-1229-plan_files/libs/quarto-html/anchor.min.js"></script>
+<link href="2026-11-18-1229-plan_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="2026-11-18-1229-plan_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="2026-11-18-1229-plan_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="2026-11-18-1229-plan_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="2026-11-18-1229-plan_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<section id="agu-2026-poster-plan-42-x-42-revised-with-burn-metadata" class="level1">
+<h1>AGU 2026 poster plan (42” x 42”), revised with burn metadata</h1>
+<p>Data: <code>02_Data/processed/ch1_vars_master.csv</code> (6 burned/unburned pairs from transects; grid points at DANS and WARR as cross-check) plus <code>ch1_site_metadata.csv</code> (burn year, unit area, stated goals). Ground cover = photo classification (source of truth, per your decision). Contrasts = Burned minus Unburned at unit level; SHCP split into SHCP1/SHCP2. Sampling was summer 2026, so years since burn: DANS 1, FINZ 2, FTHI 2, WARR 2, SHCP1 3, SHCP2 7. Burned-unit areas: FTHI 0.8 ha, SHCP1 4, FINZ 4.8, SHCP2 16.4, DANS 60, WARR 120.</p>
+<section id="take-home" class="level2">
+<h2 class="anchored" data-anchor-id="take-home">1. Take-home</h2>
+<p><strong>Prescribed fire in this emerging program is consuming the forest floor and thinning the midstory, but is not (yet) delivering the oak and pine regeneration, light, or woody-fuel reduction that are its stated goals; and because goals are generic and there is no pre-fire data, the program cannot tell whether a burn worked.</strong></p>
+<p>The goals are nearly identical at every site (oak and pine regeneration, fuel reduction) with a few site-specific additions. That lack of granular, measurable, site-specific goals is itself a finding, and it is the bridge to the monitoring question.</p>
+</section>
+<section id="scorecard-of-stated-goals-vs.-measured-outcomes-hero-figure" class="level2">
+<h2 class="anchored" data-anchor-id="scorecard-of-stated-goals-vs.-measured-outcomes-hero-figure">2. Scorecard of stated goals vs.&nbsp;measured outcomes (hero figure)</h2>
+<p>Rows = goal category; columns = site (ordered by years since burn); cell = measured contrast (photo/field-measured Burned minus Unburned) and a symbol (consistent with goal / not detected / opposite / not measured).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal category</th>
+<th>Sites stating it</th>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fuel reduction</td>
+<td>DANS, WARR (explicit); implied elsewhere</td>
+<td>Duff depth</td>
+<td>Lower in 6/6 pairs (-0.2 to -2.5 cm)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>Total woody fuel (FWD + CWD, Mg/ha)</td>
+<td>Lower at 2/6 (DANS -2.6, SHCP2 -29.5); higher at FINZ +8, FTHI +28, WARR +8; SHCP1 +0.8. FWD 3 lower / 2 higher / 1 zero; CWD driven by a few large logs</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>Fuel-bed height</td>
+<td>3 lower, 3 higher</td>
+</tr>
+<tr class="even">
+<td>Oak regeneration</td>
+<td>DANS, SHCP2</td>
+<td>Woody pyrophytic ground cover</td>
+<td>~0 in all burned units (0.0-4.8%); change -0.7 to +3.4, SHCP2 -15.4 (unburned unit is high)</td>
+</tr>
+<tr class="odd">
+<td>Pine (TMP/PP) regeneration</td>
+<td>DANS</td>
+<td>Woody conifer ground cover, conifer midstory stems</td>
+<td><strong>Zero</strong> in every burned unit at every site; no conifer midstory at DANS or WARR (burned or not); only SHCP2 burned has conifer stems (11)</td>
+</tr>
+<tr class="even">
+<td>Pyrophytic herbaceous / habitat</td>
+<td>FTHI, SHCP1</td>
+<td>Herb + fern cover</td>
+<td>FTHI +0.5, SHCP1 +25; also WARR +17, SHCP2 +17, DANS -18, FINZ -2.5</td>
+</tr>
+<tr class="odd">
+<td>Open or xeric habitat / light</td>
+<td>DANS (implicit), FTHI, SHCP1</td>
+<td>Canopy openness (DIFN)</td>
+<td>DANS -3.2, FINZ +3.3, FTHI +10.3, SHCP1 -6.9, SHCP2 -2.9, WARR +1.0</td>
+</tr>
+<tr class="even">
+<td>Invasive control</td>
+<td>DANS</td>
+<td>Invasive cover</td>
+<td>DANS -3.3 (burned unit about 0%); a rise only at FTHI (+27)</td>
+</tr>
+</tbody>
+</table>
+<p>Not measurable with these data: deer-tick reduction (SHCP2 research goal), wildfire prevention, wildlife habitat quality, TMP cone opening. State as such.</p>
+<p>Takeaway readout: the forest-floor goal is met; the woody-fuel and regeneration goals are not detectable 1-7 years post-burn.</p>
+</section>
+<section id="time-since-burn-and-burn-unit-size-new-from-the-metadata-file" class="level2">
+<h2 class="anchored" data-anchor-id="time-since-burn-and-burn-unit-size-new-from-the-metadata-file">3. Time since burn and burn-unit size (new, from the metadata file)</h2>
+<p>Descriptive only (6 sites; time and site are confounded; no fitted lines). - <strong>Time since burn</strong>: herb contrast rises with time (DANS 1 yr -18; WARR/FINZ/FTHI 2 yr +17, -2.5, +0.5; SHCP1 3 yr +25; SHCP2 7 yr +17; Spearman 0.70). Midstory stems rebound with time (DANS -1135/ha at 1 yr, FINZ -1061 and WARR -811 at 2 yr, SHCP1 -283 at 3 yr, SHCP2 -206 at 7 yr; Spearman 0.64), consistent with resprouting. Litter returns only at 7 yr (SHCP2 +5.7). Duff does not track time (rho 0.21): the large/small split (DANS, FINZ, SHCP1 vs FTHI, WARR, SHCP2) is not explained by burn year. Light shows no time pattern (even at 7 yr DIFN -2.9). - <strong>Unit size</strong>: invasive contrast is largest in the smallest unit (FTHI 0.8 ha, +27) and ~0 or negative in the larger units (Spearman -0.89 with area; n = 6, one site drives it). Hypothesis: edge effects and propagule pressure in small units. Mention as a hypothesis, not a finding; FTHI unit is also where the photo classifier and field sheet disagree (field sheet lists woody mesic/honeysuckle, photos list invasive): look at 4-6 FTHI burned photos before printing. - Poster graphic: dot plot with years since burn on x, one panel per key response (duff, litter, herb, midstory stems, DIFN), site-labelled points, burned-unit area as point size.</p>
+</section>
+<section id="claim-check-updated" class="level2">
+<h2 class="anchored" data-anchor-id="claim-check-updated">4. Claim check (updated)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Duff and litter lower</td>
+<td>Supported (duff 6/6; litter 5/6, SHCP2 exception at 7 yr)</td>
+<td>duff median -1.4 cm; nested model -1.4 [-2.2, -0.6]; litter -14 pp [-24, -4]</td>
+</tr>
+<tr class="even">
+<td>Midstory thinned</td>
+<td>Supported 5/6 (FTHI +236), recovers with time</td>
+<td>median -547 stems/ha</td>
+</tr>
+<tr class="odd">
+<td>More light (abstract)</td>
+<td>Not supported</td>
+<td>median -1.0; nested model -0.6 [-5.0, 3.7]; all 305 plots 13.6 vs 13.2</td>
+</tr>
+<tr class="even">
+<td>Pyrophytic recovery (abstract)</td>
+<td>Not supported</td>
+<td>see scorecard</td>
+</tr>
+<tr class="odd">
+<td>Invasives dominate (abstract)</td>
+<td>One unit (FTHI, 0.8 ha), not general</td>
+<td>median +1.0 pp; WARR 7.6% burned vs 9.1% unburned (baseline); others ~0</td>
+</tr>
+<tr class="even">
+<td>Site context &gt;= treatment</td>
+<td>Supported for composition/structure</td>
+<td>treatment &gt;= site only for duff, litter, midstory stems</td>
+</tr>
+<tr class="odd">
+<td>Plot counts (abstract 177/128)</td>
+<td>Reconcile</td>
+<td>master 165/140</td>
+</tr>
+</tbody>
+</table>
+<p>Inference caveat: 6 pairs, unit = replicate; show ranges, no p-values.</p>
+</section>
+<section id="other-narratives-retained" class="level2">
+<h2 class="anchored" data-anchor-id="other-narratives-retained">5. Other narratives retained</h2>
+<ol type="1">
+<li>Litter-fate diverging bars (bare soil at DANS, herbs at SHCP1/WARR, invasive at FTHI).</li>
+<li>“Pyrophytic” terminology gap: DANS pyro midstory is largely mountain laurel (46 of 71 pyro midstory stems in one unburned transect); mesic share rises mostly through loss of pyro stems; at WARR and FINZ mesic stems fall ~720-780/ha.</li>
+<li>Seed source present, regeneration absent: unburned overstory pyro basal area 4.9-11.1 m2/ha at all sites; woody pyro ground cover &lt;1% at FINZ, FTHI, WARR in both treatments.</li>
+<li>Baseline site gradients (soil, geology, from your site notes) and imperfect pair matching (FINZ base sat 11 vs 30%, SHCP1 66 vs 40%).</li>
+<li>Grid points agree with transects in sign for duff, midstory stems, DANS bare soil and litter; disagree for herb, WARR litter, DANS DIFN.</li>
+<li>Cheap metrics (duff depth, litter cover) reproduce the full-data sign in ~86-94% of resamples with 2 of 4 transects (bootstrap demonstration).</li>
+</ol>
+</section>
+<section id="layout-42-x-42-in-banner-5-in-columns-10.5-17-10.5-in-body-32-pt-figure-text-26-pt" class="level2">
+<h2 class="anchored" data-anchor-id="layout-42-x-42-in-banner-5-in-columns-10.5-17-10.5-in-body-32-pt-figure-text-26-pt">6. Layout (42 x 42 in; banner 5 in; columns 10.5 / 17 / 10.5 in; body &gt;= 32 pt; figure text &gt;= 26 pt)</h2>
+<ul>
+<li><strong>Banner:</strong> claim title; takeaways: (1) fire removes forest floor and thins midstory; (2) stated goals (oak/pine regeneration, woody fuel reduction, more light) are not detectable 1-7 yr post-burn; (3) goals are generic and there are no pre-fire data, so success cannot be assessed.</li>
+<li><strong>Left:</strong> site cards (geology/soil, forest type, burn year, unit area, stated goals), map ordered by elevation, paired design schematic, field photos (canopy, ground, site context), terminology box.</li>
+<li><strong>Center:</strong> scorecard (hero); DIFN by site beside it with canopy photo pair; years-since-burn dot panels; litter-fate bars; variance-share bars (site, treatment, site x treatment, within-unit).</li>
+<li><strong>Right:</strong> “From generic goals to measurable ones”: proposed goal-to-metric template (goal, metric, pre-fire baseline, threshold, timing); tiered monitoring kit by signal-to-noise and effort rank; effort curve; pre-fire screening checklist; limitations (n = 6 pairs, post-only, unbalanced transects due to access, overstory at ~3 of 12 quadrats per pair, time and site confounded).</li>
+</ul>
+</section>
+<section id="data-and-qa-flags" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-qa-flags">7. Data and QA flags</h2>
+<ul>
+<li>No field-time costs: replace the cost axis with a qualitative effort rank (low/medium/high, from protocol: instrument, people, photo-only) supplied by you; signal-to-noise stays data-based.</li>
+<li>FTHI photo-invasive vs field-sheet woody mesic/honeysuckle mismatch (visual check of a handful of photos).</li>
+<li>SHCP B2 transects 2 and 4 duplicate B1 duff/fuel entries (96%/92% of fields; duff identical in all 12 master quadrats; SHCP2 duff effect -0.8 vs -1.1); notes describe B1 and B2 as different units, so verify datasheets.</li>
+<li>BAF 10 vs 30 prism notes at WARR and DANS; abstract plot counts; stale <code>ch1_master_processed.csv</code> (do not use); metadata typo (<code>Mn_kg_ha</code>).</li>
+<li>Unbalanced replication (FINZ burned 2 transects, FTHI 2, SHCP2 unburned 2): label as access-driven.</li>
+<li>Stated goals: FINZ “None”; DANS goals in the metadata file (pine/oak regen, invasive control, fuel) supersede the Rx goals in the site-notes file.</li>
+</ul>
+</section>
+<section id="open-questions" class="level2">
+<h2 class="anchored" data-anchor-id="open-questions">8. Open questions</h2>
+<ol type="1">
+<li>Burn season and whether any unit burned more than once (metadata gives one year per site).</li>
+<li>Effort rank per metric (low/medium/high) for the monitoring kit.</li>
+<li>Do you want the DANS laurel top-kill and the DANS bare-soil result in a “goals met” lane, or only the stated goals?</li>
+</ol>
+</section>
+<section id="next-steps-if-approved" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps-if-approved">9. Next steps if approved</h2>
+<ol type="1">
+<li>Quick QA: FTHI photos, SHCP B2 datasheets, abstract counts.</li>
+<li>Script <code>01_Scripts/ch1_06_AGU_Poster_Figures_v3.R</code> (seeded; SVG/PDF at final panel size): scorecard table/figure, DIFN-by-site, years-since-burn panels, litter-fate bars, variance shares, effort curve, map.</li>
+<li>Wireframe at 1:6 in Illustrator/PowerPoint; place photos; text pass (&lt;= 250 words body, observational wording).</li>
+</ol>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

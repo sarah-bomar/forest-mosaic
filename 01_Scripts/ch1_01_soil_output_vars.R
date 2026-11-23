@@ -12,7 +12,7 @@ ids_cross_ref <- read_csv(here("02_Data/raw/ch1_plotid_soil_cross_reference.csv"
 
 # 1. Convert imperial variables to metric ----
 # convert imp_vars which are in lbs/A to kg/ha
-imp_vars <- c("B_lbs_A", "Mn_lbs_A", "Zn_lbs_A", "SO4-S_lbs_A")
+imp_vars <- c("B_lbs_A", "Mn_lbs_A", "Zn_lbs_A", "SO4S_lbs_A")
 for(var in imp_vars) {
   raw_data[[var]] <- raw_data[[var]] * 1.12085
   new_var_name <- str_replace(var, "_lbs_A", "_kg_ha")

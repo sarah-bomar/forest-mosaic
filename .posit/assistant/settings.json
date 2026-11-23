@@ -15,6 +15,9 @@
     }
   },
   "sandbox": {
-    "enabled": false
+    "enabled": true
+  },
+  "features": {
+    "autoCompactTokenBuffer": 100000
   }
 }

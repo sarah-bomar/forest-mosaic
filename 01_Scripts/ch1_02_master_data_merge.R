@@ -98,15 +98,15 @@ column_order <- c(
   "B_kg_ha",
   "Mn_kg_ha",
   "Zn_kg_ha",
-  "SO4-S_kg_ha",
+  "SO4S_kg_ha",
   "OM_pct",
   "Buffer_pH",
   "P_sat_Pct",
   "CEC_meq_100g",
   "Base_Sat_Pct",
   "Lime_Blueberries",
-  "Lime_Shade-Trees",
-  "Lime_Ground-Covers"
+  "Lime_ShadeTrees",
+  "Lime_GroundCovers"
 )
 
 # Reorder columns in master dataset

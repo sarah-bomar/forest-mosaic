@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>plan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="2026-11-18-2010-plan_files/libs/clipboard/clipboard.min.js"></script>
+<script src="2026-11-18-2010-plan_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="2026-11-18-2010-plan_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="2026-11-18-2010-plan_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="2026-11-18-2010-plan_files/libs/quarto-html/popper.min.js"></script>
+<script src="2026-11-18-2010-plan_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="2026-11-18-2010-plan_files/libs/quarto-html/anchor.min.js"></script>
+<link href="2026-11-18-2010-plan_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="2026-11-18-2010-plan_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="2026-11-18-2010-plan_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="2026-11-18-2010-plan_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="2026-11-18-2010-plan_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<section id="poster-figure-review-agu-poster-ch1_04_agu_poster_figures.r" class="level1">
+<h1>Poster figure review: AGU poster (ch1_04_AGU_Poster_Figures.R)</h1>
+<p>Scope: critique of 4 current figures (all-point PCA, duff % change, FWD, CWD) plus alternatives. Review only; no edits to your scripts unless you approve a follow-up.</p>
+<section id="cross-cutting-concerns" class="level2">
+<h2 class="anchored" data-anchor-id="cross-cutting-concerns">Cross-cutting concerns</h2>
+<ul>
+<li><strong>Replication unit.</strong> Burned vs.&nbsp;unburned is compared at the unit-pair level (~1 pair per site, 7 pairs total in <code>duff_pairs</code>). Sampling points inside a unit are subsamples. Any figure that shows only site means (FWD, CWD) hides the within-unit spread. Any figure that plots points as independent (PCA) should say they are subsamples.</li>
+<li><strong>Observational framing.</strong> Poster text should say “burned units had lower duff than paired unburned units” and avoid “fire reduced / consumed” unless pre-fire data exist. The FWD subtitle (“post-fire canopy inputs (scorch)… consumption”) is a causal interpretation of an observational contrast.</li>
+<li><strong>Poster legibility.</strong> Readable at 1-2 m: base font &gt;= 18-24 pt, direct labels over legends, no plot titles baked into the figure (use the poster caption), consistent site colours (<code>site_cols</code>) across all panels.</li>
+<li><strong>Confounders to display or acknowledge.</strong> Burned and unburned units are not randomly assigned. Pre-existing topo/soil differences (which your PCA addresses) are the main alternative explanation for the contrasts.</li>
+</ul>
+</section>
+<section id="per-figure-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="per-figure-evaluation">Per-figure evaluation</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figure</th>
+<th>Efficacy</th>
+<th>Main problems</th>
+<th>Suggested change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All-point PCA (<code>pca_plot</code>)</td>
+<td>Moderate. Good as “sites differ abiotically”, weak as a main message</td>
+<td>(1) <code>key_vars</code> has <code>" P_sat_Pct"</code> with a leading space, so that arrow is silently dropped from this plot (fixed in <code>key_vars_fixed</code>). (2) Arrow scale <code>*5</code> is arbitrary and unexplained. (3) 297 overlapping points, 6 sites x 2 shapes: heavy overplotting. (4) Pooling sampling points means site clusters reflect spatial autocorrelation. (5) PC1+PC2 variance may be modest; report it plus a loadings table. (6) The mix of topography and soil in one ordination makes the axes hard to name.</td>
+<td>Use the transect-only version with <code>site_cols</code>; replace points with site 68% data ellipses + site centroids (faint points behind); label axes by what they represent (e.g.&nbsp;“PC1: soil fertility gradient”) after you verify loadings; use fewer arrows (top 4-5). Consider two small PCAs (soil, topo) or PC1/PC2 boxplots by unit pair to test whether burned and unburned units overlap in abiotic space.</td>
+</tr>
+<tr class="even">
+<td>Duff % change (<code>p_duff_pct</code>)</td>
+<td>Good concept (paired, ordered), but the current render is weak</td>
+<td>(1) Plot is cropped: title cut off, x tick labels collide. (2) Percent change from a small or near-zero denominator is unstable (FINZ_U2 ~0). (3) No uncertainty: each bar is a ratio of two unit means. (4) Fill duplicates the y label (dual encoding). (5) Bar of 7 values hides the underlying raw depths.</td>
+<td>Dumbbell/slope plot of mean duff (unburned -&gt; burned) per pair with SE bars or the raw point cloud, in cm. Keep % change as a secondary label or in a table. Or a bootstrap CI on the unit-level difference (resample points within unit; set seed). Drop fill, colour by site only if site is not on the y axis.</td>
+</tr>
+<tr class="odd">
+<td>FWD (<code>p_fwd</code>, <code>p_fwd_anomaly</code>)</td>
+<td>Low-moderate</td>
+<td>(1) Stacked means: only the bottom class has a common baseline, and 1/10/100-hr comparison between treatments is hard. (2) No error bars even though <code>se_Mg_ha</code> is computed. (3) Anomaly chart: 6 sites x 3 classes dodged = 18 bars, and the subtitle is causal. (4) Site means pool units and treat B/U as one comparison. (5) <code>Set2</code> vs <code>YlOrRd</code> palettes inconsistent with the other panels.</td>
+<td>Show total FWD as one paired dumbbell (same design as duff) and put class composition in a single compact 100% stacked bar or small facets by class with free scales. Or point-range plot of unit-pair delta by class, with the 0 line. Keep one palette across fuel figures.</td>
+</tr>
+<tr class="even">
+<td>CWD (<code>p_cwd</code>)</td>
+<td>Low-moderate</td>
+<td>(1) Same stacking problem; sound and rotten behave differently. (2) CWD is sparse and highly right-skewed (rare large pieces), so means are driven by a few points; no spread shown. (3) Small panels x 6 sites.</td>
+<td>Plot raw per-point values on a log1p or sqrt axis (jitter + median/IQR) by treatment, faceted sound vs rotten, or use a paired dumbbell of unit means. Flag the skew in the caption.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fifth-figure-ground-cover-change-by-guild-p_ground_anomaly" class="level2">
+<h2 class="anchored" data-anchor-id="fifth-figure-ground-cover-change-by-guild-p_ground_anomaly">Fifth figure: ground cover change by guild (<code>p_ground_anomaly</code>)</h2>
+<p>Efficacy: low as built; the message (pyrophytic response, mineral seedbed, mesic competition) is worth keeping. - <strong>Calculation issue to verify first:</strong> <code>ground_anomaly</code> takes <code>mean(pct_cover)</code> over the long table within site x treatment x category. For categories built from several raw variables (Herbaceous = forbs + grasses + ferns + moss/lichen; Pyrophytic = conifer + pyrophytic; Other = 4 variables) this averages across variables AND points, so it is a per-variable mean, not total guild cover. Totals should be summed per point first, then averaged. - <strong>Grouping:</strong> <code>woody_conifer</code> is lumped into “Pyrophytic Regeneration”; <code>moss_lichen</code> into “Herbaceous”. Both are ecological choices to confirm. The <code>native_plants</code>/<code>woody_regen</code> definitions earlier in the script differ. - <strong>Stacked deltas</strong> of positive and negative changes have no meaningful total, and cover categories are compositional (they sum to ~100%), so gains in one category mechanically offset losses in others. - <strong>Percent change</strong> (relative) is unstable for rare categories (invasive, bare soil, near-zero unburned cover). Percentage-point difference is safer; if relative change is wanted, use log ratio with a small offset, or show it only where unburned cover exceeds a threshold. - Site means ignore unit pairs and within-unit spread; no uncertainty shown; <code>Set3</code> palette conflicts with the other panels; subtitle uses interpretive language. - <strong>Suggested change:</strong> faceted dot plot (rows = guild, ordered by effect; x = burned minus unburned in percentage points; one point per unit pair coloured by <code>site_cols</code>, plus a median or mean line), or a heat-tile of pair x guild. Alternative: paired dumbbell of raw cover (unburned to burned) per guild. Keep percent change as a text annotation only for common categories.</p>
+</section>
+<section id="new-visualization-ideas-ranked-by-value-for-the-poster-story" class="level2">
+<h2 class="anchored" data-anchor-id="new-visualization-ideas-ranked-by-value-for-the-poster-story">New visualization ideas (ranked by value for the poster story)</h2>
+<ol type="1">
+<li><strong>One consolidated “paired-unit contrast” panel</strong>: for each response (duff, FWD, CWD, DIFN, ground cover), a standardised effect (burned minus unburned unit mean, divided by the pooled SD of points, or raw units in small multiples) per site pair. A single figure replaces 3 separate fuel figures and puts everything on one comparable axis.</li>
+<li><strong>Fuel profile heat-tile</strong>: rows = unit pairs, columns = fuel components (duff, 1-, 10-, 100-hr, CWD sound/rotten), fill = % or standardised difference. Compact, readable, and shows which components covary with the burned condition.</li>
+<li><strong>PCA + response overlay</strong>: colour PC1 by unit pair or add burned/unburned centroids with a connecting segment per pair. A short segment means the pair was abiotically similar, which supports the comparison.</li>
+<li><strong>Ordination of fuels/vegetation</strong> (e.g., NMDS or PCA on duff, FWD, CWD, cover, DIFN) with burned vs unburned centroids joined by arrows per pair. Treat as a pair-level exploratory display.</li>
+<li><strong>Bootstrap/estimated-effect forest plot</strong> (if you move to a model): unit as the replicate or a mixed model with random intercept for unit nested in site (<code>lme4</code>/<code>glmmTMB</code>). With 7 pairs the model has very few units, so keep it descriptive and report the caveat.</li>
+</ol>
+</section>
+<section id="questions-to-answer-before-i-edit-anything" class="level2">
+<h2 class="anchored" data-anchor-id="questions-to-answer-before-i-edit-anything">Questions to answer before I edit anything</h2>
+<ol type="1">
+<li>How many units per site and points per unit? (Need these to confirm the true n and the replication level.)</li>
+<li>Which single message should each of the four poster panels carry?</li>
+<li>Is the poster area for these figures landscape or portrait? (Determines facet vs single-panel layout.)</li>
+<li>Do you have any pre-fire fuel data, or is the comparison purely burned vs.&nbsp;unburned units?</li>
+<li>Do you want me to draft revised code (in a scratch script, not your original) for any of the above, one figure at a time?</li>
+</ol>
+</section>
+<section id="implementation-plan-if-approved" class="level2">
+<h2 class="anchored" data-anchor-id="implementation-plan-if-approved">Implementation plan (if approved)</h2>
+<ul>
+<li>Provide pseudocode for each new figure first (per your project rules), then write revised code to a new section/file, leaving existing code untouched.</li>
+<li>Use <code>set.seed()</code> for any bootstrap or jitter.</li>
+<li>Reuse <code>site_cols</code>, <code>poster_cols</code>, a common <code>theme_poster()</code> (base_size 20+), and write previews to the scratch dir.</li>
+</ul>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

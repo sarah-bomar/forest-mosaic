@@ -427,7 +427,7 @@ file_info <- data.frame(
     "",
     tools::file_path_sans_ext(basename(valid_bin_files))
   ),
-  stringsAsFactors = FALSE,
+  stringsAsFactors = FALSE
 ) |>
   mutate(location_id = sub("_[A-Da-d]$", "", raw_stem))
 
