@@ -32,86 +32,9 @@ for(file in output_vars_files){
   }
 }
 
-# TODO Write metadata sheet with column names, units, and descriptions
-
-column_order <- c(
-  "Plot_ID",
-  "lat_NAD83",
-  "lon_NAD83",
-  "elev",
-  "slope",
-  "aspect",
-  "northness",
-  "eastness",
-  "beers_aspect",
-  "tpi",
-  "twi",
-  "tpi_class",
-  "aspect_class",
-  "native_forbs",
-  "native_grasses",
-  "ferns",
-  "woody_mesic",
-  "woody_pyrophytic",
-  "woody_conifer",
-  "invasive",
-  "bare_soil",
-  "live_tree",
-  "moss_lichen",
-  "leaf_litter",
-  "rock",
-  "not_identifiable",
-  "mid_pyro",
-  "mid_mesic",
-  "mid_conifer",
-  "mid_total",
-  "over_pyro",
-  "over_mesic",
-  "over_conifer",
-  "over_total",
-  "Mg_ha_1hr",
-  "Mg_ha_10hr",
-  "Mg_ha_100hr",
-  "Mg_ha_FWD_total",
-  "Mg_ha_CWD_sound",
-  "Mg_ha_CWD_rotten",
-  "Mg_ha_CWD_total",
-  "Mg_ha_woody_total",
-  "duff_depth_cm",
-  "fuel_height_cm",
-  "Le",
-  "L",
-  "LX",
-  "LXG1",
-  "LXG2",
-  "DIFN",
-  "MTA.ell",
-  "x",
-  "thd",
-  "Soil_ID",
-  "Date_Soil_Collected",
-  "pH",
-  "P_Index",
-  "K_Index",
-  "Mg_Index",
-  "Ca_Index",
-  "B_kg_ha",
-  "Mn_kg_ha",
-  "Zn_kg_ha",
-  "SO4S_kg_ha",
-  "OM_pct",
-  "Buffer_pH",
-  "P_sat_Pct",
-  "CEC_meq_100g",
-  "Base_Sat_Pct",
-  "Lime_Blueberries",
-  "Lime_ShadeTrees",
-  "Lime_GroundCovers"
-)
-
 # Reorder columns in master dataset
 master_df <- master_df |> 
-  select(all_of(column_order), everything()) |> 
+  select(Plot_ID, everything()) |> 
   arrange(Plot_ID)
 
 write_csv(master_df, here("02_Data/processed/ch1_vars_master.csv"), na = "")

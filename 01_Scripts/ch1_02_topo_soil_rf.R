@@ -15,14 +15,13 @@ master_df <- read_csv(here("02_Data/processed/ch1_vars_master.csv"))
 # Create a data frame with the response variables and calculate the ones that need to be calculated (e.g., proportion of woody_pyro and woody_mesic species in the ground cover, amount of native_forb+native_grasses+ferns in ground cover)
 master_df <- master_df |> 
   mutate(mid_mesic_proportion = mid_mesic / mid_total,
-         over_mesic_proportion = over_mesic / over_total,
-         woody_regen = woody_pyrophytic + woody_mesic,
-         native_plants = native_forbs + native_grasses + ferns)|> 
+         over_mesic_proportion = over_ba_mesic / over_ba_total,
+         woody_regen = woody_pyrophytic + woody_mesic) |> 
   mutate(OM_pct = case_when(
     OM_pct == "12+" ~ 12,
     TRUE ~ as.numeric(OM_pct)
   ))
-response_vars <- c("mid_total", "mid_mesic_proportion", "over_total", "over_mesic_proportion", "woody_pyrophytic", "woody_mesic", "woody_regen", "native_plants", "DIFN") 
+response_vars <- c("mid_total", "mid_mesic_proportion", "over_ba_total", "over_mesic_proportion", "woody_pyrophytic", "woody_mesic", "woody_regen", "herb_total", "DIFN")
 
 # 1. AREA 2: TOPOGRAPHY AND SOIL ----
 topo_vars_cont <- c("elev", "northness", "eastness", "slope", "beers_aspect", "tpi", "twi")
@@ -32,7 +31,7 @@ soil_vars <- c("pH", "P_Index", "K_Index", "Mg_Index", "Ca_Index","B_kg_ha", "Mn
 # Correlation Plot; seperate for topo and soil
 
 soil_cor_df <- master_df |> 
-  select(soil_vars) |> 
+  select(all_of(soil_vars)) |> 
   cor(use = "pairwise.complete.obs")
 
 corrplot(soil_cor_df, method = "color", type = "upper", order = "hclust", tl.cex = 0.8, tl.col = "black")
@@ -41,7 +40,7 @@ soil_cor_long <- as.data.frame(as.table(soil_cor_df))
 colnames(soil_cor_long) <- c("Var1", "Var2", "value")
 
 topo_cor_df <- master_df |> 
-  select(topo_vars_cont) |> 
+  select(all_of(topo_vars_cont)) |> 
   cor(use = "pairwise.complete.obs")
 corrplot(topo_cor_df, method = "color", type = "upper", order = "hclust", tl.cex = 0.8, tl.col = "black")
 
@@ -49,7 +48,7 @@ topo_cor_long <- as.data.frame(as.table(topo_cor_df))
 colnames(topo_cor_long) <- c("Var1", "Var2", "value")
 
 response_cor_df <- master_df |> 
-  select(response_vars) |> 
+  select(all_of(response_vars)) |> 
   cor(use = "pairwise.complete.obs")
 corrplot(response_cor_df, method = "color", type = "upper", order = "hclust", tl.cex = 0.8, tl.col = "black")
 
