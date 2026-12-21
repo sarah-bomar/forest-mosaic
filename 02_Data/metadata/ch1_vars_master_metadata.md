@@ -75,7 +75,7 @@ Direct field measurements. Midstory stems (`< 3"` DBH, height `>= 1.37 m`) were 
 
 ### Sampling & Geometry
 * `baf_imperial` = Imperial basal area factor (`10` or `30` $\text{ft}^2\text{ acre}^{-1}$) used for the variable-radius prism sweep at the plot.
-* `slope_corr` = Slope correction factor ($\sec\theta = \sqrt{1 + (\text{Slope}/100)^2}$) applied to convert horizontal plot area and variable-radius prism counts to slope-corrected stand metrics.
+* `slope_corr` = Slope correction factor cos(Slope(degrees) * pi/180) applied to convert horizontal plot area and variable-radius prism counts to slope-corrected stand metrics.
 
 ### Midstory Stem Counts & Metric Density (`3 m` radius = `28.27 m^2`)
 * `mid_pyro` = Raw count of pyrophytic hardwood/shrub stems in the midstory plot.

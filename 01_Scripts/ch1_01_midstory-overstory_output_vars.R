@@ -7,7 +7,7 @@ library(here)
 default_baf <- 10
 imp_to_metric <- 0.2295684
 mid_radius_m <- 3
-mid_plot_area_m2 <- pi * mid_radius_m
+mid_plot_area_m2 <- pi * mid_radius_m^2
 
 midstory_overstory <- read.csv(here("02_Data/raw/ch1_2026_field_collection.csv")) |>
   mutate(
@@ -18,8 +18,8 @@ midstory_overstory <- read.csv(here("02_Data/raw/ch1_2026_field_collection.csv")
       default_baf
     ),
 
-    # Slope correction factor for prism plots: sec(theta) = 1 / cos(slope in radians)
-    slope_corr = 1 / cos(as.numeric(Slope) * pi / 100),
+    # Slope correction factor for prism plots: slope in degrees
+    slope_corr = 1 / cos(as.numeric(Slope) * pi / 180),
 
     # multipliers to get to per ha metrics
     ba_multiplier = baf_imperial * imp_to_metric * slope_corr,
@@ -34,7 +34,7 @@ midstory_overstory <- read.csv(here("02_Data/raw/ch1_2026_field_collection.csv")
     # 1. Midstory raw counts and stems/ha ----
     # Require all 3 midstory classes to be non-NA to filter out partial rows
     mid_total = if_else(
-      if_any(c(mid_pyro, mid_mesic, mid_conifer,), is.na),
+      if_any(c(mid_pyro, mid_mesic, mid_conifer), is.na),
       NA_real_,
       mid_pyro + mid_mesic + mid_conifer
     ),

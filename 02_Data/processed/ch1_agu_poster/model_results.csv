@@ -1,0 +1,3 @@
+response,scale,estimate,se,ci_low,ci_high,pd_hessian,phase1_metric,phase1_mean,agree_sign
+duff_depth_cm,cm,-1.3017048822692132,0.39286106945538696,-2.3115864113398876,-0.291823353198539,TRUE,duff_depth_cm,-1.2878472222222224,TRUE
+mid_total,log count ratio,-0.6578542767582555,0.28227386420087686,-1.383462344747901,0.06775379123139025,TRUE,mid_total_surf,-492.18004073439727,TRUE

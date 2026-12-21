@@ -1,0 +1,11 @@
+metric,n_valid,median,iqr,min,max
+duff_depth_cm,305,3.45,2.4,0,14.9
+leaf_litter,303,61,45,0,100
+mid_total_surf,303,353.68,1061.03,0,9549.3
+DIFN,304,10.35,8.91,3.29,88.72
+Mg_ha_woody_total,305,6.29,19.48,0,331.62
+veg_total,303,29,47,0,100
+herb_total,303,15,32,0,97
+invasive,303,0,0,0,97
+woody_pyrophytic,303,0,2,0,60
+woody_mesic,303,0,2,0,65

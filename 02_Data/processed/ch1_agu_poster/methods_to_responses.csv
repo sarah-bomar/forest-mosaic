@@ -1,0 +1,15 @@
+metric,sampling_method,note,wording,max_ci_level
+duff_depth_cm,Point Profile Measurement,NA,consistent sign; CI excludes 0,0.9735642308511514
+fuel_height_cm,Planar Intercept (Brown's Method),3 readings per plane; tallest fuel in each third of the plane,not detected,0.19296463470450376
+Mg_ha_woody_total,Planar Intercept (Brown's Method),NA,not detected,0.11547536154463955
+Mg_ha_CWD_total,Planar Intercept (Brown's Method),NA,not detected,0.05462952879291638
+leaf_litter,Photo-Quadrat (Downward),NA,not detected,0.94060731523208585
+bare_soil,Photo-Quadrat (Downward),NA,not detected,0.6545062683608016
+herb_total,Photo-Quadrat (Downward),NA,not detected,0.6340964136701961
+invasive,Photo-Quadrat (Downward),NA,not detected,0.6341497293459242
+woody_pyrophytic,Photo-Quadrat (Downward),NA,not detected,0.5348230663666793
+woody_mesic,Photo-Quadrat (Downward),NA,not detected,0.3449802126403465
+DIFN,Hemispherical Photo (Fisheye),NA,not detected,0.18366645908570156
+mid_total_surf,3 m Ground-Taped Midstory Tally,NA,not detected,0.9042413286283318
+mid_pyro_surf,3 m Ground-Taped Midstory Tally,NA,not detected,0.8397585080737133
+mid_mesic_surf,3 m Ground-Taped Midstory Tally,NA,not detected,0.7880664497532845
